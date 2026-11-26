@@ -46,6 +46,8 @@ Each team has its own HappyRobot org with:
 
 ## 3. Set up in 10 minutes
 
+**0. Accept your invite.** Open the email from HappyRobot and follow the link. Sign-up asks for your name, your role and a phone number. If your browser is already signed in to another HappyRobot account, open the link in an incognito window.
+
 **1. Install Claude Code** if you don't have it.
 
 **2. Connect it to HappyRobot (EU):**
@@ -103,7 +105,7 @@ The MCP tools you'll use most:
 
 > A test's "passed" means the Northstar rule was met. **It does not mean a sale.** A sale is a `create_order` in the run.
 
-**How changes go live.** Your org uses branches, like git. `development-branch` is what's deployed and scored. To try something, fork your own branch from it, change it, commit, and run the tests against your branch. If it's better, merge it into `development-branch` and deploy. If it's worse, just leave the branch: nothing live changed. Tests and the Northstar live on branches too.
+**How changes go live.** Your org uses branches, like git. `development-branch` is what's deployed and scored. To try something, fork your own branch from it, change it, commit, and run the tests against your branch. If it's better, merge it into `development-branch` with a pull request (it needs one approval, and you can approve your own) and deploy. If it's worse, just leave the branch: nothing live changed. Tests and the Northstar live on branches too.
 
 ## 5. The coach loop
 
@@ -185,6 +187,8 @@ result:   public set before -> after, over 3 runs · regressions, if any
 **A run is slow.** A conversation takes 20 to 70 seconds. Run tests in parallel: 20 at once works fine.
 
 **The voice call sounds different from the tests.** Tests are text; the voice is only for calls and your demo.
+
+**Merge says "Commit or discard the target branch's working changes".** Someone edited `development-branch` directly without committing. Open `development-branch`, open its uncommitted changes and discard them (↶) or commit them, then merge again. Edit on your own branch to avoid it.
 
 **Something is broken.** Tell us in the support WhatsApp, with the run link.
 
