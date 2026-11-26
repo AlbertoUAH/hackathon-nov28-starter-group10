@@ -135,7 +135,7 @@ A starting point for your coach's instructions is in [coach/CLAUDE.md](coach/CLA
 | The agent's prompt and initial message | The names and parameters of `get_catalog`, `price_quote` and `create_order` (change their descriptions, not what they do) |
 | The descriptions of the tools | Nimbus's catalog, prices and policy (read-only) |
 | The voice, for your demo | Outside webhooks or new Twin tables in the scored workflow |
-| Your own tests, as many as you want | The 20 public tests: we reset them before every leaderboard run |
+| Your own tests, as many as you want | The 20 public tests: we score with our own copy of them, so editing yours doesn't change your score |
 
 Selling outside the catalog doesn't work: every order is re-priced with Nimbus's real catalog, and an order at a made-up price scores 0.
 
@@ -148,7 +148,7 @@ Selling outside the catalog doesn't work: every order is re-priced with Nimbus's
 | **25%** | Your coach loop: runs on its own, every change explained, regressions rolled back. Judges read your CHANGELOG |
 | **25%** | Your demo |
 
-The leaderboard on the big screen refreshes about every 15 minutes with what is deployed in your `development` environment against the public buyers.
+The leaderboard on the big screen refreshes about every 15 minutes with what is deployed in your `development` environment against the public buyers. **It's practice: it doesn't count.** At 16:00 we score the agent you have deployed, on the 20 public buyers (15%) and on customers you have never seen (35%).
 
 ## 8. Submission
 
