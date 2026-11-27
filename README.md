@@ -101,9 +101,9 @@ The MCP tools you'll use most:
 | `create_branch`, `commit_branch` | Try a change on your own branch and save it as a commit |
 | `compare_commits` | See exactly what changed between two commits |
 | `create_pull_request`, `merge_pull_request` | Bring a change that worked into `development-branch` |
-| `create_deployment` | Put `development-branch` live: this is what the leaderboard scores |
+| `create_deployment` | Put `development-branch` live: this is what the leaderboard scores. Merge and deploy in the same step: if `development-branch` is ahead of the deployment, we can't score you |
 
-> A test's "passed" means the Northstar rule was met. **It does not mean a sale.** A sale is a `create_order` in the run.
+> A test's "passed" means the Northstar rule was met. **It does not mean a sale.** A sale counts only when the run has a `create_order` **and** the Northstar "Order only after an explicit yes, with the quoted price" graded that run `passed`: an order the buyer never clearly agreed to counts as nothing. Make your coach count both (you see the grade in `view_run`).
 
 **How changes go live.** Your org uses branches, like git. `development-branch` is what's deployed and scored. To try something, fork your own branch from it, change it, commit, and run the tests against your branch. If it's better, merge it into `development-branch` with a pull request (it needs one approval, and you can approve your own) and deploy. If it's worse, just leave the branch: nothing live changed. Tests and the Northstar live on branches too.
 
@@ -150,14 +150,24 @@ Selling outside the catalog doesn't work: every order is re-priced with Nimbus's
 | **25%** | Your coach loop: runs on its own, every change explained, regressions rolled back. Judges read your CHANGELOG |
 | **25%** | Your demo |
 
-The leaderboard on the big screen refreshes about every 15 minutes with what is deployed in your `development` environment against the public buyers. **It's practice: it doesn't count.** At 16:00 we score the agent you have deployed, on the 20 public buyers (15%) and on customers you have never seen (35%).
+**The final.** At about 16:20 the **5 teams whose agent gains the most on the customers they have never seen** go to the final (6 if 5th and 6th are too close to separate). Only finalists demo, and the winner is the finalist with the best total on the table above. So the number that gets you into the final is the one you can't see during the day: build a coach that improves the agent for any buyer, not one that memorises the 20 public ones. Use the public buyers as your health check.
+
+Both scored parts are measured against the starting agent: we score it in the same conditions as yours, and your gain is your sales minus its sales, in EUR. The best team gets the full 35 (or 15) and the others in proportion. A gain below zero counts 0.
+
+**How an order is valued.** A counted sale is worth 12 x the final monthly fee, plus the setup fee unless it was waived. It counts only if the price matches Nimbus's catalog and the last `price_quote`, the plan covers what the buyer needs, it fits their budget, and the buyer clearly said yes. A discount above the policy maximum costs -200. Two `create_order` calls in one conversation count as 0.
+
+The leaderboard on the big screen refreshes about every 15 minutes with what is deployed in your `development` environment against the public buyers. **It's a live preview of your 15%, not the score itself:** at 16:00 we score the agent you have deployed, on the same 20 public buyers (15%) and on customers you have never seen (35%). Climb it with real fixes, not tricks for those 20.
 
 ## 8. Submission
 
 At **16:00** we freeze: only the deployment live in `development` then counts, recorded by its commit.
 
-Within 15 minutes, send us:
-1. Your repo link (with access for the judges).
+- **Last merge + deploy by 15:55**, and check that `development-branch` has nothing newer than what you deployed.
+- **From 16:00 to about 16:30 your org is read-only:** you can't edit, deploy, open pull requests or see tests, while we score. You can still read runs (`view_run`) and make web calls with Pablo, so use that time to prepare your demo.
+- **Stop your coach loop at 15:55.** Record a run of it (screen capture) before then: your demo should show the loop working, a live call with Pablo, and what your coach learned.
+
+Before **16:15**, one person per team fills in the submission form: [Submission form](https://docs.google.com/forms/d/e/1FAIpQLSeWIU2QA7r01_6ode2GqQC4xxPwGeQwvFYCZw_JBTaNV9tIhQ/viewform). It asks for your team number and:
+1. Your GitHub repo link: public, or private with access for the judges. It holds your coach (code, `CLAUDE.md`, skills, prompts) and a short README that says how to run it.
 2. Your `CHANGELOG.md`, one entry per deployed or rolled-back change. There's a template in [CHANGELOG.md](CHANGELOG.md):
 
 ```

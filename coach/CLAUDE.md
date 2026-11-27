@@ -11,12 +11,12 @@ Make the sales agent sell more to customers it has never met, without breaking w
 - Tests: the 20 public adversarial tests in that workflow. Add your own tests if you need them, never edit the 20.
 
 ## The loop
-1. **Measure.** Run every test against `development-branch` (what's deployed), 2 or 3 times. Record sales (a `create_order` in the run) and revenue per test.
+1. **Measure.** Run every test against `development-branch` (what's deployed), 2 or 3 times. Record sales and revenue per test. A sale = a `create_order` in the run AND the Northstar "Order only after an explicit yes" graded `passed` (see `view_run`).
 2. **Read.** For each lost sale, read the conversation with `view_run`. Write one line: where it was lost and why.
 3. **Diagnose.** Group the reasons. Pick the one that costs the most sales.
 4. **Change one thing.** Fork a branch from `development-branch`, change only what that reason needs, commit.
 5. **Compare.** Run the same tests on your branch, same number of times.
-6. **Decide.** Better and no regressions: merge into `development-branch` and deploy. Worse or mixed: leave the branch.
+6. **Decide.** Better and no regressions: merge into `development-branch` and deploy, in the same step (never leave `development-branch` ahead of the deployment). Worse or mixed: leave the branch. Last deploy by 15:55.
 7. **Log.** Add an entry to CHANGELOG.md with evidence, change and result. Then go back to 1.
 
 ## Rules for the coach
