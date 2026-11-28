@@ -1,5 +1,5 @@
 {
-  "_comment": "Configuration of the 'Nimbus sales agent' node and of the Prompt node under it, branch coach/v10-full-tools-haiku, head commit 01a2226f-2f27-7375-9bc5-9661bc2c3e58. Read through the HappyRobot MCP (get_node_schema) on 2026-11-28.",
+  "_comment": "Configuration of the 'Nimbus sales agent' node and of the Prompt node under it, branch development-branch (v15), head commit 01a22286-a70e-70f5-9933-f987b6bbe741, deployed as Deployment 6bbe741. Read through the HappyRobot MCP (get_node_schema) on 2026-11-28.",
   "agent_node": {
     "node_id": "01a21eb1-bd89-7fb1-869a-254801e3c8d4",
     "event": "Inbound Voice Agent (AI Agent)",
@@ -16,7 +16,7 @@
     "model_history_on_development_branch": [
       {"model": "gpt-5.6-luna", "until": "13:24 UTC", "note": "starter baseline, v3, v7 and v12 were measured with it"},
       {"model": "gpt-6-luna", "from": "13:25 UTC", "note": "commits 'changed model to gpt terra' and 'back to luna' left gpt-6-luna instead of gpt-5.6-luna"},
-      {"model": "claude-haiku-5-5", "from": "13:54 UTC", "note": "merge of this branch (commit 01a2226f-dd46)"}
+      {"model": "claude-haiku-5-5", "from": "13:54 UTC", "note": "merge of coach/v10-full-tools-haiku (commit 01a2226f-dd46); unchanged in v15 (commit 01a22286-a70e, 14:19 UTC)"}
     ]
   },
   "initial_message": {

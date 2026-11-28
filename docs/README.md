@@ -43,6 +43,10 @@ flowchart LR
 
 ![Mean EUR per round by version](img/eur_per_round.svg)
 
+After the update the deployed versions sold, per scorer round of 20 buyers (1 run each): v13 5,356 EUR, v10-tools 7,261 EUR, **v15 8,321 EUR** (13 of 20 sales, 0 penalties).
+
+![EUR sold per scorer round](img/scorer_rounds.svg)
+
 The coach took the agent from 5,006 to 8,163 EUR per round on the public buyers before the 13:45 market update (v1 →
 v3 → v7), and discarded ten changes that did not beat the noise (v2, E1b, v4, v5, E1c, v6, v8, v9, v10, v11). After 13:45 the catalog got cheaper and the rules
 changed, so later numbers start a new scale. Details and the table behind the chart: [PROMPT_EVOLUTION.md](PROMPT_EVOLUTION.md).
@@ -55,6 +59,6 @@ changed, so later numbers start a new scale. Details and the table behind the ch
 | `PROMPT_EVOLUTION.md` | timeline of merges, section-by-section comparison, results chart |
 | `TOOLS.md` | the five tools, the `find_plan` algorithm, the default-discount trap |
 | `KPIS.md` | the eleven KPIs created in HappyRobot and their limits |
-| `diffs/prompt_starter_to_v10_tools_haiku.diff` | unified diff of the starter prompt vs the live prompt |
+| `diffs/prompt_starter_to_v15.diff`, `diffs/prompt_v10_tools_to_v15.diff` | unified diffs: starter prompt vs the live v15 prompt, and v10-tools vs v15 |
 | `img/` | the charts (SVG) and `make_charts.py` to regenerate them |
 | `PLAN.md`, `constitution.md`, `concepts_brief.md` | the team's plan for the day, the coach's rules, early design notes |

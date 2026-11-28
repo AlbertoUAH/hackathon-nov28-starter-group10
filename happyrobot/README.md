@@ -1,20 +1,20 @@
-# HappyRobot export · Nimbus sales agent "v10-tools"
+# HappyRobot export · Nimbus sales agent "v15"
 
 This folder is a **complete, readable copy of the sales agent ("Pablo") as it runs in HappyRobot**: prompt, opening
-message, model, the five tools and the SQL behind each of them. It was exported from the branch
-`coach/v10-full-tools-haiku` of the workflow *Nimbus sales agent (baseline)* in org *Hackathon Nov 28 - Team 10*.
+message, model, the five tools and the SQL behind each of them. It is the version deployed on
+`development-branch` (v15), built on the branch `coach/v10-full-tools-haiku` of the workflow *Nimbus sales agent (baseline)* in org *Hackathon Nov 28 - Team 10*.
 
 | | |
 |---|---|
 | Workflow | `Nimbus sales agent (baseline)` · use_case_id `01a21eb1-bd5b-727b-b159-e25e9cbc5c4d` · slug `f35h37xm5tv2` |
-| Branch | `coach/v10-full-tools-haiku` · id `01a2225c-1e97-7e63-a9e5-f031ccd91755` |
-| Commit | `01a2226f-2f27-7375-9bc5-9661bc2c3e58` · "v10 tools: rewritten prompt and opening, live find_plan and get_policy tools, no hardcoded prices or discount limits, model claude-haiku-5-5" · 13:54 UTC |
-| Status | **Live.** Merged into `development-branch` by merge commit `01a2226f-dd46` and deployed as *Deployment ee1bbc6* (development environment, 100% traffic). The scorer's 14:00 round ran on it. |
+| Branch | `development-branch` · id `01a21eb1-bd61-77c5-a5a2-10f5b9dabafe` (v10-tools was built on `coach/v10-full-tools-haiku` · id `01a2225c-1e97-7e63-a9e5-f031ccd91755`) |
+| Commit | merge `01a22286-a70e-70f5-9933-f987b6bbe741` · v15, 14:19 UTC (15:19 Madrid): prompt only; the commits before it, `01a2226f-dd46` (merge of `01a2226f-2f27` "v10 tools: rewritten prompt and opening, live find_plan and get_policy tools, no hardcoded prices or discount limits, model claude-haiku-5-5", 13:54 UTC) |
+| Status | **Live.** v15 is deployed as *Deployment 6bbe741* (development environment, 100% traffic; HappyRobot's *production* environment has no deployment). Scorer round on it, 15:30 Madrid: **8,321 EUR, 13 of 20 sales, 0 penalties** (v10-tools: 7,261 EUR, 12 of 19). |
 | Model | `claude-haiku-5-5` (the starter used `gpt-5.6-luna`) |
 | Exported | 2026-11-28, read with the HappyRobot MCP (`get_workflows`, `get_node_schema`, `compare_commits`, `view_run`) |
 
-> Not to be confused with the earlier `v10` in `CHANGELOG.md` ("extra lines", rolled back at 12:58). This one is the
-> tools rewrite, called **v10-tools** everywhere in `docs/`.
+> Not to be confused with the earlier `v10` in `CHANGELOG.md` ("extra lines", rolled back at 12:58). The tools rewrite is
+> called **v10-tools** in `docs/`; v15 is that prompt plus five edits (`../docs/diffs/prompt_v10_tools_to_v15.diff`). The tools and the model are the same.
 
 ## What is in this folder
 
@@ -40,11 +40,12 @@ happyrobot/
 │   ├── write_order.json       what create_order writes into the orders table
 │   └── snapshot.json          the catalog, extras, discount policy and company facts at export time
 └── prompts/
-    └── v13_competitor_price.md  the prompt that was live just before this one (for comparison)
+    ├── v13_competitor_price.md  the prompt live before the rewrite (for comparison)
+    └── v10_tools.md             the v10-tools prompt, live from 13:54 to 14:19 UTC (v15's parent)
 ```
 
 The starter prompt is in [`../state/prompts/baseline_v1.md`](../state/prompts/baseline_v1.md), and the line-by-line
-diff starter → v10-tools is in [`../docs/diffs/prompt_starter_to_v10_tools_haiku.diff`](../docs/diffs/prompt_starter_to_v10_tools_haiku.diff).
+diff starter → v15 is in [`../docs/diffs/prompt_starter_to_v15.diff`](../docs/diffs/prompt_starter_to_v15.diff).
 
 ## Architecture
 

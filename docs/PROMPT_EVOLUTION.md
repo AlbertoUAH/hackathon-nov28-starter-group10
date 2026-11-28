@@ -1,7 +1,7 @@
 # How Pablo's prompt evolved
 
 From the organizers' starter prompt (253 words, "don't ask questions, present our best plan, do whatever it takes") to
-the live v10-tools prompt (1,427 words, needs first, offer from live tools, an explicit objection ladder). Every step
+the live v15 prompt (1,537 words, needs first, offer from live tools, an explicit objection ladder). Every step
 below was a separate HappyRobot branch, measured on the 20 public buyers before merging, except where the text says
 otherwise. Results per step are in [`../CHANGELOG.md`](../CHANGELOG.md).
 
@@ -32,7 +32,8 @@ gitGraph
     branch coach/v10-full-tools-haiku
     commit id: "v10-tools: rewrite + 2 tools + haiku"
     checkout main
-    merge coach/v10-full-tools-haiku id: "13:54 live"
+    merge coach/v10-full-tools-haiku id: "13:54 v10-tools"
+    commit id: "v15: competitor facts, calls, close" tag: "14:19 live"
 ```
 
 `main` in the graph is `development-branch`. Times are UTC (Madrid is UTC+1).
@@ -45,7 +46,8 @@ gitGraph
 | v12 | 13:03 | policy correction after the market update: "5, then 10 percent, never more"; dropped the 2-line alternative that now cost more | check round only, no penalties |
 | (model) | 13:25 | not a prompt change: model `gpt-5.6-luna` → `gpt-6-luna` (commits "changed model to gpt terra", "back to luna") | not measured, not in CHANGELOG |
 | v13 | 13:40 | a lower price from another operator is a price objection: no invitation to compare, one reason to stay, then the ladder | deployed without a test round |
-| **v10-tools** | **13:54** | full rewrite, new opening, `find_plan` + `get_policy`, no hard-coded prices or limits, `claude-haiku-5-5` | not recorded in CHANGELOG at export time |
+| v10-tools | 13:54 | full rewrite, new opening, `find_plan` + `get_policy`, no hard-coded prices or limits, `claude-haiku-5-5` | scorer round 15:00: 7,261 EUR, 12 of 19 sales (not measured by the coach before the deploy) |
+| **v15** | **14:19** | competitor answered with our facts first and the policy discount when the rival is cheaper; "calls included" first; setup fee named separately; closing question not repeated; callback instead of hanging up | scorer round 15:30: **8,321 EUR, 13 of 20 sales, 0 penalties** (20 BlueWave buyers, 1 run each, noise about ±1,300) |
 
 Tried and **not** merged (all in `CHANGELOG.md`): facts blocks (v2, v4, E1b, E1c), a "way out" for unknown details
 (v5, v9, v11), questions first (v6, v8), counting included lines (v10 "extra lines"), a stricter `setup_waived`
@@ -75,9 +77,9 @@ Round-to-round noise is about ±900 EUR. Bars after 13:45 use the cheaper catalo
 before.
 </details>
 
-## Starter vs v10-tools, section by section
+## Starter vs v15, section by section
 
-The full line diff is in [`diffs/prompt_starter_to_v10_tools_haiku.diff`](diffs/prompt_starter_to_v10_tools_haiku.diff).
+The full line diff is in [`diffs/prompt_starter_to_v15.diff`](diffs/prompt_starter_to_v15.diff); what v15 changed on top of v10-tools: [`diffs/prompt_v10_tools_to_v15.diff`](diffs/prompt_v10_tools_to_v15.diff).
 
 ```mermaid
 flowchart LR
@@ -85,7 +87,7 @@ flowchart LR
         S1["Phase 1 · Opening and offer<br/>present our best plan straight away<br/>'around 50 euros'"]
         S2["Phase 2 · Objections and closing<br/>'do whatever it takes'<br/>'let them decide in their own time'"]
     end
-    subgraph V["v10-tools prompt"]
+    subgraph V["v15 prompt"]
         V0["Style: English, 2 short sentences,<br/>one question, answer first"]
         V1["1 · Opening and needs<br/>needs + budget in ≤2 turns"]
         V2["2 · The offer<br/>find_plan → price_quote → one plan"]
@@ -97,7 +99,7 @@ flowchart LR
     S2 -.rewritten.-> V3 & V4 & V5
 ```
 
-| Topic | Starter | v10-tools |
+| Topic | Starter | v15 |
 |---|---|---|
 | Turn length | "explain all its benefits in detail" | "two short sentences, with at most one question" (buyers hang up after 3 sentences in a row) |
 | First turn | introduce Nimbus and why you call | opening also asks "do you need fiber, mobile lines, or both?" |

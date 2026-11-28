@@ -1,5 +1,5 @@
 {
-  "_comment": "Node tree of workflow 'Nimbus sales agent (baseline)' (use_case_id 01a21eb1-bd5b-727b-b159-e25e9cbc5c4d, slug f35h37xm5tv2) on branch coach/v10-full-tools-haiku (id 01a2225c-1e97-7e63-a9e5-f031ccd91755), head commit 01a2226f-2f27-7375-9bc5-9661bc2c3e58. 13 nodes, 12 edges. 'status' compares with the starter workflow (org setup commit 01a21eb1-beaf-73be-8628-3933b21241d4), checked with compare_commits.",
+  "_comment": "Node tree of workflow 'Nimbus sales agent (baseline)' (use_case_id 01a21eb1-bd5b-727b-b159-e25e9cbc5c4d, slug f35h37xm5tv2) on development-branch (id 01a21eb1-bd61-77c5-a5a2-10f5b9dabafe), v15, head commit 01a22286-a70e-70f5-9933-f987b6bbe741 (compare_commits against v10-tools 01a2226f-dd46: only the Prompt node differs, its text). 13 nodes, 12 edges. 'status' compares with the starter workflow (org setup commit 01a21eb1-beaf-73be-8628-3933b21241d4), checked with compare_commits.",
   "main_path": "Web call -> Nimbus sales agent -> Prompt (rule 1 of the 13:45 update: untouched)",
   "nodes": [
     {"id": "01a21eb1-bd89-7fb1-869a-254b8e47dbec", "name": "Web call", "type": "trigger", "parent": null, "status": "unchanged"},

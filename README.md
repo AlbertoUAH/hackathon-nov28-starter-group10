@@ -56,16 +56,17 @@ workflow itself: new tools, code nodes, extra logic. **What may not:** the names
 
 | | Starter | Now (live on `development-branch`) |
 |---|---|---|
-| Prompt | 253 words, two phases: "present our best plan straight away", "do whatever it takes" | **1,427 words**, five sections: needs first, offer from live tools, objection ladder, fact list, explicit close |
+| Prompt | 253 words, two phases: "present our best plan straight away", "do whatever it takes" | **1,537 words**, five sections: needs first, offer from live tools, objection ladder, fact list, explicit close |
 | Opening message | who we are and why we call | same, **plus the first question** ("do you need fiber, mobile lines, or both?") |
 | Tools | `get_catalog`, `price_quote`, `create_order` | the same three, untouched, **+ `find_plan` + `get_policy`** |
 | Workflow nodes | 9 | **13** (each new tool has its own Twin query node) |
 | Model | `gpt-5.6-luna` | **`claude-haiku-5-5`** |
 | Main path | web call → agent → prompt | unchanged |
-| Where prices and discount limits live | typed into the prompt | **read live from the Twin** |
+| Where prices and discount limits live | - | **read live from the Twin** |
 
-The live version is branch `coach/v10-full-tools-haiku` of the HappyRobot workflow (commit `01a2226f-2f27`), merged into
-`development-branch` at 13:54 UTC and deployed as *Deployment ee1bbc6*. It is exported, file by file, in
+The live version is **v15**: merge commit `01a22286-a70e` on `development-branch`, deployed at 14:19 UTC (15:19 Madrid) as
+*Deployment 6bbe741*. It is the v10-tools rewrite (branch `coach/v10-full-tools-haiku`, 13:54 UTC) plus five prompt edits;
+tools and model are unchanged. HappyRobot's *production* environment has no deployment: `development-branch` is the one scored. It is exported, file by file, in
 [`happyrobot/`](happyrobot/README.md).
 
 ```mermaid
@@ -180,8 +181,9 @@ a fallback; `price_quote` is still the only source of a price that counts; `crea
 
 ### 2.3 Prompt changes
 
-The prompt went from the starter's 253 words to 1,427 through five deployed changes. Each was a separate HappyRobot
-branch, measured on the public buyers before merging, except v13 and v10-tools, which were deployed without a recorded round.
+The prompt went from the starter's 253 words to 1,537 through six deployed changes. Each was a separate HappyRobot
+branch; v3, v7 and v12 were measured on the public buyers before merging, v13, v10-tools and v15 were deployed first and
+scored afterwards (see 2.4).
 
 ![Prompt length by deployed version](docs/img/prompt_size.svg)
 
@@ -208,7 +210,8 @@ gitGraph
     branch coach/v10-full-tools-haiku
     commit id: "v10-tools: rewrite + 2 tools + haiku"
     checkout main
-    merge coach/v10-full-tools-haiku id: "13:54 live"
+    merge coach/v10-full-tools-haiku id: "13:54 v10-tools"
+    commit id: "v15: competitor facts, calls, close" tag: "14:19 live"
 ```
 
 (`main` is `development-branch`; times UTC, Madrid is UTC+1.)
@@ -220,6 +223,7 @@ gitGraph
 | **v12** | policy correction after the market update: "5, then 10 percent, never more"; dropped an alternative that now cost more |
 | **v13** | **a lower price from another operator is a price objection**: never invite to compare, give one reason to stay, then the same ladder |
 | **v10-tools** | **full rewrite**: short turns, needs and budget first, offer from `find_plan`, discounts from `get_policy`, explicit competitor paragraph, fact list, strict close; no hard-coded prices or limits; model `claude-haiku-5-5` |
+| **v15** | five edits on v10-tools, no tool or model change: **competitor answered with our facts first** (never with a question about the rival) and the policy discount allowed when the rival is cheaper; "calls included" answered first; setup fee named as a separate one-time amount; closing question not repeated more than twice; callback instead of hanging up; no re-introduction unless asked |
 
 **Starter vs live, by topic:**
 
@@ -230,13 +234,13 @@ gitGraph
 | Price | "around 50 euros a month" | "never say a price that did not come from `price_quote`" |
 | Plan choice | "present our best plan" | the cheapest plan from `find_plan` that covers everything; nothing added that was not asked |
 | Discounts | "do whatever it takes … best possible price" | last step only; cap and steps from `get_policy`; commitment and month-13 price said in the same sentence |
-| Competitor | – | no criticism, no guessing; ask once what their offer includes; say what ours gives for certain; never match a price `price_quote` does not give |
+| Competitor | – | no criticism, no guessing; **answer first with what our plan gives for certain** (speed, lines, data, no commitment, 48 h installation, keep the number); if the rival is cheaper, the policy discount; never match a price `price_quote` does not give |
 | Unknown detail | – | one short clause, the closest true fact, "no commitment at list price", ask for the decision; never invent, never send them elsewhere |
 | Not interested | "always try to leave with a sale" | one question, then thank and end; never sell what is not needed |
-| Close | "don't pressure them for a yes" | ask directly; `create_order` once, after a clear unconditional yes, with the last quote's values |
+| Close | "don't pressure them for a yes" | ask directly, never the same question more than twice in a row; `create_order` once, after a clear unconditional yes, with the last quote's values; offer a callback instead of ending the call |
 
 Read it all: [`happyrobot/workflow/prompt.md`](happyrobot/workflow/prompt.md) · line diff:
-[`docs/diffs/prompt_starter_to_v10_tools_haiku.diff`](docs/diffs/prompt_starter_to_v10_tools_haiku.diff) · every step in
+[`docs/diffs/prompt_starter_to_v15.diff`](docs/diffs/prompt_starter_to_v15.diff) · every step in
 detail: [`docs/PROMPT_EVOLUTION.md`](docs/PROMPT_EVOLUTION.md).
 
 ### 2.4 Results and status
@@ -248,9 +252,19 @@ detail: [`docs/PROMPT_EVOLUTION.md`](docs/PROMPT_EVOLUTION.md).
   v9, v10, v11). Round-to-round noise is about ±900 EUR.
 - **After 13:45** the catalog got cheaper and the rules changed, so later numbers start a new scale (the v14 bar). v14 was
   measured and not merged; its rounds exposed the `price_quote` default-discount trap above.
-- **Honest status of the live version.** v10-tools is deployed (13:54 UTC) and is the scored agent. It has **no measured
-  result recorded in the CHANGELOG yet**, and the model changed twice that afternoon (`gpt-5.6-luna` → `gpt-6-luna` at
-  13:25 → `claude-haiku-5-5` at 13:54), so results before and after are not comparable. We say so rather than hide it.
+- **Money sold on the scorer rounds (v15).** The scorer rounds are 20 simulated buyers with a BlueWave objection (1 run
+  each, valued by `coach/score.py` with the 13:45 catalog). **v15 sold 8,321 EUR: 13 of 20 buyers bought, 0 penalties**
+  (15:30 Madrid). The two previous deployed versions on the same rounds: v10-tools 7,261 EUR (12 of 19 sales, 15:00) and the
+  hand-made v13 5,356 EUR (8 of 20, 14:45). The currency is euros: an order is worth 12 × the final monthly fee plus
+  the setup fee.
+
+![EUR sold per scorer round](docs/img/scorer_rounds.svg)
+
+- **How to read those numbers.** One run per buyer and a noise of about ±1,300 EUR per round: the climb from 5,356 to 8,321
+  EUR is the direction we expected, not proof that v15 beats v10-tools by 1,060 EUR. The model also changed during the
+  afternoon (`gpt-5.6-luna` → `gpt-6-luna` at 13:25 → `claude-haiku-5-5` at 13:54), so older numbers are not comparable. The
+  coach itself did not measure v10-tools or v15 before deploying; we say so rather than hide it. Order values are matched to
+  the `orders` table of the Twin and to the Northstar "Order only after an explicit yes" verdict, as in `coach/score.py`.
 
 ---
 
@@ -278,7 +292,7 @@ flowchart TD
 | Skill `nimbus-propose` | turns one cause into one small, general prompt change, behind 8 guardrails (no buyer-specific text, no made-up prices, no discount above policy, no tricks) |
 | Skill `nimbus-sync-rules` | checks `coach/rules.json` and the deployed prompt against the Twin (catalog, extras, discount cap); it would have caught the 13:45 change automatically |
 | Subagents `coach-runner`, `coach-collector` (Haiku) | launch the tests and fetch graded runs; they copy no number |
-| [`coach/`](coach/README.md) code | `score.py` values a run like the scorer, `decide.py` applies the merge rule, `extract.py`/`transcripts.py` read raw MCP output, `sync_rules.py` checks the rules; 57 tests |
+| [`coach/`](coach/README.md) code | `score.py` values a run like the scorer, `decide.py` applies the merge rule, `extract.py`/`transcripts.py` read raw MCP output, `sync_rules.py` checks the rules; 63 tests |
 | Own tests ([`tests/adversarial/`](tests/adversarial)) | 16 buyers the coach never trains on (10 train, 6 holdout), so it cannot just memorise the 20 public ones |
 
 The principle that shaped it: **numbers come from code, causes come from reading calls, and a change is judged on buyers
@@ -310,7 +324,7 @@ The coach asks a human before any merge; merging into `development-branch` deplo
 [`coach/config.json`](coach/config.json). Authoring uses a Classic session.
 
 ```bash
-cd coach && python3 -m unittest                       # 57 tests of the scorer, the decision rule and the extractors
+cd coach && python3 -m unittest                       # 63 tests of the scorer, the decision rule and the extractors
 python3 decide.py BASE CANDIDATE                      # base vs candidate, public and own buyers
 python3 sync_rules.py TWIN.json PROMPT.md             # rules and prompt vs the Twin (see the nimbus-sync-rules skill)
 python3 ../docs/img/make_charts.py                    # redraw the charts of this README

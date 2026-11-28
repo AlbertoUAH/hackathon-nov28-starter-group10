@@ -119,7 +119,7 @@ Measured on the v14 branch (prompt v13 minus one sentence, model `gpt-6-luna`, 2
 in 4 calls were made without `discount_pct`, and **2 of the 12 orders were worth 0 because of it** (P-015 828 EUR and
 P-020 588 EUR, run ids `acc231c2` and `125fb0cc`).
 
-The v10-tools prompt avoids it with one rule: *"In price_quote send discount_pct 0 and setup_waived false, unless a step
+The v10-tools prompt, and v15 after it, avoid it with one rule: *"In price_quote send discount_pct 0 and setup_waived false, unless a step
 below says otherwise"*, and *"call create_order … with the values of your last price_quote"*. The run checked for this
 export (`d0ef8cd5`) sends `discount_pct: "0"` on every quote.
 

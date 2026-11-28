@@ -13,8 +13,13 @@ change:   commit 01a22286-a70e (merge of 01a22284-5351), prompt only, tools and 
           our facts first, never with a question about the rival, and the policy discount allowed when the rival is cheaper;
           "calls included" answered first; one-time setup fee named separately; the closing question is not asked more than
           twice in a row; callback offered instead of ending the call. Exported to `state/prompts/deployed_01a22286_a70e.md`
-result:   not measured by the coach when this was written. The 15:15 evaluator pass is the first one on this version. Watch the
-          discount: it must respect the policy maximum and name the commitment and the price it returns to
+result:   scorer round at 15:30 Madrid (20 BlueWave buyers S-001..S-020, 1 run each, valued by `coach/score.py`): **8,321 EUR,
+          13 of 20 sales, 0 penalties** (no discount above the maximum, no double order, no price outside the quotes). Previous
+          deployed versions on the same rounds: v10-tools 7,261 EUR (12 of 19), v13 5,356 EUR (8 of 20). The currency is EUR.
+          One run per buyer, noise about +-1300 EUR: +1,060 EUR over v10-tools is the expected direction, not proof. Not measured
+          by the coach before the deploy. Deployed as Deployment 6bbe741 on the development environment (the HappyRobot
+          "production" environment has none). Exported in `happyrobot/` (prompt 1,537 words), diff in
+          `docs/diffs/prompt_v10_tools_to_v15.diff`
 
 ## v14 · 15:05 · not merged
 made by:  coach (Claude Code; the change comes from `nimbus-sync-rules`, the only problem `coach/sync_rules.py` found

@@ -1,7 +1,7 @@
 """Draw the charts used in docs/ as plain SVG (no plotting library needed).
 
 Usage, from the repo root:  python3 docs/img/make_charts.py
-Writes docs/img/eur_per_round.svg and docs/img/prompt_size.svg.
+Writes docs/img/eur_per_round.svg, docs/img/scorer_rounds.svg and docs/img/prompt_size.svg.
 
 Numbers for eur_per_round come from CHANGELOG.md (mean EUR per round over the 20 public buyers, computed by
 coach/score.py, "strict"). The ones after the 13:45 market update use the new catalog and are not comparable with
@@ -77,6 +77,37 @@ def eur_chart() -> str:
     return "\n".join(s)
 
 
+# Scorer rounds after the 13:45 update: the 20 BlueWave buyers S-001..S-020, 1 run each, valued by coach/score.py.
+SCORER = [("v13 (hand)", 5356, 8, "14:45"), ("v10-tools", 7261, 12, "15:00"), ("v15 (live)", 8321, 13, "15:30")]
+
+
+def scorer_chart() -> str:
+    W, H, left, right, top, bottom = 640, 330, 64, 24, 70, 60
+    pw, ph = W - left - right, H - top - bottom
+    vmax = 10000
+    slot = pw / len(SCORER)
+    bw = slot - 60
+    y = lambda v: top + ph - v / vmax * ph
+    s = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' width='{W}' height='{H}' {FONT} role='img' "
+         f"aria-label='EUR sold in the scorer rounds on the 20 BlueWave buyers, by deployed version'>",
+         f"<rect width='{W}' height='{H}' fill='#ffffff'/>",
+         f"<text x='{left}' y='28' font-size='17' font-weight='600' fill='{INK}'>EUR sold per scorer round, 20 buyers</text>",
+         f"<text x='{left}' y='48' font-size='12' fill='{INK2}'>1 run per buyer, coach/score.py · noise about +-1,300 EUR, so one round is not proof</text>"]
+    for v in range(0, vmax + 1, 2500):
+        s.append(f"<line x1='{left}' x2='{W - right}' y1='{y(v):.1f}' y2='{y(v):.1f}' stroke='{GRID}' stroke-width='1'/>")
+        s.append(f"<text x='{left - 8}' y='{y(v) + 4:.1f}' font-size='11' fill='{INK2}' text-anchor='end'>{v:,}</text>")
+    for i, (ver, val, sales, t) in enumerate(SCORER):
+        x = left + i * slot + 30
+        s.append(f"<path d='{rounded_top_bar(x, y(val), bw, top + ph - y(val))}' fill='{BLUE}'>"
+                 f"<title>{ver} at {t} Madrid: {val:,} EUR, {sales} sales of 20</title></path>")
+        s.append(f"<text x='{x + bw / 2:.1f}' y='{y(val) - 6:.1f}' font-size='12' font-weight='600' fill='{INK}' text-anchor='middle'>{val:,} EUR</text>")
+        s.append(f"<text x='{x + bw / 2:.1f}' y='{top + ph + 18:.1f}' font-size='12' fill='{INK}' text-anchor='middle'>{ver}</text>")
+        s.append(f"<text x='{x + bw / 2:.1f}' y='{top + ph + 33:.1f}' font-size='10.5' fill='{INK2}' text-anchor='middle'>{sales} of 20 sales · {t}</text>")
+    s.append(f"<line x1='{left}' x2='{W - right}' y1='{top + ph}' y2='{top + ph}' stroke='{INK2}' stroke-width='1'/>")
+    s.append("</svg>")
+    return "\n".join(s)
+
+
 def words(path: Path) -> int:
     return len(re.sub(r"<!--.*?-->", "", path.read_text(), flags=re.S).split())
 
@@ -85,18 +116,19 @@ def prompt_chart() -> str:
     rows = [("v1 starter", ROOT / "state/prompts/baseline_v1.md"),
             ("v3 ask for the yes", ROOT / "state/prompts/dev_e2_merged.md"),
             ("v13 competitor price", ROOT / "happyrobot/prompts/v13_competitor_price.md"),
-            ("v10-tools (live)", ROOT / "happyrobot/workflow/prompt.md")]
+            ("v10-tools", ROOT / "happyrobot/prompts/v10_tools.md"),
+            ("v15 (live)", ROOT / "happyrobot/workflow/prompt.md")]
     data = [(label, words(p)) for label, p in rows]
     W, left, right, top, rowh = 760, 170, 70, 64, 40
     H = top + rowh * len(data) + 30
-    vmax = 1600
+    vmax = 1800
     pw = W - left - right
     s = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' width='{W}' height='{H}' {FONT} role='img' "
          f"aria-label='Prompt length in words by deployed version'>",
          f"<rect width='{W}' height='{H}' fill='#ffffff'/>",
          f"<text x='20' y='28' font-size='17' font-weight='600' fill='{INK}'>Prompt length, words</text>",
          f"<text x='20' y='47' font-size='12' fill='{INK2}'>Deployed versions of the Nimbus sales agent prompt</text>"]
-    for v in range(0, vmax + 1, 400):
+    for v in range(0, vmax + 1, 600):
         x = left + v / vmax * pw
         s.append(f"<line x1='{x:.1f}' x2='{x:.1f}' y1='{top - 6}' y2='{H - 24}' stroke='{GRID}'/>")
         s.append(f"<text x='{x:.1f}' y='{H - 10}' font-size='11' fill='{INK2}' text-anchor='middle'>{v}</text>")
@@ -114,5 +146,6 @@ def prompt_chart() -> str:
 
 if __name__ == "__main__":
     (OUT / "eur_per_round.svg").write_text(eur_chart())
+    (OUT / "scorer_rounds.svg").write_text(scorer_chart())
     (OUT / "prompt_size.svg").write_text(prompt_chart())
     print("wrote", OUT / "eur_per_round.svg", OUT / "prompt_size.svg")

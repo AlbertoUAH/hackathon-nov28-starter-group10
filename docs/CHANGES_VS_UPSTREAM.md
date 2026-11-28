@@ -20,7 +20,7 @@ flowchart LR
         R1["README.md · rewritten:<br/>our changes, tools, prompts, run"]
         R2["CHANGELOG.md · 15+ entries"]
         R3["CLAUDE.md (root) + coach/ code, tests, skills, agents"]
-        R4["HappyRobot workflow v10-tools<br/>5 tools · 1,427-word prompt · claude-haiku-5-5<br/>exported to happyrobot/"]
+        R4["HappyRobot workflow v15<br/>5 tools · 1,537-word prompt · claude-haiku-5-5<br/>exported to happyrobot/"]
     end
     U1 --> R1
     U2 --> R2
@@ -30,10 +30,10 @@ flowchart LR
 
 ## 1. The sales agent (HappyRobot)
 
-| Part | Starter | Now (v10-tools, live) | Where |
+| Part | Starter | Now (v15, live) | Where |
 |---|---|---|---|
 | Nodes | 9 | 13 | [`happyrobot/workflow/nodes.json`](../happyrobot/workflow/nodes.json) |
-| Prompt | 253 words, 2 phases | 1,427 words, style rules + 5 sections | [`happyrobot/workflow/prompt.md`](../happyrobot/workflow/prompt.md), [diff](diffs/prompt_starter_to_v10_tools_haiku.diff) |
+| Prompt | 253 words, 2 phases | 1,537 words, style rules + 5 sections | [`happyrobot/workflow/prompt.md`](../happyrobot/workflow/prompt.md), [diff](diffs/prompt_starter_to_v15.diff) |
 | Opening message | introduce Nimbus and why you call | same, plus "do you need fiber, mobile lines, or both?" | [`happyrobot/workflow/agent.json`](../happyrobot/workflow/agent.json) |
 | Model | `gpt-5.6-luna` | `claude-haiku-5-5` | same |
 | Tools | `get_catalog`, `price_quote`, `create_order` | the same three, unchanged, **plus `find_plan` and `get_policy`** | [`happyrobot/tools/`](../happyrobot/tools/), [`docs/TOOLS.md`](TOOLS.md) |
@@ -92,5 +92,5 @@ flowchart TD
 | `price_quote` applies the maximum discount when `discount_pct` is omitted (`COALESCE` in `compute_quote.sql`) | the order no longer matches the last quote and is worth 0 (2 of 12 orders in the v14 rounds) | v10-tools prompt always sends `discount_pct 0`; the tool itself cannot be changed (rule 2) |
 | `orders` has no branch or run column | KPIs mix all branches | documented in [`KPIS.md`](KPIS.md) |
 | Model changed at 13:25 UTC without a CHANGELOG entry (`gpt-5.6-luna` → `gpt-6-luna`), then to `claude-haiku-5-5` with v10-tools | results before and after are not comparable | recorded here and in `happyrobot/workflow/agent.json` |
-| v10-tools was deployed at 13:54 UTC with no CHANGELOG entry or recorded test result at export time | the coach-loop log is missing its latest deployed change | to be added by its author |
+| v10-tools (13:54 UTC) and v15 (14:19 UTC) were deployed before the coach measured them | the only numbers are the scorer rounds (7,261 and 8,321 EUR, 1 run per buyer, noise about ±1,300) | both have a CHANGELOG entry now; the coach's own evidence is in its author's session |
 | Opening message not readable with the team's MCP permissions | exported from a real call instead | `happyrobot/workflow/agent.json` |
