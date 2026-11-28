@@ -4,6 +4,56 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## hand-v10-tools · 14:54 · deployed
+made by:  hand (Alonso), not by the coach. Read-only audit by the coach at 14:58
+evidence: commit 01a2226f-dd46 "v10 tools: live plan finder and policy lookup, smaller model, rewritten prompt and opening"
+change:   prompt rewritten, two new tools (`find_plan`, `get_policy`), model gpt-6-luna -> claude-haiku-5-5. Prompt and tools
+          exported to `state/prompts/deployed_01a2226f_dd46.md` and `deployed_01a2226f_tools.md`
+result:   not measured by the coach when this was written. Three things changed at once (prompt, tools, model), so a drop
+          could not be attributed. The README does not list the model or new tools among the things teams may change
+
+## hand-v13-competitor · 14:40 · deployed
+made by:  hand (Alberto), not by the coach
+evidence: commit 01a22262-b9ae "v13: a lower price from another operator is a price objection"
+change:   price-objection paragraph: never suggest comparing, one concrete reason to stay, then the usual steps. Same intent
+          as the coach's v12-competitor below (built 14:13, never merged)
+result:   not measured by the coach. The coach's own measurement of the equivalent rule is in the next entry
+
+## v13-offer-lines · 14:27 · not deployed
+made by:  coach (`/coach`, skill nimbus-propose)
+evidence: ranking of lost calls on the live version (72 runs, 32 without sale): 2 calls add a line the plan already includes
+          (S-008 quotes 81 instead of 69 EUR, over budget); 3 calls miss Fiber 300 + extra line at 37 EUR for a 38 EUR budget
+          (P-011, S-011 x2)
+change:   `coach/v13-offer-lines` (commit 01a22255-8a01), on top of v12-competitor: "If 300 Mb is enough and the price is a
+          problem, Fiber 300 plus one extra line is cheaper and still covers it" and "These plans already include their
+          unlimited lines: never add an extra line to Fiber 1G + 2 Unlimited"
+result:   incomplete when stopped: public 5409 EUR (35 of 40 runs), BlueWave buyers 24 of 38 runs collected, no decision.
+          No penalties. Not merged: development moved under it (see the two hand entries above)
+
+## hand-model-switch · 14:24 · deployed
+made by:  hand (Alberto), commits 01a22240-daf2 "changed model to gpt terra" and 01a22254-5e9d "back to luna"
+evidence: `compare_commits` shows only the Prompt node changed; text identical, model gpt-5.6-luna -> gpt-6-luna
+change:   model only. Found by the coach while preparing a merge: everything it had measured ran on gpt-5.6-luna
+result:   coach check, public buyers, 2 runs each: v12 on gpt-5.6-luna 5182 EUR (40 runs) vs v12 on gpt-6-luna 6540 EUR
+          (39 runs, 2 price_mismatch). Different batches, noise about +-1000: no evidence that the new model hurts
+
+## scorer-1415 · 14:15 · check of the deployed version
+made by:  coach
+evidence: evaluator pass on 20 BlueWave buyers, deployed policy fix, 1 run each
+change:   none
+result:   5570 EUR, 9 of 20 sales, 0 penalties, no discount above 10%; v7 at 13:47 had 6085 EUR, 9 of 19. The 515 EUR gap is
+          one buyer (S-002) and within single-run noise, so the policy fix did not cause the leaderboard drop
+
+## v12-competitor · 14:13 · not deployed (superseded)
+made by:  coach (`/coach`, skills nimbus-diagnose + nimbus-propose)
+evidence: BlueWave buyers on the live v7 + policy fix: in 6 of the lost calls Pablo concedes the rival ("it may be worth
+          comparing", S-007 86f48f7c, 584abfb3) or gives no concrete argument (S-009, S-002)
+change:   `coach/v12-competitor` (commit 01a22248-f815): ask once what the other offer includes, give one true reason from
+          the facts, ask for the decision; never claim anything about the other company, never match a price off-catalog
+result:   public buyers 4608 -> 5182 EUR per round (20 -> 40 runs, P(gain>0) about 85%); BlueWave buyers 5115 -> 6045
+          (43 -> 42 runs, about 91%). No penalties. Below the +1300 EUR merge rule, so it needed a human OK. Not merged: Alberto had merged an equivalent rule (01a22262-b9ae) and the model had changed. The rule
+          asked the other offer's content in 24 of 30 BlueWave calls (0 of 32 before) and conceded the rival in 0 (2 before)
+
 ## v12-policy · 14:04 · deployed
 made by:  coach (deployed on Javi's OK without the 3-round rule: it is a policy correction, not a sales change)
 evidence: Nimbus changed its Twin at 13:45: discount_policy max 15% -> 10% (steps 5,10); FIB_600_2 55 -> 49 EUR

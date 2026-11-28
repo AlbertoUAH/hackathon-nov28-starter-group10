@@ -89,6 +89,14 @@
     "v12-policy": {
       "public": "coach/v12-policy-fix",
       "own": "coach/eval-own-v7"
+    },
+    "v12": {
+      "public": "coach/v12-competitor",
+      "own": "coach/eval-bw-v12"
+    },
+    "v13": {
+      "public": "coach/v13-offer-lines",
+      "own": "coach/eval-bw-v13"
     }
   },
   "scorer_test_ids": [
