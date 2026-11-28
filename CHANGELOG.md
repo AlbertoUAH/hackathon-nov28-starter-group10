@@ -4,13 +4,34 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
-## hand-v10-tools · 14:54 · deployed
-made by:  hand (Alonso), not by the coach. Read-only audit by the coach at 14:58
-evidence: commit 01a2226f-dd46 "v10 tools: live plan finder and policy lookup, smaller model, rewritten prompt and opening"
-change:   prompt rewritten, two new tools (`find_plan`, `get_policy`), model gpt-6-luna -> claude-haiku-5-5. Prompt and tools
-          exported to `state/prompts/deployed_01a2226f_dd46.md` and `deployed_01a2226f_tools.md`
-result:   not measured by the coach when this was written. Three things changed at once (prompt, tools, model), so a drop
-          could not be attributed. The README does not list the model or new tools among the things teams may change
+## v15 · 15:19 · deployed
+made by:  coach (Alonso's coach; the commit says "from the 15:00 scoring run". Javi confirmed that v10 came from that
+          coach, and v15 is its next cycle: to confirm with Alonso)
+evidence: the 15:00 evaluator pass (see v10-tools below): 2 of the 8 buyers that changed were BlueWave buyers that left
+          (S-007, S-016); the rest of the evidence is in Alonso's session, not exported here yet (to add)
+change:   commit 01a22286-a70e (merge of 01a22284-5351), prompt only, tools and model unchanged: competitor answered with
+          our facts first, never with a question about the rival, and the policy discount allowed when the rival is cheaper;
+          "calls included" answered first; one-time setup fee named separately; the closing question is not asked more than
+          twice in a row; callback offered instead of ending the call. Exported to `state/prompts/deployed_01a22286_a70e.md`
+result:   not measured by the coach when this was written. The 15:15 evaluator pass is the first one on this version. Watch the
+          discount: it must respect the policy maximum and name the commitment and the price it returns to
+
+## v10-tools · 14:54 · deployed
+made by:  coach (Alonso's coach: a Claude prompt run through the happyrobot MCP that pools runs per buyer, contrasts won
+          and lost calls and writes one general rule; confirmed by Javi, who asked Alonso). Branch `coach/v10-full-tools-haiku`
+evidence: the runs and lost calls that coach read live in Alonso's session and are not exported here yet (to add)
+change:   commit 01a2226f-dd46 (merge of 01a2226f-2f27): prompt rewritten with positive rules (needs before the offer,
+          cheapest covering plan at list price, answer with the fact and then ask for the decision), new read-only tools
+          `find_plan` and `get_policy` so prices, fees and the discount cap are read at call time and not hard-coded,
+          model gpt-6-luna -> claude-haiku-5-5. Prompt and tools exported to `state/prompts/deployed_01a2226f_dd46.md`
+          and `deployed_01a2226f_tools.md`
+result:   evaluator pass at 15:00 (20 buyers with a BlueWave objection, 1 run each, valued by `coach/score.py`): 7261 EUR,
+          12 of 19 sales, 0 penalties, the same figure the leaderboard showed. The previous pass (Alberto's v13, 14:45):
+          5356 EUR, 8 of 20. Six buyers gained (S-009 +744, S-012 +828, S-010 +504, S-011 +444, S-006 +348, S-004 +180),
+          two lost (S-007, S-016, 588 EUR each, both BlueWave). One run per buyer, noise about +-1300 EUR, so one pass is
+          not proof. Prompt, tools and model changed together: a later drop could not be attributed. Javi states that
+          changing the model and adding tools is allowed; the README's table does not list them and we have no written
+          confirmation from the organisers
 
 ## hand-v13-competitor · 14:40 · deployed
 made by:  hand (Alberto), not by the coach

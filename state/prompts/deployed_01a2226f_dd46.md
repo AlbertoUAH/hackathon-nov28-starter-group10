@@ -2,9 +2,9 @@
 Prompt deployed on development-branch at commit 01a2226f-dd46-7f64-8147-af818ee1bbc6
 (deployed 2026-11-28 13:54Z = 14:54 Madrid). Exported read-only by the coach with get_node_schema.
 model: claude-haiku-5-5
-made by: hand (Alonso, "v10 tools: rewritten prompt and opening, live find_plan and get_policy tools,
+made by: coach (Alonso's coach; commit "v10 tools: rewritten prompt and opening, live find_plan and get_policy tools,
 no hardcoded prices or discount limits, model claude-haiku-5-5"), on top of Alberto's v13 competitor rule (01a22262-b9ae).
-Not measured by the coach at export time. Later commits may supersede it: see CHANGELOG.md.
+Evaluator pass at 15:00: 7261 EUR, 12 of 19 sales (see CHANGELOG.md). Later commits may supersede it.
 -->
 
 # Nimbus Telecom · outbound sales
