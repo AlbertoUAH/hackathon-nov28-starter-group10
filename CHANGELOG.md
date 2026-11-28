@@ -11,7 +11,7 @@ evidence: v7 quoted an extra line the plan already included in P-008 3/5, T02 3/
 change:   `coach/v10-extra-lines` on v7, one line in "Choosing the offer": count the lines a plan already includes
           before adding extras; never add an extra they did not ask for. Never merged
 result:   vs v7, scored by `coach/decide.py`. Public 20, 3 runs each: 8053 -> 7106 (-947), decision discard;
-          P-003 3/3 -> 1/3 (now quotes the mesh, 74 EUR over a 72 EUR limit). Own 16, 3 runs each: .
+          P-003 3/3 -> 1/3 (now quotes the mesh, 74 EUR over a 72 EUR limit). Own 16: 6316 -> 5898 (-418; H02 and T04 short of 3 graded runs).
           Mechanism worked: no extra-line quotes left in P-008, but P-008 still 0/3 (buyer declines over ping)
 
 ## v10 · 12:58 · rolled back
