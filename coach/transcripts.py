@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from extract import RUNS_TOOL, extract_calls, parse_log, _grade, _transcripts
+from extract import extract_calls, parse_log, _grade, _newest_runs, _transcripts
 from score import load_rules, score_run
 
 Json = dict[str, Any]
@@ -62,8 +62,7 @@ def main(argv: list[str]) -> int:
         return 2
     out_dir, tests, branches = Path(argv[0]), argv[1].split(","), argv[2].split(",")
     calls = [c for log in argv[3:] for c in parse_log(Path(log).read_text().splitlines())]
-    runs = {r["id"]: r for name, _, data in calls if name == RUNS_TOOL
-            for r in data.get("runs", {}).get("runs", [])}
+    runs = _newest_runs(calls)
     found, rules = _transcripts(calls), load_rules()
     out_dir.mkdir(parents=True, exist_ok=True)
     for branch in branches:

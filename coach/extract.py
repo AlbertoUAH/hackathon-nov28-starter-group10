@@ -104,11 +104,21 @@ def _grade(run: Json) -> str | None:
     return grades[0] if grades else None
 
 
+def _newest_runs(calls: list[Call]) -> dict[str, Json]:
+    """One state per run: the most recently updated one, whatever order the logs come in."""
+    newest: dict[str, Json] = {}
+    for name, _, data in calls:
+        for run in data.get("runs", {}).get("runs", []) if name == RUNS_TOOL else []:
+            seen = newest.get(run["id"])
+            if seen is None or run.get("updated_at", "") >= seen.get("updated_at", ""):
+                newest = {**newest, run["id"]: run}
+    return newest
+
+
 def build_records(calls: list[Call],
                   scenarios: dict[str, str]) -> tuple[dict[str, list[Json]], list[str]]:
     """Group scored-ready records by branch@commit and list the runs left out."""
-    runs = {run["id"]: run for name, _, data in calls if name == RUNS_TOOL
-            for run in data.get("runs", {}).get("runs", [])}
+    runs = _newest_runs(calls)
     transcripts = _transcripts(calls)
     groups: dict[str, list[Json]] = {}
     problems: list[str] = []

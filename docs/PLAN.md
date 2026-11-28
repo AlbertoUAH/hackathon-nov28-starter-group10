@@ -31,7 +31,8 @@ Principio: **lanzar e iterar todo el rato**. Cada bloque termina con algo desple
 - [x] **v7 desplegada (12:18)**: +1.907 €/ronda sobre E2 (estricta)
 - [x] v8 (apertura) y v9 (datos desconocidos) medidas en públicos y propios (12:40): ninguna mejora a v7
 - [x] v7 comprobada en 16 compradores propios: +2.035 €/ronda sobre E2
-- [ ] Empaquetar el loop del coach (comando/skill + README) y grabarlo antes de las 15:55
+- [x] Loop del coach empaquetado (12:55): `/coach`, agentes `coach-runner`/`coach-collector`, `coach/decide.py`, `coach/README.md`
+- [ ] Probar `/coach` en una sesión nueva (los agentes se cargan al arrancar) y grabar un ciclo antes de las 15:30
 - [ ] Pendientes: exigir `price_quote`; `create_order` solo con números (un pedido con "15 EUR/month" falló al escribirse); no perdonar el alta sin que lo pidan
 
 ## Hito 3 · Loop continuo (12:15–14:45)

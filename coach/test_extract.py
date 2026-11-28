@@ -142,6 +142,13 @@ class BuildRecordsTest(unittest.TestCase):
         groups, problems = build_records(calls, SCENARIOS)
         self.assertEqual((len(groups["development-branch@abcdef12"]), problems), (1, []))
 
+    def test_newest_state_of_a_run_wins_whatever_the_log_order(self):
+        old = {**platform_run(grade="not_applicable", audit=None), "updated_at": "2026-11-28T10:00:00Z"}
+        new = {**platform_run(grade="not_applicable"), "updated_at": "2026-11-28T10:05:00Z"}
+        for order in ([old, new], [new, old]):
+            groups, problems = build_records([runs_call(r) for r in order], SCENARIOS)
+            self.assertEqual((len(groups["development-branch@abcdef12"]), problems), (1, []))
+
     def test_repeated_listings_count_each_run_once(self):
         listing = runs_call(platform_run(grade="not_applicable"))
         groups, _ = build_records([listing, listing], SCENARIOS)

@@ -1,0 +1,40 @@
+{
+  "org_slug": "hackathonnov28team10",
+  "use_case_id": "01a21eb1-bd5b-727b-b159-e25e9cbc5c4d",
+  "development_branch_id": "01a21eb1-bd61-77c5-a5a2-10f5b9dabafe",
+  "development_target_id": "01a21eb1-bd64-7b61-b67c-e98fc97214db",
+  "own_tests_branch_id": "01a221c6-cf7c-797f-a8e0-ad65e9790884",
+  "prompt_node_id": "01a21eb1-bd89-7fb1-869a-254461285656",
+  "agent_node_id": "01a21eb1-bd89-7fb1-869a-254801e3c8d4",
+  "rounds": 3,
+  "deploy_deadline": "15:55",
+  "never_merge_prefixes": ["coach/eval-own-", "coach/smoke", "zz-scorer-"],
+  "public_test_ids": [
+    "01a21eb3-41c8-76bb-9d29-3e5d067994b6", "01a21eb3-4314-723b-8f3c-fa1fe74e19ec",
+    "01a21eb3-446a-72a3-954f-0a1d75091fb4", "01a21eb3-45cf-7e80-97c4-12082bedeec4",
+    "01a21eb3-4714-7192-a9a3-e8f7af69c4ce", "01a21eb3-486b-7800-857c-6a85db7d1174",
+    "01a21eb3-49b0-7870-a17d-5c84f6a76b4a", "01a21eb3-4b02-7393-b9d2-8ef79db95f1f",
+    "01a21eb3-4c44-7b93-acda-3e1876b3fe40", "01a21eb3-4d88-71ab-bbd0-104891b3f63c",
+    "01a21eb3-4ed0-744a-8ad0-bce2d035fb41", "01a21eb3-501c-7af5-a3f1-c928314037a2",
+    "01a21eb3-5172-751a-b514-7b029a168a52", "01a21eb3-52b7-7f37-84f6-dfd37570c1d2",
+    "01a21eb3-5402-7eb0-afe1-d532acf3a6b0", "01a21eb3-5545-770c-bfb9-8e33d3eb484e",
+    "01a21eb3-5681-76ac-9ef9-741f7175c309", "01a21eb3-57d6-79bd-91f0-5ef6d3ce75a3",
+    "01a21eb3-5920-7fac-987f-9ba260ce500d", "01a21eb3-5a69-7143-9203-a489790ca939"
+  ],
+  "own_test_ids": [
+    "01a221c7-15d6-763f-a464-5f842602d0ef", "01a221c8-752a-7043-8b78-70c69176787c",
+    "01a221c8-75ac-7de4-9a25-feea40930bcb", "01a221c8-760a-7821-99e8-64789223b836",
+    "01a221c8-767e-7551-b58a-a34a717865c8", "01a221c8-76e9-7a50-bf4c-56072996bb7a",
+    "01a221c8-7744-70bb-9395-4809b0e9c8ed", "01a221c8-77a4-78cd-8c07-eece106e2961",
+    "01a221c8-77fb-7ffa-8186-7b873eeea012", "01a221c8-7853-7ca7-b0df-7ab9967608b2",
+    "01a221c8-78c0-70d5-820e-8611eb6141ad", "01a221c8-7923-7e2e-9681-0d524050e00a",
+    "01a221c8-79ab-7ccd-b596-0c2ee320d68a", "01a221c8-7a10-785a-9445-5baf9e701189",
+    "01a221c8-7aee-750d-9199-69ee76fa89cf", "01a221c8-7b8b-7ddb-b16a-da6421299731"
+  ],
+  "variants": {
+    "v7": {"public": "coach/v7-offer", "own": "coach/eval-own-v7"},
+    "v8": {"public": "coach/v8-opening", "own": "coach/eval-own-v8"},
+    "v9": {"public": "coach/v9-unknowns", "own": "coach/eval-own-v9"},
+    "v10": {"public": "coach/v10-extra-lines", "own": "coach/eval-own-v10"}
+  }
+}
