@@ -115,6 +115,14 @@ def _newest_runs(calls: list[Call]) -> dict[str, Json]:
     return newest
 
 
+def missing_transcripts(calls: list[Call], branches: set[str]) -> list[str]:
+    """target_run_ids of graded runs with an order verdict but no transcript yet."""
+    found = _transcripts(calls)
+    return sorted(r["target_run_id"] for r in _newest_runs(calls).values()
+                  if r["branch_name"] in branches and r["audit_status"] == "completed"
+                  and _grade(r) in ("passed", "failed") and r["target_run_id"] not in found)
+
+
 def build_records(calls: list[Call],
                   scenarios: dict[str, str]) -> tuple[dict[str, list[Json]], list[str]]:
     """Group scored-ready records by branch@commit and list the runs left out."""

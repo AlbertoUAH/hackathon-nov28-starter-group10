@@ -1,6 +1,7 @@
 """Score a candidate variant against a base variant and print the verdict.
 
 Usage: python3 decide.py BASE NEW [LOG.jsonl ...]
+       python3 decide.py --missing VARIANT   -> target_run_ids still needing view_run
   BASE and NEW are variant names from config.json ("v7", "v10").
   Without logs it reads every subagent log of this project, in any session.
 
@@ -15,7 +16,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from extract import build_records, parse_log
+from extract import build_records, missing_transcripts, parse_log
 from score import compare, load_rules, summarize
 
 Json = dict[str, Any]
@@ -55,6 +56,11 @@ def _changes(base: list[Json], new: list[Json], rules: Json) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if len(argv) == 2 and argv[0] == "--missing" and argv[1] in CONFIG["variants"]:
+        calls = [c for log in default_logs() for c in parse_log(Path(log).read_text().splitlines())]
+        branches = set(CONFIG["variants"][argv[1]].values())
+        sys.stdout.write("".join(f"{t}\n" for t in missing_transcripts(calls, branches)))
+        return 0
     if len(argv) < 2 or argv[0] not in CONFIG["variants"] or argv[1] not in CONFIG["variants"]:
         sys.stderr.write(f"usage: decide.py BASE NEW [LOG ...]; variants: {list(CONFIG['variants'])}\n")
         return 2

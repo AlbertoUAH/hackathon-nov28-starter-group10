@@ -4,6 +4,25 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v10 · 12:58 · rolled back
+made by:  coach (hypothesis from the team)
+evidence: v7 quoted an extra line the plan already included in P-008 3/5, T02 3/3, P-011 1/3 (e.g. Fiber 1G + 2
+          Unlimited + LINE_UNL = 81 EUR over a 75 EUR budget)
+change:   `coach/v10-extra-lines` on v7, one line in "Choosing the offer": count the lines a plan already includes
+          before adding extras; never add an extra they did not ask for. Never merged
+result:   vs v7, scored by `coach/decide.py`. Public 20, 3 runs each: 8053 -> 7106 (-947), decision discard;
+          P-003 3/3 -> 1/3 (now quotes the mesh, 74 EUR over a 72 EUR limit). Own 16, 3 runs each: .
+          Mechanism worked: no extra-line quotes left in P-008, but P-008 still 0/3 (buyer declines over ping)
+
+## v10 · 12:58 · rolled back
+made by:  coach (hypothesis from Alberto)
+evidence: v7 quoted an extra line the plan already included in 3/5 P-008 calls (FIB_1G_2 + LINE_UNL = 81 EUR over a
+          75 EUR limit), 3/3 T02 and 1/3 P-011
+change:   `coach/v10-extra-lines` on v7, one line in "Choosing the offer": count the lines the plan already includes
+          before adding extras; never add an extra they did not ask for. Never merged
+result:   `decide.py v7 v10`: public 8053 -> 7106 (-947), 60 runs, discard. P-008 still 0/3 (it also refuses on ping);
+          P-003 3/3 -> 1/3 (stable buyer lost), P-009 3/3 -> 2/3. Own buyers incomplete, not needed for the decision
+
 ## v9 · 12:40 · rolled back
 made by:  coach
 evidence: v7 never sold P-002, P-008, P-013: asked for a detail nobody has (football leagues, ping, series

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from extract import NORTHSTAR, build_records, extract_calls, parse_log
+from extract import NORTHSTAR, build_records, extract_calls, missing_transcripts, parse_log
 
 RUNS_TOOL = "mcp__happyrobot__get_adversarial_test_runs"
 VIEW_TOOL = "mcp__happyrobot__view_run"
@@ -148,6 +148,12 @@ class BuildRecordsTest(unittest.TestCase):
         for order in ([old, new], [new, old]):
             groups, problems = build_records([runs_call(r) for r in order], SCENARIOS)
             self.assertEqual((len(groups["development-branch@abcdef12"]), problems), (1, []))
+
+    def test_lists_graded_runs_that_still_need_a_transcript(self):
+        calls = [runs_call(platform_run("r1"), platform_run("r2"), platform_run("r3", grade="not_applicable"),
+                           platform_run("r4", branch="other")),
+                 view_call("r1", [quote(29.0)])]
+        self.assertEqual(missing_transcripts(calls, {"development-branch"}), ["t-r2"])
 
     def test_repeated_listings_count_each_run_once(self):
         listing = runs_call(platform_run(grade="not_applicable"))

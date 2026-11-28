@@ -38,6 +38,9 @@ Argument: $ARGUMENTS
   `rounds` times each. One runner per branch.
 - Wait for the runners, then collect with `coach-collector` agents (about 10 tests each), giving branchId, branch_name,
   testIds, useCaseId, `agent_node_id` and the session id.
+- Run `python3 coach/decide.py --missing vN`: it prints the exact target_run_ids whose transcript is still missing.
+  Give that list (split in batches of about 25) to `coach-collector` agents, telling them to skip the listing steps
+  and only call view_run on those ids. Repeat until the list is empty.
 - Run `python3 coach/decide.py BASE vN`. If it says `incomplete`, collect again only the tests listed in
   `missing_runs`; launch extra runs only for tests whose runs were lost, never to fish for a better result.
 
