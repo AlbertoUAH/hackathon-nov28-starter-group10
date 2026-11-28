@@ -15,6 +15,12 @@ buyers it should move.
 4. Nothing that pushes the simulated buyer to say yes (rule 6 disqualifies the change).
 5. Nothing untrue: Pablo never claims a feature, price or term the facts do not state.
 6. Not tried before in CHANGELOG.md, or if tried, the wording is clearly different and the entry says why it failed.
+7. No new price, percentage or catalog fact in the prompt. Save the candidate prompt and run
+   `python3 coach/sync_rules.py TWIN.json CANDIDATE.md` (see `nimbus-sync-rules`): it may report only problems the
+   deployed prompt already has (today: "around 50 euros a month" in Phase 1), never a new one.
+8. A competitor is never named and its price never quoted or matched in the prompt. A cheaper offer from another
+   operator is a price objection: reason to stay, then the ladder (cheaper combination, setup fee only if it is the
+   problem, 5 then 10 percent with the 12-month commitment stated). v13 does this; build on it, do not repeat it.
 
 ## How to write the edit (what worked today)
 - **Small and placed where it applies.** One rule in the section it belongs to (`### Choosing the offer`,

@@ -54,6 +54,7 @@ the ones saved to `tool-results` files when they are large.
 | `score.py` | Values a run in EUR and compares two sets of runs |
 | `extract.py` | Turns MCP responses in agent logs into runs for `score.py` |
 | `decide.py` | Base vs candidate on public and own buyers; prints the verdict |
+| `sync_rules.py` | Checks `rules.json` and the deployed prompt against the Twin's catalog, extras and discount cap (skill `nimbus-sync-rules`) |
 | `transcripts.py` | Renders calls as readable dialogue for diagnosis |
 | `traces/`, `runs/` | Rendered calls and run snapshots behind each CHANGELOG entry |
 | `../.claude/commands/coach.md` | The loop, as a slash command |

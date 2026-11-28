@@ -39,6 +39,9 @@ and the EUR the scorer gave it. Read lost calls first, then one sold call of the
 - Separate **fixable in the prompt** from **not fixable** (a fact nobody has: football leagues, ping, series channels,
   upload speed). Not fixable causes are not the next change.
 - Prefer causes seen in several buyers, public and own. A cause seen in one public buyer only is overfitting bait.
+- **Never diagnose from the holdout (`H01`..`H06` in `tests/adversarial/personas.json`).** Count their EUR, but do not
+  read their calls to pick a cause. v11 cited H04 as evidence, so that buyer no longer measures generalisation. The
+  scorer's competitor buyers (`S-001`..`S-020`) are fair game: they are the new objection, not a holdout.
 
 ## 5. Output
 A table: cause, buyers and run ids, EUR per round, fixable yes/no, one quoted line. Then name the ONE cause to work on
@@ -52,3 +55,6 @@ and hand it to `nimbus-propose`.
 | Unknown details (ping, leagues, series channels, upload, 5G) | Not fixable in the prompt; four attempts failed (v4, v5, v9, v11). Buyers refuse without the detail even when Pablo stops talking them out |
 | Extra line already included in the plan | Real (P-008, T02) but the v10 fix broke P-003; needs a narrower wording |
 | Long first turns, no questions before offering | v6/v8 measured: no gain over v7 |
+| Catalog or policy changed under the prompt (Fiber 600 + 2 at 49, cap 10%) | Fixed by v12; `nimbus-sync-rules` now checks it before every run. A discount above the cap scores -200 |
+| Buyer quotes a cheaper competitor (BlueWave 45 EUR vs our 49) | Seen in S-007, S-010, S-011, S-016 on v7: Pablo says "may be worth comparing" or "I can't compare" and never reaches the discount steps, although 5 or 10 percent is under the competitor's price and inside the budget. v13 deployed at 14:41, not measured: check CHANGELOG.md. Read S-* calls for it, never match a price outside the catalog |
+| Buyer needs data nobody has (upload speed, coverage at an address) while quoting a competitor | Not fixable: S-012, S-020. Do not count it as a BlueWave loss |

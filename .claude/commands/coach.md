@@ -16,6 +16,8 @@ Argument: $ARGUMENTS
    If either fails, stop and tell the human.
 4. Check the clock: after the `deploy_deadline` in the config, only measure, never merge or deploy.
 5. Read `CHANGELOG.md` to know the current deployed variant (the newest `deployed` entry) and what was already tried.
+6. Run the `nimbus-sync-rules` skill. If `coach/sync_rules.py` reports anything, or the deployed model id is not the
+   one in the newest CHANGELOG entry, stop and tell the human before measuring: scores on stale rules are noise.
 
 ## 1. Diagnose (skip if the argument is `decide` or `measure`)
 Use the `nimbus-diagnose` skill for this step and `nimbus-propose` for step 2.
