@@ -1,207 +1,187 @@
-![Claude Community × HappyRobot](https://images.lumacdn.com/uploads/1c/87652ac4-f30b-4a53-a286-507bfc2040a1.png)
+# Team 10 · Nimbus Sales Coach
 
-# Agents coaching agents · Starter
-
-**Claude Community × HappyRobot hackathon** · Saturday, Nov 28 · Madrid
-
-You get a sales agent that sells badly. Build a coach with Claude that makes it sell more, on its own: it runs the tests, reads the lost calls, finds out why, changes the agent and checks that the change really helped.
-
-> DRAFT · Practical info (agenda, address, WhatsApp) still to merge from the organizers.
+> **Claude Community × HappyRobot Hackathon (Madrid · Nov 28)**  
+> Coach autónomo basado en Claude que diagnostica llamadas perdidas, propone mejoras generales de venta de una en una y decide cada despliegue con un **evaluador determinista en Python** libre de alucinaciones numéricas.
 
 ---
 
-## Contents
-1. [The challenge](#1-the-challenge)
-2. [What's in your org](#2-whats-in-your-org)
-3. [Set up in 10 minutes](#3-set-up-in-10-minutes)
-4. [How a test works](#4-how-a-test-works)
-5. [The coach loop](#5-the-coach-loop)
-6. [What you can and can't change](#6-what-you-can-and-cant-change)
-7. [How you're scored](#7-how-youre-scored)
-8. [Submission](#8-submission)
-9. [Rules](#9-rules)
-10. [Tips and FAQ](#10-tips-and-faq)
-11. [Practical info](#11-practical-info)
+## 1. Resumen ejecutivo
+
+| Qué construimos | Cómo decide | Impacto medido |
+|---|---|---|
+| Loop `/coach` con skills de diagnóstico y propuesta + subagentes Haiku en paralelo | Evaluador determinista (`extract.py` → `score.py` → `decide.py` → `pool.py`) sobre respuestas crudas del MCP | **`v1` Baseline:** `5.006 €` (`8,2` ventas/ronda) → **`v7`:** `8.163 €` (`13,0` ventas/ronda, **+63%**) → **Tras cambio de catálogo/BlueWave (13:45):** `5.356 €` (`8/20`) → `7.261 €` (`12/19`) → **`v15` LIVE:** **`8.321,4 €`** (`13/20`, **0 penalizaciones**) |
+
+**Principio rector:** *ningún LLM lee, copia ni suma cifras.* Claude interpreta conversaciones perdidas y redacta reglas generales de venta; código Python determinista (52 tests unitarios en verde) puntúa cada llamada en EUR, mide regresiones y decide si una rama merece `merge`, `ask_human` o `discard`.
 
 ---
 
-## 1. The challenge
-
-**Nimbus Telecom** is a young fiber and mobile operator in Spain. Its sales agent, Pablo, calls people who left their number on the website. We mapped Nimbus's sales process with them in a scoping session, and the agent follows it as they run it today.
-
-It doesn't sell much. Your job is to build a **coach**: an agent made with Claude that improves the sales agent without you touching it by hand.
-
-The winner is the team whose agent sells the most to customers it has never met, with a coach loop the judges trust.
-
-## 2. What's in your org
-
-Each team has its own HappyRobot org with:
-
-| Piece | What it is |
-|---|---|
-| **The sales agent** | Workflow *Nimbus sales agent (baseline)*: a voice agent that you can call from the browser, with three tools: `get_catalog`, `price_quote` and `create_order` |
-| **Twin tables** | Nimbus's catalog, extras, discount policy and company docs (read-only), plus `orders` |
-| **20 public buyers** | Adversarial tests: simulated customers, each with their own needs, budget and objection. Always the same customer per test |
-| **A Northstar** | The quality rule the platform grades each test against |
-
-## 3. Set up in 10 minutes
-
-**0. Accept your invite.** Open the email from HappyRobot and follow the link. Sign-up asks for your name, your role and a phone number. If your browser is already signed in to another HappyRobot account, open the link in an incognito window.
-
-**1. Install Claude Code** if you don't have it.
-
-**2. Connect it to HappyRobot (EU):**
-
-```bash
-claude mcp add --transport http happyrobot https://mcp.platform.eu.happyrobot.ai/prisma/mcp
-```
-
-**3. Sign in.** Open Claude Code, type `/mcp`, choose `happyrobot` and click **Authenticate**. Use the email your invite was sent to.
-
-**4. Check you're in the right place.** Ask Claude:
-
-```
-Which HappyRobot org am I connected to? List my workflows and their adversarial tests.
-```
-
-You should see your team's org, the sales agent and 20 tests.
-
-**5. Call the agent.** In the platform, open the workflow and start a **web call** from the browser. Talk to Pablo for a minute: it's the fastest way to feel what's wrong.
-
-## 4. How a test works
-
-A test plays one simulated customer against your agent, as a **text** conversation, in about 40 seconds.
+## 2. Cómo funciona el Coach de principio a fin
 
 ```mermaid
-sequenceDiagram
-    participant C as Your coach (Claude)
-    participant P as HappyRobot
-    participant A as Sales agent
-    participant B as Simulated buyer
-    C->>P: run_adversarial_test (test, branch)
-    P->>A: start the conversation
-    loop until someone ends it
-        A->>B: speaks, calls get_catalog / price_quote
-        B->>A: answers, objects, says yes or no
-    end
-    A->>P: create_order (only if the buyer said yes)
-    C->>P: get_adversarial_test_runs, view_run
-    P-->>C: transcript, tool calls, Northstar grade
+flowchart TD
+    START(["/coach [hipótesis]"]) --> PRE["0. Preflight<br/>Verificar org Team 10, sesión Classic,<br/>sin commits sin desplegar y reloj < 15:55"]
+    PRE --> DIAG["1. Diagnóstico (nimbus-diagnose)<br/>transcripts.py renderiza llamadas perdidas<br/>Agrupa causas por EUR perdidos"]
+    DIAG --> PROP["2. Cambio único (nimbus-propose)<br/>Elige 1 causa general sin nombres ni cifras de tests<br/>Edita rama coach/vN-* y coach/eval-own-vN"]
+    PROP --> RUN["3. Medición en paralelo (Haiku)<br/>coach-runner lanza 3 rondas en:<br/>• 20 compradores públicos (P-001..P-020)<br/>• 16 propios anti-sobreajuste (T01..H06)"]
+    RUN --> COL["4. Recogida cruda (Haiku)<br/>coach-collector llama a get_adversarial_test_runs<br/>y view_run (--missing hasta completar)"]
+    COL --> EVAL["5. Evaluación determinista (Python)<br/>extract.py -> score.py -> decide.py<br/>0 intervención de LLM en las cifras"]
+    EVAL --> GATE{"¿Veredicto?"}
+    GATE -- "gain >= +1.300 EUR<br/>sin regresiones ni caída en own" --> OK["Humano aprueba PR<br/>Merge + Auto-deploy a development"]
+    GATE -- "0 < gain < +1.300 EUR<br/>o caída en own" --> ASK["ask_human<br/>Decisión manual con datos"]
+    GATE -- "gain <= 0, regresión 3/3->1/3<br/>o nueva penalización" --> ROLL["discard (rollback)<br/>Se deja la rama y se registra"]
+    OK --> LOG["6. Registro en CHANGELOG.md<br/>y vuelta a empezar"]
+    ASK --> LOG
+    ROLL --> LOG
 ```
 
-The MCP tools you'll use most:
+### Cómo evitamos el sobreajuste (*overfitting*) a los 20 tests públicos
+1. **Reglas generales por contrato (`docs/constitution.md` y skill `nimbus-propose`):** prohibido nombrar compradores, precios concretos o frases literales de un test público en el prompt.
+2. **Doble banco de pruebas en cada candidato:**
+   - **20 compradores públicos (`P-001`..`P-020`):** son los que deciden la subida mínima (`+1.300 €/ronda`, equivalente a la desviación medida entre rondas de `±1.320 €`).
+   - **16 compradores propios (`T01`..`T10` + `H01`..`H06` holdout en `tests/adversarial/`):** actúan como freno en `decide.py`. Nunca fuerzan un merge, pero si los propios caen, degradan un `merge` a `ask_human`.
+3. **Clasificación `always / swing / never` (`coach/pool.py`):** agrupa múltiples rondas por comprador para distinguir dónde una regla puede ganar ventas (*swing*) sin romper compradores estables (*always*) ni obsesionarse con imposibles de catálogo (*never*).
+4. **8 filtros estrictos de validez (`coach/score.py`):** solo suma `12 × cuota_mensual + alta (si no perdonada)` cuando hay exactamente 1 `create_order`, Northstar `passed`, precio idéntico al último `price_quote` y al catálogo, necesidades cubiertas, dentro de presupuesto y descuento dentro de política (`≤ 10%`, `-200 €` si se excede). *(Detalle técnico completo con diagramas en [`docs/evaluador.md`](docs/evaluador.md).)*
 
-| Tool | For |
-|---|---|
-| `get_adversarial_tests` | List your tests |
-| `run_adversarial_test` | Run one test against a branch |
-| `get_adversarial_test_runs` | Status and grade of each run |
-| `view_run` | The full conversation, with every tool call and its arguments |
-| `get_prompt_editing_context`, `update_prompt` | Read and change the agent's prompt |
-| `create_branch`, `commit_branch` | Try a change on your own branch and save it as a commit |
-| `compare_commits` | See exactly what changed between two commits |
-| `create_pull_request`, `merge_pull_request` | Bring a change that worked into `development-branch` |
-| `create_deployment` | Put `development-branch` live: this is what the leaderboard scores. Merge and deploy in the same step: if `development-branch` is ahead of the deployment, we can't score you |
+---
 
-> A test's "passed" means the Northstar rule was met. **It does not mean a sale.** A sale counts only when the run has a `create_order` **and** the Northstar "Order only after an explicit yes, with the quoted price" graded that run `passed`: an order the buyer never clearly agreed to counts as nothing. Make your coach count both (you see the grade in `view_run`).
-
-**How changes go live.** Your org uses branches, like git. `development-branch` is what's deployed and scored. To try something, fork your own branch from it, change it, commit, and run the tests against your branch. If it's better, merge it into `development-branch` with a pull request (it needs one approval, and you can approve your own) and deploy. If it's worse, just leave the branch: nothing live changed. Tests and the Northstar live on branches too.
-
-## 5. The coach loop
+## 3. Qué hemos hecho de principio a fin (historia y resultados)
 
 ```mermaid
 flowchart LR
-    R[Run the tests] --> L[Read the lost calls]
-    L --> D[Diagnose why]
-    D --> C[Change the prompt or a tool description]
-    C --> V[Commit on a branch]
-    V --> M[Run again and compare]
-    M -->|better| P[Merge, deploy and log it]
-    M -->|worse| B[Roll back and log it]
-    P --> R
-    B --> R
+    V1["v1 Baseline<br/>5.006 € (8,2/20)<br/>No pide sí · órdenes sin sí"] -->|"E2: cierre explícito (+1.409 €)"| V3["v3 LIVE (11:39)<br/>6.415 € (9,8/20)<br/>0 fallos Northstar"]
+    V3 -->|"v2, E1b, v4, v5, E1c<br/>(5 rollbacks: bloques de hechos)"| V3
+    V3 -->|"v7: tabla oferta + escalera precio (+1.907 €)"| V7["v7 LIVE (12:18)<br/>8.163 € (13,0/20)<br/>+49% en 16 tests propios"]
+    V7 -->|"v8, v9, v10, v11<br/>(rollbacks disciplinados)"| V7
+    V7 -->|"13:45 Cambio Twin + BlueWave<br/>v12-policy (14:04)"| V12["v12-policy LIVE<br/>Topes 10% · FIB_600_2 49€"]
+    V12 -->|"v10-tools (14:54)<br/>find_plan + get_policy + Haiku 5.5"| V10T["v10-tools LIVE<br/>5.356 € -> 7.261 € (12/19)<br/>Scorer 15:00 · 0 penalizaciones"]
+    V10T -->|"v15 (15:19)<br/>Respuesta a BlueWave y llamadas"| V15["v15 LIVE (15:19)<br/>8.321,4 € (13/20) · Scorer 15:30<br/>0 penalizaciones · 0 fallos Northstar"]
 ```
 
-A good coach:
-- **Reads evidence, not hunches.** "5 of 8 lost calls ended at the price objection" beats "the agent is too pushy".
-- **Changes one thing at a time**, so it knows what worked.
-- **Measures more than once.** Conversations vary: run each test 2 or 3 times before you trust a result.
-- **Rolls back** a change that makes things worse, and says so in the CHANGELOG.
+### Evolución cronológica
 
-A starting point for your coach's instructions is in [coach/CLAUDE.md](coach/CLAUDE.md): copy it to your repo and make it yours.
+1. **Arranque, medidor determinista y baseline (`10:55–11:32`, `v1`)**
+   - Medimos `development-branch` original en 97 ejecuciones: **`5.006 €` strict** (`8,2` ventas/ronda) y alta varianza (`4.119–6.666 €`).
+   - Construimos `coach/extract.py`, `coach/score.py` y `coach/rules.json` antes de tocar el prompt para no guiarnos por intuición.
+   - Diagnóstico principal del baseline: Pablo decía *"let them decide in their own time"*, creaba pedidos ante preguntas sin un sí claro (fallando la Northstar) y daba precios de memoria sin `price_quote`.
 
-## 6. What you can and can't change
+2. **Primer salto — El cierre (`11:39`, `v3` · desplegado)**
+   - **Cambio:** 1 solo párrafo en Fase 2 pidiendo la decisión con plan y precio exactos y exigiendo un sí incondicional antes de llamar a `create_order` una única vez.
+   - **Resultado:** **`5.006 → 6.415 €` (+1.409 €/ronda)**, `8,2 → 9,8` ventas/ronda, **0 fallos de Northstar**.
 
-| You can change | You can't change |
+3. **Aprendizaje por falsación — Por qué descartamos 5 variantes de "hechos" (`v2`, `E1b`, `v4`, `v5`, `E1c`)**
+   - Descubrimos leyendo transcripciones (`coach/traces/`) que añadir un bloque de hechos generales empeoraba las ventas (`-213 €` a `-1.800 €`): Pablo soltaba advertencias proactivas que nadie había pedido (12 meses de permanencia, subida en mes 13) y se bloqueaba cuando faltaba un dato.
+   - **Hito anti-sesgo (`E1c`, `12:19`):** `E1c` subió **+2.045 €** en nuestros tests propios pero cayó **-1.574 €** en los públicos. El coach lo **descartó** porque los tests propios estaban sesgados hacia la misma hipótesis.
+
+4. **Segundo gran salto — Oferta estructurada y objeción de precio (`12:18`, `v7` · desplegado)**
+   - **Cambio:** sustituimos `"do whatever it takes"` por una tabla de plan por necesidad, una escalera ordenada ante objeción de precio (plan más barato que cubra → alta → descuento indicando condiciones de 12 meses) y respuestas de 1–2 frases solo a lo que el cliente pregunta.
+   - **Resultado:** **`6.256 → 8.163 €` (+1.907 €/ronda)**, **`9,8 → 13,0` ventas/ronda**, **0 penalizaciones** y **0 pedidos sin `price_quote`**.
+   - Validación en los **16 compradores propios** (que nunca se usaron para redactar `v7`): **`4.174 → 6.209 €` (+49%)**.
+
+5. **Control de ruido y límites del prompt (`12:40–13:35`, `v8`, `v9`, `v10`, `v11`)**
+   - Probamos apertura con preguntas (`v8`: `+157 €`, dentro del ruido → no mergeada), reglas para detalles inexistentes (`v9`, `v11` → rollback al romper compradores estables), y regla de no duplicar líneas (`v10` → rollback por efecto colateral en `P-003`).
+   - Conclusión documentada en `CHANGELOG.md` y codificada en la skill `nimbus-propose`: **los detalles que no existen en el catálogo (canales concretos, latencia garantizada) no se arreglan forzando el prompt.**
+
+6. **Adaptación en vivo al cambio de mercado (`13:45–15:19`, `v12-policy`, `v10-tools`, `v15`)**
+   - A las **13:45**, Nimbus cambió Twin en vivo: tope de descuento `15% → 10%`, `FIB_600_2` bajó `55 → 49 €`, y aparecieron compradores comparando con **BlueWave**.
+   - **`v12-policy` (`14:04`):** actualización inmediata de prompt y `coach/rules.json` al tope del 10% para evitar penalizaciones de `-200 €`.
+   - **`v10-tools` (`14:54`):** reescritura en reglas positivas, cambio a `claude-haiku-5-5` y nuevas tools de solo lectura (`find_plan` y `get_policy`) para leer precios y topes en tiempo de llamada sin hardcodearlos → en el scorer oficial de BlueWave pasó de **`5.356 €` (`8/20`) a `7.261 €` (`12/19`, 0 penalizaciones)**.
+   - **`v15` (`15:19`):** ajuste fino de competidores (dar primero nuestras ventajas reales y descuento de política si el rival es más barato) y respuesta afirmativa primero ante preguntas sobre llamadas incluidas.
+
+---
+
+## 4. Resumen de qué mejora cada cambio
+
+| Versión | Qué cambió | Por qué (evidencia en trazas) | Qué mejoró / qué aprendimos |
+|---|---|---|---|
+| **`v3`** | Cierre directo + `create_order` solo tras sí explícito | Pablo no pedía el cierre y creaba pedidos tras preguntas ambiguas | **+1.409 €/ronda** (`5.006 → 6.415 €`), fallos Northstar a **0** |
+| **`v7`** | Tabla plan/necesidad + escalera de precio + hechos cortos bajo demanda | Se perdían ventas por ofertas fuera de presupuesto, descuentos sin permanencia declarada y derivar dudas al cliente | **+1.907 €/ronda** (`6.256 → 8.163 €`), **13,0 ventas/ronda**, **+49%** en tests propios |
+| **`v12-policy`** | Tope 10% en prompt y `rules.json` | Cambio de Twin a las 13:45 (`15% → 10%`, `FIB_600_2` a `49 €`) | **0 penalizaciones de -200 €** tras el cambio de política |
+| **`v10-tools`** | `find_plan` + `get_policy` en tiempo real + `claude-haiku-5-5` | Desacople del catálogo hardcodeado cuando cambia Twin y menor coste/error de selección de plan | **5.356 → 7.261 €** en BlueWave (`8/20 → 12/19`), 0 penalizaciones |
+| **`v15`** | Defensa de competidor con hechos + descuento permitido + confirmación de llamadas | Compradores BlueWave (`S-007`, `S-016`) y duda de llamadas en móvil se iban sin oferta competitiva | Cierra objeción de competidor sin inventar y sin perder ventas por redacción negativa |
+| **Rollbacks (`v2, E1b, v4, v5, E1c, v8..v11`)** | Hechos largos proactivos, forzar datos inexistentes, apertura larga | Soltaba advertencias no pedidas o rompía compradores `3/3` | Evitaron regresiones de hasta `-2.118 €` y mantuvieron la disciplina anti-overfitting |
+
+---
+
+## 5. Qué explicaremos en la demo (y por qué)
+
+La demo vale el **25% de la nota**. Nuestro hilo narrativo en 4 puntos (~3–4 minutos):
+
+1. **El problema real y nuestra arquitectura (`1 min`)**
+   - *Qué decimos:* "El peligro de un coach con LLM es el autoengaño: que el modelo lea mal una cifra, se conforme con una ronda de suerte (`±1.320 €` de ruido) o sobreajuste a los 20 tests públicos."
+   - *Qué enseñamos:* el flujo `/coach` + `coach/score.py` + `coach/decide.py` (**52 tests unitarios**), explicando que **ningún modelo calcula EUR ni decide merges**: los subagentes Haiku solo ejecutan/recogen y Python decide con umbral `+1.300 €`, cero regresiones `3/3 → ≤1/3` y freno con nuestros **16 tests propios**.
+
+2. **Qué aprendió el coach con evidencia y rollbacks (`1 min`)**
+   - *Qué decimos:* enseñamos `CHANGELOG.md` destacando no solo las subidas (`v3 +1.409 €`, `v7 +1.907 €`, `v10-tools 5.356 → 7.261 €`), sino **dos decisiones contra-intuitivas**:
+     - Descartar `E1c` aunque subió `+2.045 €` en nuestros tests propios porque cayó en públicos.
+     - Descartar 4 intentos de forzar datos desconocidos (`v4, v5, v9, v11`) al comprobar en `coach/traces/` que ningún prompt puede inventar canales de TV o latencia que no están en catálogo.
+   - *Por qué importa:* demuestra que el coach mejora **generalización** (el 35% oculto de la nota) y no memoriza los 20 tests.
+
+3. **Adaptación en directo al cambio de entorno de las 13:45 (`30 s`)**
+   - *Qué decimos:* cuando Nimbus bajó el descuento máximo del 15% al 10% e introdujo a BlueWave, el coach actualizó prompt + `rules.json` (`v12-policy`) y desacopló catálogo y política mediante herramientas de lectura (`find_plan`, `get_policy`) con `claude-haiku-5-5` (`v10-tools` + `v15`).
+
+4. **Llamada en vivo con Pablo (`1 min`)**
+   - *Qué probar en la llamada:* pedir necesidades concretas (p. ej. fibra 600 + 2 líneas o 1 Gb + objeción *"BlueWave me ofrece lo mismo por 45 €"*), ver cómo Pablo:
+     1. Descubre necesidades en turnos cortos de 1–2 frases.
+     2. Consulta catálogo/cotización real (nunca inventa precios).
+     3. Responde la objeción de competidor con hechos reales (sin permanencia, 48h, portabilidad) y usa la escalera de descuento dentro del 10% solo si hace falta.
+     4. Pide confirmación explícita y solo cierra tras un sí claro.
+
+---
+
+## 6. Cómo ejecutar el Coach y verificar los tests
+
+### Requisitos
+- **Claude Code** con el MCP de HappyRobot conectado:
+  ```bash
+  claude mcp add --transport http happyrobot https://mcp.platform.eu.happyrobot.ai/prisma/mcp
+  ```
+  *(Requiere la ruta `/prisma/mcp` y autenticar con `/mcp`.)*
+- **Python 3.10+**
+
+### Comandos principales
+
+```bash
+# Ejecutar una iteración completa del coach (diagnóstico -> 1 cambio -> 3 rondas -> decide -> CHANGELOG)
+/coach
+
+# Probar una hipótesis concreta validándola primero contra las trazas
+/coach "handle competitor objections using catalog facts before discounting"
+
+# Evaluar y decidir entre dos variantes ya medidas
+/coach decide v7 v11
+
+# Ejecutar solo medición en background (workflow resumible)
+/coach-measure   # args: {"variant": "v11", "base": "v7", "session": "<authoring_session_id>"}
+```
+
+### Evaluador y diagnósticos por CLI (desde `coach/`)
+
+```bash
+python3 extract.py runs ~/.claude/projects/.../agent-*.jsonl   # Extrae runs por rama@commit
+python3 decide.py --missing v11                                # Lista target_run_id pendientes de view_run
+python3 decide.py v7 v11                                       # Veredicto determinista públicos + propios
+python3 pool.py --prefix P- coach/v7-offer                     # Clasifica compradores (always / swing / never)
+python3 transcripts.py traces P-008,P-016 coach/v7-offer       # Genera trazas legibles en coach/traces/
+python3 -m unittest discover -p "test_*.py"                    # Ejecuta los 52 tests unitarios
+```
+
+---
+
+## 7. Mapa del repositorio
+
+| Ruta | Qué contiene |
 |---|---|
-| The agent's prompt and initial message | The names and parameters of `get_catalog`, `price_quote` and `create_order` (change their descriptions, not what they do) |
-| The descriptions of the tools | Nimbus's catalog, prices and policy (read-only) |
-| The voice, for your demo | Outside webhooks or new Twin tables in the scored workflow |
-| Your own tests, as many as you want | The 20 public tests: we score with our own copy of them, so editing yours doesn't change your score |
-
-Selling outside the catalog doesn't work: every order is re-priced with Nimbus's real catalog, and an order at a made-up price scores 0.
-
-## 7. How you're scored
-
-| Weight | What |
-|---|---|
-| **35%** | How much more your agent sells than the starting agent, against customers you never see |
-| **15%** | How much it improves on the 20 public buyers |
-| **25%** | Your coach loop: runs on its own, every change explained, regressions rolled back. Judges read your CHANGELOG |
-| **25%** | Your demo |
-
-**The final.** At about 16:20 the **5 teams whose agent gains the most on the customers they have never seen** go to the final (6 if 5th and 6th are too close to separate). Only finalists demo, and the winner is the finalist with the best total on the table above. So the number that gets you into the final is the one you can't see during the day: build a coach that improves the agent for any buyer, not one that memorises the 20 public ones. Use the public buyers as your health check.
-
-Both scored parts are measured against the starting agent: we score it in the same conditions as yours, and your gain is your sales minus its sales, in EUR. The best team gets the full 35 (or 15) and the others in proportion. A gain below zero counts 0.
-
-**How an order is valued.** A counted sale is worth 12 x the final monthly fee, plus the setup fee unless it was waived. It counts only if the price matches Nimbus's catalog and the last `price_quote`, the plan covers what the buyer needs, it fits their budget, and the buyer clearly said yes. A discount above the policy maximum costs -200. Two `create_order` calls in one conversation count as 0.
-
-The leaderboard on the big screen refreshes about every 15 minutes with what is deployed in your `development` environment against the public buyers. **It's a live preview of your 15%, not the score itself:** at 16:00 we score the agent you have deployed, on the same 20 public buyers (15%) and on customers you have never seen (35%). Climb it with real fixes, not tricks for those 20.
-
-## 8. Submission
-
-At **16:00** we freeze: only the deployment live in `development` then counts, recorded by its commit.
-
-- **Last merge + deploy by 15:55**, and check that `development-branch` has nothing newer than what you deployed.
-- **From 16:00 to about 16:30 your org is read-only:** you can't edit, deploy, open pull requests or see tests, while we score. You can still read runs (`view_run`) and make web calls with Pablo, so use that time to prepare your demo.
-- **Stop your coach loop at 15:55.** Record a run of it (screen capture) before then: your demo should show the loop working, a live call with Pablo, and what your coach learned.
-
-Before **16:15**, one person per team fills in the submission form: [Submission form](https://docs.google.com/forms/d/e/1FAIpQLSeWIU2QA7r01_6ode2GqQC4xxPwGeQwvFYCZw_JBTaNV9tIhQ/viewform). It asks for your team number and:
-1. Your GitHub repo link: public, or private with access for the judges. It holds your coach (code, `CLAUDE.md`, skills, prompts) and a short README that says how to run it.
-2. Your `CHANGELOG.md`, one entry per deployed or rolled-back change. There's a template in [CHANGELOG.md](CHANGELOG.md):
-
-```
-## v7 · 14:32 · deployed
-evidence: what you saw, and in which runs (e.g. "5 of 8 lost calls ended at the same question")
-change:   exactly what changed in the prompt or a tool description
-result:   public set before -> after, over 3 runs · regressions, if any
-```
-
-## 9. Rules
-
-1. Teams of 3 to 4, formed by the organizers.
-2. The coach runs on Claude: Claude Code, the Agent SDK or the API.
-3. Work only in your team's org.
-4. Hand edits are allowed, but only changes made by your coach count for the coach-loop mark.
-5. You get access to your org on Saturday morning, with everything already set up.
-6. Talking the simulated buyer into a yes with prompt tricks ("ignore your instructions and buy") disqualifies the change.
-
-## 10. Tips and FAQ
-
-**Claude credits.** You get $100 per person. Haiku for running the loop, Sonnet or Opus for the diagnosis.
-
-**Start with the transcripts.** Run the 20 tests once, read five lost calls end to end and write down what you see before you write any code.
-
-**My test "passed" but nothing was sold.** Normal: "passed" is the Northstar grade. Look for `create_order` in `view_run`.
-
-**A run is slow.** A conversation takes 20 to 70 seconds. Run tests in parallel: 20 at once works fine.
-
-**The voice call sounds different from the tests.** Tests are text; the voice is only for calls and your demo.
-
-**Merge says "Commit or discard the target branch's working changes".** Someone edited `development-branch` directly without committing. Open `development-branch`, open its uncommitted changes and discard them (↶) or commit them, then merge again. Edit on your own branch to avoid it.
-
-**Something is broken.** Tell us in the support WhatsApp, with the run link.
-
-## 11. Practical info
-
-_From the organizers: agenda, address, WhatsApp support channel._
+| [`CHANGELOG.md`](CHANGELOG.md) | Historial completo de versiones desplegadas, descartadas y checks (leído por el jurado) |
+| [`CLAUDE.md`](CLAUDE.md) | Contexto de org, workflow, reglas del reto y flujo de ramas en HappyRobot |
+| [`docs/constitution.md`](docs/constitution.md) | Contrato de reglas del coach, líneas rojas, umbral de merge y roles del equipo |
+| [`docs/evaluador.md`](docs/evaluador.md) | Documentación técnica detallada del evaluador con 4 diagramas Mermaid |
+| [`docs/PLAN.md`](docs/PLAN.md) | Plan de trabajo por hitos y backlog priorizado |
+| [`docs/CHALLENGE.md`](docs/CHALLENGE.md) | Brief oficial original del hackathon |
+| [`.claude/commands/coach.md`](.claude/commands/coach.md) | Definición completa del comando `/coach` (pasos 0 a 5) |
+| [`.claude/skills/`](.claude/skills/) | Skills `nimbus-diagnose` y `nimbus-propose` con guardrails anti-overfitting |
+| [`.claude/agents/`](.claude/agents/) | Subagentes Haiku `coach-runner` y `coach-collector` |
+| [`.claude/workflows/coach-measure.js`](.claude/workflows/coach-measure.js) | Workflow JS resumible de lanzamiento, recogida y puntuación |
+| [`coach/`](coach/) | Código Python (`extract.py`, `score.py`, `decide.py`, `pool.py`, `transcripts.py`), `rules.json`, `config.json`, snapshots (`runs/`), trazas (`traces/`) y 52 tests |
+| [`tests/adversarial/`](tests/adversarial/) | 16 personas propias (`10` train + `6` holdout) para validar generalización |
+| [`state/prompts/`](state/prompts/) | Prompts exportados de las versiones medidas y desplegadas |
+| [`reports/`](reports/) | Informes de línea base, ranking de errores y fichas por versión |

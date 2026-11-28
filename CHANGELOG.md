@@ -13,8 +13,10 @@ change:   commit 01a22286-a70e (merge of 01a22284-5351), prompt only, tools and 
           our facts first, never with a question about the rival, and the policy discount allowed when the rival is cheaper;
           "calls included" answered first; one-time setup fee named separately; the closing question is not asked more than
           twice in a row; callback offered instead of ending the call. Exported to `state/prompts/deployed_01a22286_a70e.md`
-result:   not measured by the coach when this was written. The 15:15 evaluator pass is the first one on this version. Watch the
-          discount: it must respect the policy maximum and name the commitment and the price it returns to
+result:   evaluator pass at 15:30 (`zz-scorer-public-20261128-143005`, 20 BlueWave buyers, 1 run each, valued by `coach/score.py`):
+          **8321.4 EUR**, 13 of 20 valid sales, 0 penalties, 0 Northstar failures, 0 price mismatches.
+          Gained S-002 (+1188), S-008 (+877), S-014 (+180), S-016 (+529.2, 10% discount); lost S-001, S-003, S-010 vs 15:00.
+          Note: the 15:15 pass (`zz-scorer-public-20261128-141503`) ran on the previous commit `01a2226f-dd46`.
 
 ## v10-tools · 14:54 · deployed
 made by:  coach (Alonso's coach: a Claude prompt run through the happyrobot MCP that pools runs per buyer, contrasts won
