@@ -1,6 +1,6 @@
 """Write readable call transcripts from agent logs, for loss diagnosis.
 
-Usage: python3 transcripts.py OUT_DIR TESTS BRANCHES LOG.jsonl [LOG.jsonl ...]
+Usage: python3 transcripts.py OUT_DIR TESTS BRANCHES [LOG.jsonl ...]   (default: every subagent log of the project)
   TESTS and BRANCHES are comma separated, e.g. P-003,P-011 coach/v4-facts
 
 One file per branch and test, holding every graded run of that pair.
@@ -13,6 +13,7 @@ from typing import Any
 
 from extract import extract_calls, parse_log, _grade, _newest_runs, _transcripts
 from score import load_rules, score_run
+from decide import default_logs
 
 Json = dict[str, Any]
 SPEAKERS = {"assistant": "PABLO", "user": "CLIENTE"}
@@ -57,11 +58,12 @@ def _section(test: str, run: Json, messages: list[Json], rules: Json) -> str:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) < 4:
-        sys.stderr.write("usage: transcripts.py OUT_DIR TESTS BRANCHES LOG [LOG ...]\n")
+    if len(argv) < 3:
+        sys.stderr.write("usage: transcripts.py OUT_DIR TESTS BRANCHES [LOG ...]\n")
         return 2
     out_dir, tests, branches = Path(argv[0]), argv[1].split(","), argv[2].split(",")
-    calls = [c for log in argv[3:] for c in parse_log(Path(log).read_text().splitlines())]
+    logs = argv[3:] or default_logs()
+    calls = [c for log in logs for c in parse_log(Path(log).read_text().splitlines())]
     runs = _newest_runs(calls)
     found, rules = _transcripts(calls), load_rules()
     out_dir.mkdir(parents=True, exist_ok=True)

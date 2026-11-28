@@ -4,6 +4,22 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v11 · 13:35 · rolled back
+made by:  coach (`/coach`, skills nimbus-diagnose + nimbus-propose)
+evidence: 16 lost v7 calls read (`coach/traces/`). Top cause: on a detail it cannot confirm, Pablo talks the buyer
+          out of the order ("I won't set it up without confirming that detail" P-010 ec545723; "this plan may not be
+          suitable" P-014 173340f1; "I wouldn't want you to switch without confirming" H04 63ebc0a0; T05 x3)
+change:   `coach/v11-buyer-decides` (commit 01a2221e-f28b) on v7, one sentence added to the unknown-detail line:
+          "The decision is theirs: never advise them against buying, never tell them to verify it elsewhere first,
+          and never refuse or postpone the order because of a detail you cannot confirm." Never merged
+predicted: P-010 2/3 -> 3/3, P-014 1/4 -> 2/3, H04 and T05 up; P-003, P-009, P-012, P-015, P-017 unchanged
+result:   `decide.py v7 v11`: public 8018 -> 6905, own 6374 -> 4900. Incomplete (9 public buyers at 2 runs), but even
+          if every missing run were the best possible sale it reaches only 7286 public: discard.
+          Prediction wrong: P-010 2/3 -> 1/3, P-006 3/3 -> 1/2, P-009 3/3 -> 1/2. Pablo no longer talks buyers out,
+          but they still refuse without the detail (upload speed, 5G, mesh installation). New risk seen: P-010
+          17fbe017 claimed VAT, installation and router are included, which our facts do not state.
+          Learning: unknown details are not fixable in the prompt (4th attempt: v4, v5, v9, v11)
+
 ## v10 · 12:58 · rolled back
 made by:  coach (hypothesis from the team)
 evidence: v7 quoted an extra line the plan already included in P-008 3/5, T02 3/3, P-011 1/3 (e.g. Fiber 1G + 2

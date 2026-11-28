@@ -32,6 +32,7 @@ buyers it should move.
 | Facts block appended (E1, v4) | Pablo volunteered terms and declined orders on unknowns |
 | "Say you cannot confirm it, then ask for the decision" (v5, v9) | Pablo kept saying he could not confirm, buyers left; v9 lost P-009 |
 | "Count included lines before adding extras" (v10) | P-008 still lost on ping; P-003 started adding a mesh over budget |
+| "The decision is theirs, never talk them out" (v11) | Buyers still refuse without the detail; Pablo started claiming VAT/router included |
 
 ## Predict before measuring
 Write down which buyers should move, public and own, and which must not (the ones that sell 3/3). After `decide.py`,

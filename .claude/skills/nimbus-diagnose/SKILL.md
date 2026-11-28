@@ -18,9 +18,9 @@ python3 decide.py --missing VARIANT       # transcripts still to fetch -> give t
 
 ## 2. Render the calls (code)
 ```
-python3 transcripts.py traces P-003,P-011 coach/v7-offer <logs>
+python3 transcripts.py traces P-003,P-011 coach/v7-offer
 ```
-Logs: `~/.claude*/projects/*hackathon-nov28*/*/subagents/agent-*.jsonl`. Each section header says
+Without log paths it reads every subagent log of the project. Each section header says
 `sale | no_order | price_mismatch | northstar | double_order | over_budget | needs_not_covered | discount_over_max`
 and the EUR the scorer gave it. Read lost calls first, then one sold call of the same buyer for contrast.
 
@@ -49,6 +49,6 @@ and hand it to `nimbus-propose`.
 |---|---|
 | No decision asked, orders without a clear yes | Fixed by v3 (E2) |
 | Price objection handled with a hidden discount | Fixed by v7: offer table, cheaper combination first, discount with its terms |
-| Unknown details (ping, leagues, series channels, upload) | Not fixable with facts; three attempts failed (v4, v5, v9) |
+| Unknown details (ping, leagues, series channels, upload, 5G) | Not fixable in the prompt; four attempts failed (v4, v5, v9, v11). Buyers refuse without the detail even when Pablo stops talking them out |
 | Extra line already included in the plan | Real (P-008, T02) but the v10 fix broke P-003; needs a narrower wording |
 | Long first turns, no questions before offering | v6/v8 measured: no gain over v7 |
