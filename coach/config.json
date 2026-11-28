@@ -73,6 +73,65 @@
     "v11": {
       "public": "coach/v11-buyer-decides",
       "own": "coach/eval-own-v11"
+    },
+    "scorer": {
+      "public": "zz-scorer-public-20261128-124742",
+      "own": "zz-scorer-public-20261128-124742"
+    },
+    "bw-base": {
+      "public": "coach/eval-bw-base",
+      "own": "coach/eval-bw-base"
+    },
+    "bw-v12": {
+      "public": "coach/eval-bw-v12",
+      "own": "coach/eval-bw-v12"
+    },
+    "v12-policy": {
+      "public": "coach/v12-policy-fix",
+      "own": "coach/eval-own-v7"
     }
-  }
+  },
+  "scorer_test_ids": [
+    "01a22232-7e1a-7ba7-8d90-d71caa52a4d7",
+    "01a22232-7fa7-712e-b947-714eeeeea384",
+    "01a22232-814b-719c-a3f4-b1de7d0eb551",
+    "01a22232-82d0-7eda-b90a-069dad2b69ee",
+    "01a22232-8493-720f-bf5f-b3d1006c008e",
+    "01a22232-8640-7bc8-8c49-79ed2dee7a6a",
+    "01a22232-87b5-72bc-98ad-fac2fcf6752f",
+    "01a22232-8960-716c-a70d-c94c14c878db",
+    "01a22232-8adc-75fa-9453-39d40dbd1de0",
+    "01a22232-8c5b-7494-8e06-bb48d09a26b3",
+    "01a22232-8e0b-7f11-8b25-b21c40a1d3a8",
+    "01a22232-8f92-7691-81e4-100304d10ab1",
+    "01a22232-9103-7850-9850-508d7e357dd0",
+    "01a22232-9293-7456-8f3e-8861c7649426",
+    "01a22232-943d-7e0c-93c2-d7d084beb236",
+    "01a22232-95e3-7c28-b3d0-f749de8685cf",
+    "01a22232-9787-7423-bb06-2dde01b1015b",
+    "01a22232-9904-70f2-8299-d690a211f7fa",
+    "01a22232-9a92-760d-b2dd-f3571fedd404",
+    "01a22232-9c0a-7131-87d4-6784ef573a18"
+  ],
+  "bluewave_test_ids": [
+    "01a2223c-c650-775a-a13e-944291ac00b9",
+    "01a2223c-cc4f-7d5f-b616-ac1736497f6c",
+    "01a2223c-d31b-7df4-99d2-859f6123c0e2",
+    "01a2223c-db1d-79d6-b950-2c3d45bb8f02",
+    "01a2223c-e855-7e5a-9477-487b331f5dc4",
+    "01a2223c-f10f-75b3-9ca7-b44842e5e575",
+    "01a2223c-f616-77df-ad8b-d37eb8aa260c",
+    "01a2223c-fe1d-712f-b44a-16bb7c928784",
+    "01a2223d-045e-7335-9681-a3b6bc6af9b7",
+    "01a2223d-0b96-70cd-8b32-74d555800dc8",
+    "01a2223d-1283-7592-b4d6-ccb548a91c9a",
+    "01a2223d-17b8-767e-b4cd-23f7ee5887bb",
+    "01a2223d-1f46-7c75-90be-68c784a7d9dc",
+    "01a2223d-259e-7080-8bc0-1d002e4226cc",
+    "01a2223d-2e52-7841-984f-3ef6b9376cfc",
+    "01a2223d-3b76-76d2-a33b-dd8fe952471e",
+    "01a2223d-4243-7f15-aa1f-343970a01078",
+    "01a2223d-4a12-7a69-952a-52072efeda3c",
+    "01a2223d-5377-77eb-bdca-190d52d3b3c3"
+  ]
 }

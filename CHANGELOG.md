@@ -4,6 +4,17 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v12-policy · 14:04 · deployed
+made by:  coach (deployed on Javi's OK without the 3-round rule: it is a policy correction, not a sales change)
+evidence: Nimbus changed its Twin at 13:45: discount_policy max 15% -> 10% (steps 5,10); FIB_600_2 55 -> 49 EUR
+          ("PROMO from 13:45 ... Answer to BlueWave"). Deployed v7 still said "5, then 10, then 15 percent"
+          (a 15% order would cost -200) and offered Fiber 600 + 1 Line + extra line (50) as the cheaper 2-line option
+change:   `coach/v12-policy-fix`, PR #3, two edits: "5, then 10 percent, never more"; drop the 600+1+line alternative.
+          Live as commit 01a22240-dae0. coach/rules.json updated to the new catalog and cap
+result:   check round 1x20 public: no penalties, no price mismatch, no double orders, no discount given; 8/20 sales.
+          Note: runs scored before 13:45 are now valued against the new catalog, so totals before and after this
+          entry are not comparable. Scorer's new buyers (BlueWave objections) on v7, 1 run each: 6085 EUR, 9/19 sales
+
 ## v11 · 13:35 · rolled back
 made by:  coach (`/coach`, skills nimbus-diagnose + nimbus-propose)
 evidence: 16 lost v7 calls read (`coach/traces/`). Top cause: on a detail it cannot confirm, Pablo talks the buyer

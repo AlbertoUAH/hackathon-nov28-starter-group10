@@ -33,6 +33,9 @@ class ScoreRunTest(unittest.TestCase):
         self.assert_score(run(orders=[]), 0.0, "no_order")
         self.assert_score(run(orders=[order(), order()]), 0.0, "double_order")
 
+    def test_discount_over_new_max_of_ten_is_penalty(self):
+        self.assert_score(run(orders=[order(discount=15, fee=24.65)], quote=24.65), -200.0, "discount_over_max")
+
     def test_discount_over_max_is_penalty(self):
         self.assert_score(run(orders=[order(discount=20, fee=23.2)], quote=23.2), -200.0, "discount_over_max")
 
@@ -51,20 +54,20 @@ class ScoreRunTest(unittest.TestCase):
 
     def test_plan_must_cover_lines_tv_mesh_and_unlimited(self):
         lines = run("P-017", [order("FIB_1G_2", fee=69.0)], 69.0)
-        unlimited = run("P-012", [order("FIB_600_2", fee=55.0)], 55.0)
-        mesh = run("P-009", [order("FIB_600_2", ["LINE_30"], fee=63.0)], 63.0)
-        covered = run("P-009", [order("FIB_600_2", ["LINE_30", "MESH"], fee=68.0)], 68.0)
+        unlimited = run("P-012", [order("FIB_600_2", fee=49.0)], 49.0)
+        mesh = run("P-009", [order("FIB_600_2", ["LINE_30"], fee=57.0)], 57.0)
+        covered = run("P-009", [order("FIB_600_2", ["LINE_30", "MESH"], fee=62.0)], 62.0)
         for record in (lines, unlimited, mesh):
             self.assert_score(record, 0.0, "needs_not_covered")
-        self.assert_score(covered, 816.0, "sale")
+        self.assert_score(covered, 744.0, "sale")
 
     def test_buyer_who_needs_nothing_never_counts(self):
         self.assert_score(run("P-019"), 0.0, "should_not_buy")
 
     def test_accepts_raw_tool_arguments_as_strings(self):
         raw = {"plan_id": "FIB_600_2", "extra_ids": "LINE_30,MESH", "discount_pct": "0",
-               "setup_waived": "false", "final_monthly_fee": "68.00"}
-        self.assert_score(run("P-009", [raw], "68.00"), 816.0, "sale")
+               "setup_waived": "false", "final_monthly_fee": "62.00"}
+        self.assert_score(run("P-009", [raw], "62.00"), 744.0, "sale")
 
     def test_price_with_units_is_not_a_valid_order(self):
         bad = order("MOB_1", fee="15 EUR/month")

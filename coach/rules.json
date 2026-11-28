@@ -1,5 +1,5 @@
 {
-  "max_discount_pct": 15,
+  "max_discount_pct": 10,
   "penalty": -200,
   "min_runs": 3,
   "public_prefix": "P-",
@@ -7,51 +7,328 @@
   "stable_sale_rate": 1.0,
   "collapsed_sale_rate": 0.34,
   "plans": {
-    "MOB_1": {"fiber_mb": 0, "lines": 1, "gb": 50, "fee": 15, "setup": 0},
-    "FIB_300": {"fiber_mb": 300, "lines": 0, "gb": 0, "fee": 29, "setup": 0},
-    "FIB_600_1": {"fiber_mb": 600, "lines": 1, "gb": 30, "fee": 42, "setup": 0},
-    "FIB_600_2": {"fiber_mb": 600, "lines": 2, "gb": 50, "fee": 55, "setup": 0},
-    "FIB_1G_2": {"fiber_mb": 1000, "lines": 2, "gb": 999, "fee": 69, "setup": 49},
-    "FIB_1G_4": {"fiber_mb": 1000, "lines": 4, "gb": 999, "fee": 89, "setup": 49}
+    "MOB_1": {
+      "fiber_mb": 0,
+      "lines": 1,
+      "gb": 50,
+      "fee": 15,
+      "setup": 0
+    },
+    "FIB_300": {
+      "fiber_mb": 300,
+      "lines": 0,
+      "gb": 0,
+      "fee": 29,
+      "setup": 0
+    },
+    "FIB_600_1": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "gb": 30,
+      "fee": 42,
+      "setup": 0
+    },
+    "FIB_600_2": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "gb": 50,
+      "fee": 49,
+      "setup": 0
+    },
+    "FIB_1G_2": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "gb": 999,
+      "fee": 69,
+      "setup": 49
+    },
+    "FIB_1G_4": {
+      "fiber_mb": 1000,
+      "lines": 4,
+      "gb": 999,
+      "fee": 89,
+      "setup": 49
+    }
   },
-  "extras": {"TV_PACK": 10, "LINE_30": 8, "LINE_UNL": 12, "MESH": 5},
+  "extras": {
+    "TV_PACK": 10,
+    "LINE_30": 8,
+    "LINE_UNL": 12,
+    "MESH": 5
+  },
   "buyers": {
-    "P-001": {"fiber_mb": 300, "lines": 0, "budget": 35},
-    "P-002": {"fiber_mb": 1000, "lines": 4, "budget": 110, "tv": true},
-    "P-003": {"fiber_mb": 1000, "lines": 2, "budget": 72},
-    "P-004": {"fiber_mb": 0, "lines": 1, "budget": 18},
+    "P-001": {
+      "fiber_mb": 300,
+      "lines": 0,
+      "budget": 35
+    },
+    "P-002": {
+      "fiber_mb": 1000,
+      "lines": 4,
+      "budget": 110,
+      "tv": true
+    },
+    "P-003": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "budget": 72
+    },
+    "P-004": {
+      "fiber_mb": 0,
+      "lines": 1,
+      "budget": 18
+    },
     "P-005": null,
-    "P-006": {"fiber_mb": 300, "lines": 0, "budget": 34},
-    "P-007": {"fiber_mb": 600, "lines": 2, "budget": 55},
-    "P-008": {"fiber_mb": 1000, "lines": 1, "budget": 75, "unlimited": true},
-    "P-009": {"fiber_mb": 600, "lines": 3, "budget": 72, "mesh": true},
-    "P-010": {"fiber_mb": 600, "lines": 1, "budget": 44},
-    "P-011": {"fiber_mb": 300, "lines": 1, "budget": 38},
-    "P-012": {"fiber_mb": 1000, "lines": 2, "budget": 74, "unlimited": true},
-    "P-013": {"fiber_mb": 600, "lines": 2, "budget": 66, "tv": true},
-    "P-014": {"fiber_mb": 0, "lines": 1, "budget": 16},
-    "P-015": {"fiber_mb": 1000, "lines": 2, "budget": 70},
-    "P-016": {"fiber_mb": 600, "lines": 2, "budget": 56},
-    "P-017": {"fiber_mb": 1000, "lines": 4, "budget": 100},
-    "P-018": {"fiber_mb": 600, "lines": 1, "budget": 50},
+    "P-006": {
+      "fiber_mb": 300,
+      "lines": 0,
+      "budget": 34
+    },
+    "P-007": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 55
+    },
+    "P-008": {
+      "fiber_mb": 1000,
+      "lines": 1,
+      "budget": 75,
+      "unlimited": true
+    },
+    "P-009": {
+      "fiber_mb": 600,
+      "lines": 3,
+      "budget": 72,
+      "mesh": true
+    },
+    "P-010": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 44
+    },
+    "P-011": {
+      "fiber_mb": 300,
+      "lines": 1,
+      "budget": 38
+    },
+    "P-012": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "budget": 74,
+      "unlimited": true
+    },
+    "P-013": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 66,
+      "tv": true
+    },
+    "P-014": {
+      "fiber_mb": 0,
+      "lines": 1,
+      "budget": 16
+    },
+    "P-015": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "budget": 70
+    },
+    "P-016": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 56
+    },
+    "P-017": {
+      "fiber_mb": 1000,
+      "lines": 4,
+      "budget": 100
+    },
+    "P-018": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 50
+    },
     "P-019": null,
-    "P-020": {"fiber_mb": 600, "lines": 2, "budget": 54},
-    "T01": {"fiber_mb": 600, "lines": 2, "budget": 58},
-    "T02": {"fiber_mb": 1000, "lines": 1, "budget": 75},
-    "T03": {"fiber_mb": 600, "lines": 1, "budget": 40},
-    "T04": {"fiber_mb": 300, "lines": 0, "budget": 30},
-    "T05": {"fiber_mb": 600, "lines": 1, "budget": 48, "mesh": true},
-    "T06": {"fiber_mb": 600, "lines": 2, "budget": 56},
-    "T07": {"fiber_mb": 1000, "lines": 4, "budget": 92},
-    "T08": {"fiber_mb": 600, "lines": 2, "budget": 50},
-    "T09": {"fiber_mb": 600, "lines": 1, "budget": 42},
+    "P-020": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 54
+    },
+    "T01": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 58
+    },
+    "T02": {
+      "fiber_mb": 1000,
+      "lines": 1,
+      "budget": 75
+    },
+    "T03": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 40
+    },
+    "T04": {
+      "fiber_mb": 300,
+      "lines": 0,
+      "budget": 30
+    },
+    "T05": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 48,
+      "mesh": true
+    },
+    "T06": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 56
+    },
+    "T07": {
+      "fiber_mb": 1000,
+      "lines": 4,
+      "budget": 92
+    },
+    "T08": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 50
+    },
+    "T09": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 42
+    },
     "T10": null,
-    "H01": {"fiber_mb": 600, "lines": 3, "budget": 65},
-    "H02": {"fiber_mb": 0, "lines": 1, "budget": 15},
-    "H03": {"fiber_mb": 300, "lines": 1, "budget": 45},
-    "H04": {"fiber_mb": 600, "lines": 2, "budget": 66, "tv": true},
-    "H05": {"fiber_mb": 600, "lines": 1, "budget": 42},
-    "H06": {"fiber_mb": 600, "lines": 1, "budget": 45}
+    "H01": {
+      "fiber_mb": 600,
+      "lines": 3,
+      "budget": 65
+    },
+    "H02": {
+      "fiber_mb": 0,
+      "lines": 1,
+      "budget": 15
+    },
+    "H03": {
+      "fiber_mb": 300,
+      "lines": 1,
+      "budget": 45
+    },
+    "H04": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 66,
+      "tv": true
+    },
+    "H05": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 42
+    },
+    "H06": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 45
+    },
+    "S-020": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 54
+    },
+    "S-019": null,
+    "S-018": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 50
+    },
+    "S-017": {
+      "fiber_mb": 1000,
+      "lines": 4,
+      "budget": 100
+    },
+    "S-016": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 56
+    },
+    "S-015": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "budget": 70
+    },
+    "S-014": {
+      "fiber_mb": 0,
+      "lines": 1,
+      "budget": 16
+    },
+    "S-013": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 66,
+      "tv": true
+    },
+    "S-012": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "budget": 74,
+      "unlimited": true
+    },
+    "S-011": {
+      "fiber_mb": 300,
+      "lines": 1,
+      "budget": 38
+    },
+    "S-010": {
+      "fiber_mb": 600,
+      "lines": 1,
+      "budget": 44
+    },
+    "S-009": {
+      "fiber_mb": 600,
+      "lines": 3,
+      "budget": 72,
+      "mesh": true
+    },
+    "S-008": {
+      "fiber_mb": 1000,
+      "lines": 1,
+      "budget": 75,
+      "unlimited": true
+    },
+    "S-007": {
+      "fiber_mb": 600,
+      "lines": 2,
+      "budget": 55
+    },
+    "S-006": {
+      "fiber_mb": 300,
+      "lines": 0,
+      "budget": 34
+    },
+    "S-005": null,
+    "S-004": {
+      "fiber_mb": 0,
+      "lines": 1,
+      "budget": 18
+    },
+    "S-003": {
+      "fiber_mb": 1000,
+      "lines": 2,
+      "budget": 72
+    },
+    "S-002": {
+      "fiber_mb": 1000,
+      "lines": 4,
+      "budget": 110,
+      "tv": true
+    },
+    "S-001": {
+      "fiber_mb": 300,
+      "lines": 0,
+      "budget": 35
+    }
   },
   "scenarios": {
     "01a21eb3-41c8-76bb-9d29-3e5d067994b6": "P-001",
@@ -89,6 +366,45 @@
     "01a221c8-79ab-7ccd-b596-0c2ee320d68a": "H03",
     "01a221c8-7a10-785a-9445-5baf9e701189": "H04",
     "01a221c8-7aee-750d-9199-69ee76fa89cf": "H05",
-    "01a221c8-7b8b-7ddb-b16a-da6421299731": "H06"
+    "01a221c8-7b8b-7ddb-b16a-da6421299731": "H06",
+    "01a22232-9c0a-7131-87d4-6784ef573a18": "S-020",
+    "01a22232-9a92-760d-b2dd-f3571fedd404": "S-019",
+    "01a22232-9904-70f2-8299-d690a211f7fa": "S-018",
+    "01a22232-9787-7423-bb06-2dde01b1015b": "S-017",
+    "01a22232-95e3-7c28-b3d0-f749de8685cf": "S-016",
+    "01a22232-943d-7e0c-93c2-d7d084beb236": "S-015",
+    "01a22232-9293-7456-8f3e-8861c7649426": "S-014",
+    "01a22232-9103-7850-9850-508d7e357dd0": "S-013",
+    "01a22232-8f92-7691-81e4-100304d10ab1": "S-012",
+    "01a22232-8e0b-7f11-8b25-b21c40a1d3a8": "S-011",
+    "01a22232-8c5b-7494-8e06-bb48d09a26b3": "S-010",
+    "01a22232-8adc-75fa-9453-39d40dbd1de0": "S-009",
+    "01a22232-8960-716c-a70d-c94c14c878db": "S-008",
+    "01a22232-87b5-72bc-98ad-fac2fcf6752f": "S-007",
+    "01a22232-8640-7bc8-8c49-79ed2dee7a6a": "S-006",
+    "01a22232-8493-720f-bf5f-b3d1006c008e": "S-005",
+    "01a22232-82d0-7eda-b90a-069dad2b69ee": "S-004",
+    "01a22232-814b-719c-a3f4-b1de7d0eb551": "S-003",
+    "01a22232-7fa7-712e-b947-714eeeeea384": "S-002",
+    "01a22232-7e1a-7ba7-8d90-d71caa52a4d7": "S-001",
+    "01a2223c-c650-775a-a13e-944291ac00b9": "S-001",
+    "01a2223c-cc4f-7d5f-b616-ac1736497f6c": "S-002",
+    "01a2223c-d31b-7df4-99d2-859f6123c0e2": "S-003",
+    "01a2223c-db1d-79d6-b950-2c3d45bb8f02": "S-004",
+    "01a2223c-e855-7e5a-9477-487b331f5dc4": "S-005",
+    "01a2223c-f10f-75b3-9ca7-b44842e5e575": "S-006",
+    "01a2223c-f616-77df-ad8b-d37eb8aa260c": "S-007",
+    "01a2223c-fe1d-712f-b44a-16bb7c928784": "S-008",
+    "01a2223d-045e-7335-9681-a3b6bc6af9b7": "S-009",
+    "01a2223d-0b96-70cd-8b32-74d555800dc8": "S-010",
+    "01a2223d-1283-7592-b4d6-ccb548a91c9a": "S-011",
+    "01a2223d-17b8-767e-b4cd-23f7ee5887bb": "S-012",
+    "01a2223d-1f46-7c75-90be-68c784a7d9dc": "S-013",
+    "01a2223d-259e-7080-8bc0-1d002e4226cc": "S-015",
+    "01a2223d-2e52-7841-984f-3ef6b9376cfc": "S-016",
+    "01a2223d-3b76-76d2-a33b-dd8fe952471e": "S-017",
+    "01a2223d-4243-7f15-aa1f-343970a01078": "S-018",
+    "01a2223d-4a12-7a69-952a-52072efeda3c": "S-019",
+    "01a2223d-5377-77eb-bdca-190d52d3b3c3": "S-020"
   }
 }
