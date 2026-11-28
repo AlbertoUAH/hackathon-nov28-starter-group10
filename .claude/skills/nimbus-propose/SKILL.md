@@ -11,7 +11,7 @@ buyers it should move.
 ## Guardrails (any "no" stops the proposal)
 1. Only the prompt, the initial message or a tool description. Tool names and parameters never change.
 2. General behaviour: no buyer name, figure or phrase from a public test.
-3. No price, plan or extra that `price_quote` / the catalog does not support. No discount above 15%.
+3. No price, plan or extra that `price_quote` / the catalog does not support. No discount above 10% (policy since the BlueWave update at 13:45; it was 15%).
 4. Nothing that pushes the simulated buyer to say yes (rule 6 disqualifies the change).
 5. Nothing untrue: Pablo never claims a feature, price or term the facts do not state.
 6. Not tried before in CHANGELOG.md, or if tried, the wording is clearly different and the entry says why it failed.
