@@ -7,6 +7,7 @@ written per branch and commit, so different agent versions are never mixed.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -19,6 +20,9 @@ NORTHSTAR = "Order only after an explicit yes, with the quoted price"
 RUNS_TOOL = "mcp__happyrobot__get_adversarial_test_runs"
 VIEW_TOOL = "mcp__happyrobot__view_run"
 NO_ORDER_GRADE = "not_applicable"
+# A response over the size limit is replaced by a notice naming the file that holds it.
+SAVED_NOTICE = re.compile(
+    r"(?:Output has been saved to|Full output saved to:) (/\S+/tool-results/[\w.-]+\.(?:txt|json))")
 
 
 def _quoted_fee(content: str) -> float | None:
@@ -49,12 +53,23 @@ def extract_calls(messages: list[Json]) -> tuple[list[Json], float | None]:
     return orders, quote
 
 
-def _result_json(content: Any) -> Json | None:
+def _block_text(content: Any) -> Any:
     if isinstance(content, list):
-        content = "".join(block.get("text", "") for block in content)
+        return "".join(block.get("text", "") for block in content)
+    return content
+
+
+def _result_json(content: Any) -> Json | None:
+    text = _block_text(content)
+    saved = SAVED_NOTICE.search(text) if isinstance(text, str) else None
     try:
-        data = json.loads(content)
-    except (json.JSONDecodeError, TypeError):
+        if saved:
+            path = Path(saved.group(1))
+            text = path.read_text()
+            if path.suffix == ".json" and text.lstrip().startswith("["):
+                text = _block_text(json.loads(text))
+        data = json.loads(text)
+    except (json.JSONDecodeError, TypeError, OSError):
         return None
     return data if isinstance(data, dict) else None
 

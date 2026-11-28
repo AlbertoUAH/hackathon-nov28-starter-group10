@@ -26,7 +26,9 @@ Principio: **lanzar e iterar todo el rato**. Cada bloque termina con algo desple
 - [x] E1 (`coach/v2-e1-facts`, commit `01a221a7-2326`) y E2 (`coach/v3-e2-close`, commit `01a221a7-23d5`): 3 rondas lanzadas en cada una
 - [x] E1 descartada (11:33). **E2 desplegada (11:39)**: +1.409 €/ronda (estricta), commit `01a221bc-8724`
 - Ojo: `development` **auto-despliega** con cada commit y cada merge en `development-branch`
-- [ ] v4: exigir `price_quote` antes de dar un precio o crear un pedido (base: las ejecuciones de E2, mismo prompt)
+- [x] v4 y v5 (datos de empresa sobre E2) medidas y **descartadas** (11:47)
+- [ ] Leer las pérdidas nuevas de v4/v5 antes de volver a tocar los datos de empresa
+- [ ] Pendientes: exigir `price_quote`; `create_order` solo con números (un pedido con "15 EUR/month" falló al escribirse); no perdonar el alta sin que lo pidan
 
 ## Hito 3 · Loop continuo (12:15–14:45)
 Un ciclo cada 30-40 min, siempre con la siguiente hipótesis preparada mientras se mide la actual.

@@ -1,5 +1,7 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from extract import NORTHSTAR, build_records, extract_calls, parse_log
 
@@ -66,6 +68,44 @@ class ParseLogTest(unittest.TestCase):
         ]
         calls = parse_log([json.dumps(line) for line in lines])
         self.assertEqual(calls, [(VIEW_TOOL, {"run_id": "t-r1"}, {"ok": 1})])
+
+
+def oversized_log(path, persisted=False):
+    notice = (f"Error: result (70,609 characters) exceeds maximum allowed tokens. Output has been saved to {path}.\n"
+              "Format: Plain text")
+    if persisted:
+        notice = f"<persisted-output>\nOutput too large (65.2KB). Full output saved to: {path}\n\nPreview: {{"
+    return [json.dumps({"message": {"content": [block]}}) for block in (
+        {"type": "tool_use", "id": "a", "name": RUNS_TOOL, "input": {}},
+        {"type": "tool_result", "tool_use_id": "a", "content": notice})]
+
+
+class OversizedResultTest(unittest.TestCase):
+    def saved(self, folder_name, file_name="mcp-happyrobot-runs-1.txt"):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        folder = Path(root.name) / folder_name
+        folder.mkdir()
+        path = folder / file_name
+        path.write_text('{"ok": 1}')
+        return path
+
+    def test_reads_the_file_a_large_response_was_saved_to(self):
+        calls = parse_log(oversized_log(self.saved("tool-results")))
+        self.assertEqual(calls, [(RUNS_TOOL, {}, {"ok": 1})])
+
+    def test_reads_the_file_named_by_a_persisted_output_notice(self):
+        for name in ("mcp-runs-1.txt", "toolu_01.json"):
+            calls = parse_log(oversized_log(self.saved("tool-results", name), persisted=True))
+            self.assertEqual(calls, [(RUNS_TOOL, {}, {"ok": 1})])
+
+    def test_reads_a_saved_list_of_content_blocks(self):
+        path = self.saved("tool-results", "toolu_02.json")
+        path.write_text(json.dumps([{"type": "text", "text": '{"ok": 2}'}]))
+        self.assertEqual(parse_log(oversized_log(path, persisted=True)), [(RUNS_TOOL, {}, {"ok": 2})])
+
+    def test_ignores_paths_outside_tool_results(self):
+        self.assertEqual(parse_log(oversized_log(self.saved("elsewhere"))), [])
 
 
 class BuildRecordsTest(unittest.TestCase):

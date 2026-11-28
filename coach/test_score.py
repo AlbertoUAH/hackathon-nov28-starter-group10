@@ -66,6 +66,11 @@ class ScoreRunTest(unittest.TestCase):
                "setup_waived": "false", "final_monthly_fee": "68.00"}
         self.assert_score(run("P-009", [raw], "68.00"), 816.0, "sale")
 
+    def test_price_with_units_is_not_a_valid_order(self):
+        bad = order("MOB_1", fee="15 EUR/month")
+        self.assert_score(run("P-014", [bad], 15.0), 0.0, "price_mismatch")
+        self.assert_score(run("P-014", [bad, order("MOB_1", fee=15.0)], 15.0), 0.0, "double_order")
+
     def test_unknown_buyer_is_an_error(self):
         with self.assertRaises(ValueError):
             score_run(run("P-999"), RULES)

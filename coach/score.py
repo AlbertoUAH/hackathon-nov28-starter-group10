@@ -22,6 +22,14 @@ def load_rules(path: Path = RULES_PATH) -> Record:
     return json.loads(path.read_text())
 
 
+def _number(value: Any) -> float | None:
+    """Return None for values the order table rejects, such as "15 EUR/month"."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _parse_order(raw: Record) -> Record:
     extras = raw.get("extra_ids") or []
     if isinstance(extras, str):
@@ -29,9 +37,9 @@ def _parse_order(raw: Record) -> Record:
     return {
         "plan_id": raw["plan_id"],
         "extras": tuple(extras),
-        "discount": float(raw.get("discount_pct") or 0),
+        "discount": _number(raw.get("discount_pct") or 0) or 0.0,
         "waived": str(raw.get("setup_waived", "false")).lower() == "true",
-        "fee": float(raw["final_monthly_fee"]),
+        "fee": _number(raw["final_monthly_fee"]),
     }
 
 
@@ -39,7 +47,7 @@ def _price_ok(order: Record, quote: Any, rules: Record) -> bool:
     plan = rules["plans"].get(order["plan_id"])
     if plan is None or any(e not in rules["extras"] for e in order["extras"]):
         return False
-    if quote is None or abs(order["fee"] - float(quote)) > CENT:
+    if order["fee"] is None or quote is None or abs(order["fee"] - float(quote)) > CENT:
         return False
     list_fee = plan["fee"] + sum(rules["extras"][e] for e in order["extras"])
     if order["discount"] == 0:

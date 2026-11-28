@@ -4,6 +4,22 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v5 · 11:47 · rolled back
+made by:  coach
+evidence: team result sheets (`reports/versiones/`): unanswered questions about conditions were half of E2's losses,
+          and E1's "say you cannot confirm" ended sales
+change:   branch `coach/v5-facts-wayout` (commit 01a221bf-0d90): E1 company facts on top of the deployed prompt,
+          with a new fallback: say what you know, never send the customer elsewhere, ask for the decision. Never merged
+result:   vs deployed E2 (65 runs), 60 runs: strict 6292 -> 4712, lenient 6628 -> 5108. P-003 lost (3/3 -> 0/3)
+
+## v4 · 11:47 · rolled back
+made by:  coach
+evidence: same as v5; measured in parallel to separate the effect of the facts from the fallback wording
+change:   branch `coach/v4-facts` (commit 01a221bf-0cfd): E1 company facts, unchanged, on top of the deployed prompt.
+          Never merged
+result:   vs deployed E2 (65 runs), 60 runs: strict 6292 -> 5575, lenient 6628 -> 6031.
+          Better on P-006, P-007 and P-016; worse on P-003, P-009, P-011, P-012, P-014 and P-020. Cause not yet analysed
+
 ## v3 · 11:39 · deployed
 made by:  coach
 evidence: baseline v1; the team report `reports/informe_baseline_v1.md` found Pablo never asked for the decision
