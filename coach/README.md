@@ -56,6 +56,8 @@ the ones saved to `tool-results` files when they are large.
 | `decide.py` | Base vs candidate on public and own buyers; prints the verdict |
 | `sync_rules.py` | Checks `rules.json` and the deployed prompt against the Twin's catalog, extras and discount cap (skill `nimbus-sync-rules`) |
 | `transcripts.py` | Renders calls as readable dialogue for diagnosis |
+| `pool.py` | Pools every run of a buyer across versions and classifies it: always sells, never sells, swings |
+| `../docs/evaluador.md` | How the deterministic evaluator works, step by step (in Spanish) |
 | `traces/`, `runs/` | Rendered calls and run snapshots behind each CHANGELOG entry |
 | `../.claude/commands/coach.md` | The loop, as a slash command |
 | `../.claude/agents/` | The Haiku runner and collector, with only the tools they need |
