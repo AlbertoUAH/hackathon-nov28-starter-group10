@@ -1,0 +1,68 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 880 420' width='880' height='420' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' role='img' aria-label='Mean EUR per round on the 20 public buyers, by prompt version'>
+<rect width='880' height='420' fill='#ffffff'/>
+<text x='64' y='28' font-size='17' font-weight='600' fill='#191919'>Mean EUR per round, 20 public buyers</text>
+<text x='64' y='48' font-size='12' fill='#666666'>coach/score.py, strict · bars after the dashed line use the 13:45 catalog and are not comparable</text>
+<line x1='64' x2='856' y1='350.0' y2='350.0' stroke='#e6e6e6' stroke-width='1'/>
+<text x='56' y='354.0' font-size='11' fill='#666666' text-anchor='end'>0</text>
+<line x1='64' x2='856' y1='287.8' y2='287.8' stroke='#e6e6e6' stroke-width='1'/>
+<text x='56' y='291.8' font-size='11' fill='#666666' text-anchor='end'>2,000</text>
+<line x1='64' x2='856' y1='225.6' y2='225.6' stroke='#e6e6e6' stroke-width='1'/>
+<text x='56' y='229.6' font-size='11' fill='#666666' text-anchor='end'>4,000</text>
+<line x1='64' x2='856' y1='163.3' y2='163.3' stroke='#e6e6e6' stroke-width='1'/>
+<text x='56' y='167.3' font-size='11' fill='#666666' text-anchor='end'>6,000</text>
+<line x1='64' x2='856' y1='101.1' y2='101.1' stroke='#e6e6e6' stroke-width='1'/>
+<text x='56' y='105.1' font-size='11' fill='#666666' text-anchor='end'>8,000</text>
+<path d='M71.0,350.0 V198.3 Q71.0,194.3 75.0,194.3 H119.0 Q123.0,194.3 123.0,198.3 V350.0 Z' fill='#257de0'><title>v1 · starter: 5,006 EUR per round (deployed)</title></path>
+<text x='97.0' y='188.3' font-size='11' fill='#191919' text-anchor='middle'>5,006</text>
+<text x='97.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v1</text>
+<text x='97.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>starter</text>
+<path d='M137.0,350.0 V254.3 Q137.0,250.3 141.0,250.3 H185.0 Q189.0,250.3 189.0,254.3 V350.0 Z' fill='#f47230'><title>v2 · facts: 3,206 EUR per round (not deployed)</title></path>
+<text x='163.0' y='244.3' font-size='11' fill='#191919' text-anchor='middle'>3,206</text>
+<text x='163.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v2</text>
+<text x='163.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>facts</text>
+<path d='M203.0,350.0 V154.4 Q203.0,150.4 207.0,150.4 H251.0 Q255.0,150.4 255.0,154.4 V350.0 Z' fill='#257de0'><title>v3 · ask for the yes: 6,415 EUR per round (deployed)</title></path>
+<text x='229.0' y='144.4' font-size='11' fill='#191919' text-anchor='middle'>6,415</text>
+<text x='229.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v3</text>
+<text x='229.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>ask for the yes</text>
+<path d='M269.0,350.0 V180.6 Q269.0,176.6 273.0,176.6 H317.0 Q321.0,176.6 321.0,180.6 V350.0 Z' fill='#f47230'><title>v4 · facts: 5,575 EUR per round (not deployed)</title></path>
+<text x='295.0' y='170.6' font-size='11' fill='#191919' text-anchor='middle'>5,575</text>
+<text x='295.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v4</text>
+<text x='295.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>facts</text>
+<path d='M335.0,350.0 V207.4 Q335.0,203.4 339.0,203.4 H383.0 Q387.0,203.4 387.0,207.4 V350.0 Z' fill='#f47230'><title>v5 · facts + way out: 4,712 EUR per round (not deployed)</title></path>
+<text x='361.0' y='197.4' font-size='11' fill='#191919' text-anchor='middle'>4,712</text>
+<text x='361.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v5</text>
+<text x='361.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>facts + way out</text>
+<path d='M401.0,350.0 V126.6 Q401.0,122.6 405.0,122.6 H449.0 Q453.0,122.6 453.0,126.6 V350.0 Z' fill='#f47230'><title>v6 · questions: 7,309 EUR per round (not deployed)</title></path>
+<text x='427.0' y='116.6' font-size='11' fill='#191919' text-anchor='middle'>7,309</text>
+<text x='427.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v6</text>
+<text x='427.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>questions</text>
+<path d='M467.0,350.0 V100.0 Q467.0,96.0 471.0,96.0 H515.0 Q519.0,96.0 519.0,100.0 V350.0 Z' fill='#257de0'><title>v7 · offer table: 8,163 EUR per round (deployed)</title></path>
+<text x='493.0' y='90.0' font-size='11' fill='#191919' text-anchor='middle'>8,163</text>
+<text x='493.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v7</text>
+<text x='493.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>offer table</text>
+<path d='M533.0,350.0 V98.1 Q533.0,94.1 537.0,94.1 H581.0 Q585.0,94.1 585.0,98.1 V350.0 Z' fill='#f47230'><title>v8 · opening: 8,225 EUR per round (not deployed)</title></path>
+<text x='559.0' y='88.1' font-size='11' fill='#191919' text-anchor='middle'>8,225</text>
+<text x='559.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v8</text>
+<text x='559.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>opening</text>
+<path d='M599.0,350.0 V168.9 Q599.0,164.9 603.0,164.9 H647.0 Q651.0,164.9 651.0,168.9 V350.0 Z' fill='#f47230'><title>v9 · unknowns: 5,950 EUR per round (not deployed)</title></path>
+<text x='625.0' y='158.9' font-size='11' fill='#191919' text-anchor='middle'>5,950</text>
+<text x='625.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v9</text>
+<text x='625.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>unknowns</text>
+<path d='M665.0,350.0 V132.9 Q665.0,128.9 669.0,128.9 H713.0 Q717.0,128.9 717.0,132.9 V350.0 Z' fill='#f47230'><title>v10 · extra lines: 7,106 EUR per round (not deployed)</title></path>
+<text x='691.0' y='122.9' font-size='11' fill='#191919' text-anchor='middle'>7,106</text>
+<text x='691.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v10</text>
+<text x='691.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>extra lines</text>
+<path d='M731.0,350.0 V139.2 Q731.0,135.2 735.0,135.2 H779.0 Q783.0,135.2 783.0,139.2 V350.0 Z' fill='#f47230'><title>v11 · buyer decides: 6,905 EUR per round (not deployed)</title></path>
+<text x='757.0' y='129.2' font-size='11' fill='#191919' text-anchor='middle'>6,905</text>
+<text x='757.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v11</text>
+<text x='757.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>buyer decides</text>
+<path d='M797.0,350.0 V254.6 Q797.0,250.6 801.0,250.6 H845.0 Q849.0,250.6 849.0,254.6 V350.0 Z' fill='#f47230'><title>v14 · after 13:45: 3,196 EUR per round (not deployed)</title></path>
+<text x='823.0' y='244.6' font-size='11' fill='#191919' text-anchor='middle'>3,196</text>
+<text x='823.0' y='368.0' font-size='12' fill='#191919' text-anchor='middle'>v14</text>
+<text x='823.0' y='383.0' font-size='9.5' fill='#666666' text-anchor='middle'>after 13:45</text>
+<line x1='790.0' x2='790.0' y1='64' y2='350' stroke='#666666' stroke-width='1.5' stroke-dasharray='5 4'/>
+<text x='784.0' y='74' font-size='10.5' fill='#666666' text-anchor='end'>13:45 market update</text>
+<line x1='64' x2='856' y1='350' y2='350' stroke='#666666' stroke-width='1'/>
+<rect x='64' y='396' width='12' height='12' rx='2' fill='#257de0'/><text x='82' y='406' font-size='12' fill='#191919'>Deployed</text>
+<rect x='164' y='396' width='12' height='12' rx='2' fill='#f47230'/><text x='182' y='406' font-size='12' fill='#191919'>Rolled back or not merged</text>
+</svg>

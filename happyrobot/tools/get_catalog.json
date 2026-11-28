@@ -1,0 +1,7 @@
+{
+  "_comment": "Starter tool, UNCHANGED in this branch. Node 01a21eb1-bd89-7fb1-869a-254c1cf19b23, runs the Twin query 'Read catalog' (twin/sql/read_catalog.sql). In the v10-tools prompt it is only used when the customer asks which other plans exist, or when find_plan returns nothing.",
+  "name": "get_catalog",
+  "description": "Returns Nimbus plans.",
+  "message": {"type": "none"},
+  "parameters": []
+}

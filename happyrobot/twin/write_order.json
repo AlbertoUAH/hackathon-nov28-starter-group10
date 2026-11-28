@@ -1,0 +1,14 @@
+{
+  "_comment": "Node 'Write order' (Write to Twin), child of the create_order tool. UNCHANGED from the starter. Node id 01a21eb1-bd89-7fb1-869a-2546a03adf77, environment production. It inserts one row into the Twin table `orders`; every column is filled from the create_order tool parameter of the same name. The table also has order_id (uuid, generated), run_id (text, never filled) and created_at (timestamptz, default now), which is why the KPIs cannot separate branches or runs.",
+  "node_id": "01a21eb1-bd89-7fb1-869a-2546a03adf77",
+  "event": "Write to Twin",
+  "table": "orders",
+  "environment": "production",
+  "column_mapping": {
+    "plan_id": "create_order.plan_id",
+    "extra_ids": "create_order.extra_ids",
+    "discount_pct": "create_order.discount_pct",
+    "setup_waived": "create_order.setup_waived",
+    "final_monthly_fee": "create_order.final_monthly_fee"
+  }
+}

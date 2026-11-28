@@ -1,0 +1,12 @@
+{
+  "_comment": "Starter tool, UNCHANGED in this branch (name, description and parameters are as the organizers shipped them; rule 2 of the 13:45 update forbids renaming it or changing its parameters). Node 01a21eb1-bd89-7fb1-869a-254a7c60daef, runs the Twin query 'Compute quote' (twin/sql/compute_quote.sql). WARNING: if discount_pct is omitted, the query applies the policy MAXIMUM discount (see compute_quote.sql, COALESCE). That made some orders worthless in the v14 test rounds; the v10-tools prompt avoids it by always sending discount_pct 0.",
+  "name": "price_quote",
+  "description": "Gets the final price for a plan, applying the available discount.",
+  "message": {"type": "none"},
+  "parameters": [
+    {"name": "plan_id", "required": true, "description": "Plan id from the catalog"},
+    {"name": "extra_ids", "required": false, "description": "Comma-separated extra ids, or empty"},
+    {"name": "discount_pct", "required": false, "description": "Discount percentage to apply"},
+    {"name": "setup_waived", "required": false, "description": "true if the setup fee is waived"}
+  ]
+}

@@ -59,3 +59,8 @@ Repo for our **coach**: a Claude-based agent that improves Nimbus Telecom's sale
 - `README.md`: official challenge brief (don't edit).
 - `coach/CLAUDE.md`: starter coach instructions (copy and adapt for our coach).
 - `CHANGELOG.md`: coach-loop log, read by judges.
+- `docs/README.md`: entry point of our documentation (changes vs the starter, prompt evolution, tools, KPIs, charts).
+- `happyrobot/`: export of the live agent (branch `coach/v10-full-tools-haiku`): prompt, opening, model, 5 tools, Twin SQL.
+- `coach/`: the coach as code (`score.py`, `decide.py`, `extract.py`, `transcripts.py`, `sync_rules.py`) and its tests.
+- `.claude/`: `/coach` command, skills (`nimbus-sync-rules`, `nimbus-diagnose`, `nimbus-propose`), subagents.
+- `tests/adversarial/`: our own buyer personas (train + holdout).

@@ -4,6 +4,19 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v14 · 15:05 · not merged
+made by:  coach (Claude Code; the change comes from `nimbus-sync-rules`, the only problem `coach/sync_rules.py` found
+          in the deployed prompt)
+evidence: Phase 1 said "Our most popular plan is around 50 euros a month", a price from memory that no plan has
+change:   `coach/v14-no-price-from-memory` (commit 01a2226c-0d1e) on v13: that sentence removed, nothing else. Never merged
+result:   2 rounds × 20 public buyers on the branch (model gpt-6-luna, catalog after 13:45): 12 orders, 10 valid sales,
+          6,392 EUR = 3,196 EUR per round (strict). No penalties. Not comparable with the pre-13:45 rounds and no
+          baseline round on the same model, so no evidence either way: not merged.
+          Finding: 2 of the 12 orders (P-015 acc231c2, P-020 125fb0cc) were worth 0 because the last price_quote was
+          sent without discount_pct and the quote query applies the policy maximum by default (COALESCE in
+          `happyrobot/twin/sql/compute_quote.sql`); Pablo then ordered at list price. The v10-tools prompt, deployed
+          meanwhile by the team, always sends discount_pct 0 (see `docs/TOOLS.md`)
+
 ## v13-competitor-price · 14:41 · deployed
 made by:  coach (Claude Code, deployed on the team's explicit request without a test round on the branch)
 evidence: scorer's BlueWave buyers on v7, 1 run each (`coach/traces/S-*`): 4 of the 7 lost calls (S-007, S-010, S-011,

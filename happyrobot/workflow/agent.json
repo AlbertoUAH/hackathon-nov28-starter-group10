@@ -1,0 +1,26 @@
+{
+  "_comment": "Configuration of the 'Nimbus sales agent' node and of the Prompt node under it, branch coach/v10-full-tools-haiku, head commit 01a2226f-2f27-7375-9bc5-9661bc2c3e58. Read through the HappyRobot MCP (get_node_schema) on 2026-11-28.",
+  "agent_node": {
+    "node_id": "01a21eb1-bd89-7fb1-869a-254801e3c8d4",
+    "event": "Inbound Voice Agent (AI Agent)",
+    "name": "Pablo",
+    "voice": {"id": "pcxzcu9zctcd", "name": "Pablo HR"},
+    "languages": [{"id": "en", "name": "English"}],
+    "other_settings": "Everything else (recording, silence, transcriber, redaction, signals) is left at the platform defaults and is identical to the starter workflow."
+  },
+  "prompt_node": {
+    "node_id": "01a21eb1-bd89-7fb1-869a-254461285656",
+    "model": "claude-haiku-5-5",
+    "prompt_file": "prompt.md",
+    "model_in_starter": "gpt-5.6-luna",
+    "model_history_on_development_branch": [
+      {"model": "gpt-5.6-luna", "until": "13:24 UTC", "note": "starter baseline, v3, v7 and v12 were measured with it"},
+      {"model": "gpt-6-luna", "from": "13:25 UTC", "note": "commits 'changed model to gpt terra' and 'back to luna' left gpt-6-luna instead of gpt-5.6-luna"},
+      {"model": "claude-haiku-5-5", "from": "13:54 UTC", "note": "merge of this branch (commit 01a2226f-dd46)"}
+    ]
+  },
+  "initial_message": {
+    "text": "Hi, this is Pablo from Nimbus Telecom, a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers. To find the right plan for you: do you need fiber, mobile lines, or both?",
+    "provenance": "Copied from the first assistant message of run d0ef8cd5-aa1c-4d3b-a716-5b27ed4ef169 (test P-001 on this branch, 13:55 UTC). The MCP user cannot read the initial message through get_prompt_editing_context (error 'component.view'), so it was recovered from a real call. The starter's opening was: \"Hi, this is Pablo from Nimbus Telecom. We're a young operator with 100% fiber and installation in 48 hours. I'm calling because you left your number on our website about our fiber and mobile offers.\" (observed in the transcripts of the v3-v13 runs)."
+  }
+}

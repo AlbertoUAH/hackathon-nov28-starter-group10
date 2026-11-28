@@ -1,0 +1,7 @@
+{
+  "_comment": "NEW tool (not in the starter). Node b9751b0b-0ca9-4643-8a53-62fef5a1fcbe, child of the Prompt node; it runs the Twin query 'Read policy' (twin/sql/read_policy.sql). Added by commit 01a2226f-2f27 (Alonso Sandoval, 13:54 UTC). It replaces the discount limits and company facts that earlier prompt versions (v7, v12, v13) hard-coded: the prompt now asks the Twin instead.",
+  "name": "get_policy",
+  "description": "Returns today's discount policy (maximum discount, allowed steps, commitment rule, whether the setup fee can be waived) and Nimbus's company facts and rules. Call it only in two cases: right before you offer a discount or waive a fee, or when the customer asks about a condition that your instructions do not cover. Do not call it at the start of the call or for questions your instructions already answer.",
+  "message": {"type": "none"},
+  "parameters": []
+}

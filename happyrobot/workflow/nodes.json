@@ -1,0 +1,19 @@
+{
+  "_comment": "Node tree of workflow 'Nimbus sales agent (baseline)' (use_case_id 01a21eb1-bd5b-727b-b159-e25e9cbc5c4d, slug f35h37xm5tv2) on branch coach/v10-full-tools-haiku (id 01a2225c-1e97-7e63-a9e5-f031ccd91755), head commit 01a2226f-2f27-7375-9bc5-9661bc2c3e58. 13 nodes, 12 edges. 'status' compares with the starter workflow (org setup commit 01a21eb1-beaf-73be-8628-3933b21241d4), checked with compare_commits.",
+  "main_path": "Web call -> Nimbus sales agent -> Prompt (rule 1 of the 13:45 update: untouched)",
+  "nodes": [
+    {"id": "01a21eb1-bd89-7fb1-869a-254b8e47dbec", "name": "Web call", "type": "trigger", "parent": null, "status": "unchanged"},
+    {"id": "01a21eb1-bd89-7fb1-869a-254801e3c8d4", "name": "Nimbus sales agent", "type": "Inbound Voice Agent", "parent": "Web call", "status": "unchanged (initial message lives in the prompt node and changed)"},
+    {"id": "01a21eb1-bd89-7fb1-869a-254461285656", "name": "Prompt", "type": "prompt", "parent": "Nimbus sales agent", "status": "MODIFIED: prompt, initial message, model", "file": "workflow/prompt.md"},
+    {"id": "01a21eb1-bd89-7fb1-869a-254c1cf19b23", "name": "get_catalog", "type": "tool", "parent": "Prompt", "status": "unchanged", "file": "tools/get_catalog.json"},
+    {"id": "01a21eb1-bd89-7fb1-869a-2545c1303c12", "name": "Read catalog", "type": "Query Twin with SQL", "parent": "get_catalog", "status": "unchanged", "file": "twin/sql/read_catalog.sql"},
+    {"id": "01a21eb1-bd89-7fb1-869a-254a7c60daef", "name": "price_quote", "type": "tool", "parent": "Prompt", "status": "unchanged", "file": "tools/price_quote.json"},
+    {"id": "01a21eb1-bd89-7fb1-869a-2547b4c2328b", "name": "Compute quote", "type": "Query Twin with SQL", "parent": "price_quote", "status": "unchanged", "file": "twin/sql/compute_quote.sql"},
+    {"id": "01a21eb1-bd89-7fb1-869a-2549bfc35c60", "name": "create_order", "type": "tool", "parent": "Prompt", "status": "unchanged", "file": "tools/create_order.json"},
+    {"id": "01a21eb1-bd89-7fb1-869a-2546a03adf77", "name": "Write order", "type": "Write to Twin", "parent": "create_order", "status": "unchanged", "file": "twin/write_order.json"},
+    {"id": "f95a3768-2fa0-4eea-a29b-e111ad8b5c6b", "name": "find_plan", "type": "tool", "parent": "Prompt", "status": "ADDED", "file": "tools/find_plan.json"},
+    {"id": "01a2225c-c351-7d80-bc33-642af264c196", "name": "Find plan", "type": "Query Twin with SQL", "parent": "find_plan", "status": "ADDED", "file": "twin/sql/find_plan.sql"},
+    {"id": "b9751b0b-0ca9-4643-8a53-62fef5a1fcbe", "name": "get_policy", "type": "tool", "parent": "Prompt", "status": "ADDED", "file": "tools/get_policy.json"},
+    {"id": "01a2225c-cba4-7be6-b2e8-3e7122cca62d", "name": "Read policy", "type": "Query Twin with SQL", "parent": "get_policy", "status": "ADDED", "file": "twin/sql/read_policy.sql"}
+  ]
+}

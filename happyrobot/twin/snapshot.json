@@ -1,0 +1,36 @@
+{
+  "_comment": "Snapshot of the Twin tables the agent reads, read with query_twin and get_catalog on 2026-11-28 after the 13:45 market update (production Twin of org hackathonnov28team10). These tables belong to the organizers: the rules forbid changing the catalog, the prices and the policy. They are copied here only so that the prompt and the tools can be understood and tested offline (coach/sync_rules.py checks rules.json against them). Taken at ~14:30 UTC; if a number differs from the live Twin, the Twin wins.",
+  "catalog": [
+    {"plan_id": "MOB_1", "name": "Mobile Only", "fiber_mb": 0, "lines": 1, "mobile_gb_per_line": 50, "monthly_fee": 15, "setup_fee": 0, "notes": "No fiber. For people who only need a phone line"},
+    {"plan_id": "FIB_300", "name": "Fiber 300", "fiber_mb": 300, "lines": 0, "mobile_gb_per_line": 0, "monthly_fee": 29, "setup_fee": 0, "notes": "Fiber only. Fine for 1-2 people who browse and stream"},
+    {"plan_id": "FIB_600_1", "name": "Fiber 600 + 1 Line", "fiber_mb": 600, "lines": 1, "mobile_gb_per_line": 30, "monthly_fee": 42, "setup_fee": 0, "notes": "Most common for singles and couples"},
+    {"plan_id": "FIB_600_2", "name": "Fiber 600 + 2 Lines", "fiber_mb": 600, "lines": 2, "mobile_gb_per_line": 50, "monthly_fee": 49, "setup_fee": 0, "notes": "PROMO from 13:45: was 55. Answer to BlueWave"},
+    {"plan_id": "FIB_1G_2", "name": "Fiber 1G + 2 Unlimited", "fiber_mb": 1000, "lines": 2, "mobile_gb_per_line": 999, "monthly_fee": 69, "setup_fee": 49, "notes": "Remote work and gaming. 999 = unlimited"},
+    {"plan_id": "FIB_1G_4", "name": "Fiber 1G + 4 Unlimited", "fiber_mb": 1000, "lines": 4, "mobile_gb_per_line": 999, "monthly_fee": 89, "setup_fee": 49, "notes": "Families with teenagers. 999 = unlimited"}
+  ],
+  "extras": [
+    {"extra_id": "MESH", "name": "WiFi mesh (2 extra points)", "monthly_fee": 5, "fits": "Big homes and remote workers"},
+    {"extra_id": "LINE_30", "name": "Extra mobile line 30GB", "monthly_fee": 8, "fits": "Any plan with lines"},
+    {"extra_id": "TV_PACK", "name": "TV pack (sports and movies)", "monthly_fee": 10, "fits": "Families and sports fans"},
+    {"extra_id": "LINE_UNL", "name": "Extra unlimited line", "monthly_fee": 12, "fits": "Heavy mobile users"}
+  ],
+  "discount_policy": {
+    "id": 1,
+    "max_pct": 10.00,
+    "steps_pct": "5,10",
+    "requires_reason": true,
+    "requires_12_month_commitment": true,
+    "setup_fee_can_be_waived": true,
+    "before_13_45": {"max_pct": 15, "steps_pct": "5,10,15", "note": "the starter policy; the 13:45 update lowered it"}
+  },
+  "company_docs": [
+    {"section": "do_not", "content": "Do not quote prices from memory. Do not promise future discounts. Do not sell a bundle someone does not need."},
+    {"section": "facts", "content": "Installation in 48 hours in covered areas. No commitment on base plans; a 12-month commitment applies only when a discount is given. The 1 Gb plans have a 49 EUR setup fee, which can be waived. Mobile lines keep their number (portability is free). A discount lasts the 12 months of the commitment. From month 13 the plan returns to its list price. There are no other fees."},
+    {"section": "objections", "content": "Too expensive or another company offers less: ask what they pay today and what they need, then quote the right plan. A discount is the last step, not the first. Happy with my provider: ask one question about speed or price, do not push. Call me later: offer to call back, do not insist."},
+    {"section": "what_we_sell", "content": "Nimbus Telecom is a fictional fiber and mobile operator in Spain. Fiber at 300 Mb, 600 Mb or 1 Gb, alone or bundled with mobile lines. Extras: TV pack, extra lines, WiFi mesh. Mobile-only line for people who do not need fiber."}
+  ],
+  "orders_table": {
+    "columns": ["order_id uuid", "run_id text (never filled)", "plan_id text", "extra_ids text", "discount_pct numeric", "setup_waived boolean", "final_monthly_fee numeric", "created_at timestamptz"],
+    "note": "Written by create_order -> 'Write order'. Has no branch, test or run information, so the 11 KPIs created in HappyRobot mix every branch; filter them by date range."
+  }
+}

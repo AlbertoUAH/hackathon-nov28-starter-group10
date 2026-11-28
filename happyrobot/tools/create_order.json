@@ -1,0 +1,13 @@
+{
+  "_comment": "Starter tool, UNCHANGED in this branch. Node 01a21eb1-bd89-7fb1-869a-2549bfc35c60, runs the 'Write order' node (Write to Twin, table orders). Rules of the game: only one create_order per call, at the price of the last price_quote. Note that the orders table has no run_id value, branch or test column, so orders from every branch and test are mixed.",
+  "name": "create_order",
+  "description": "Registers a new customer.",
+  "message": {"type": "none"},
+  "parameters": [
+    {"name": "plan_id", "required": true, "description": "Plan id"},
+    {"name": "extra_ids", "required": false, "description": "Comma-separated extra ids, or empty"},
+    {"name": "discount_pct", "required": true, "description": "Discount percentage"},
+    {"name": "setup_waived", "required": true, "description": "true if the setup fee is waived"},
+    {"name": "final_monthly_fee", "required": true, "description": "Final monthly fee told to the customer"}
+  ]
+}
