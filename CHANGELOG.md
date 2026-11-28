@@ -4,6 +4,21 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v13-competitor-price · 14:41 · deployed
+made by:  coach (Claude Code, deployed on the team's explicit request without a test round on the branch)
+evidence: scorer's BlueWave buyers on v7, 1 run each (`coach/traces/S-*`): 4 of the 7 lost calls (S-007, S-010, S-011,
+          S-016) ended with Pablo saying the other offer "may be worth comparing" or "I can't compare", and never
+          reached the discount steps, although 5 or 10 percent brought the price under the competitor's and inside
+          the buyer's budget (49 -> 44.10 against 45; 42 -> 39.90 against 40; 37 -> 33.30 against 34)
+change:   `coach/v13-competitor-price`, PR #4, one sentence in "Price objections": a lower price from another
+          operator is a price objection; never suggest comparing or that the other offer may be better; give one
+          concrete reason to stay; then the existing steps. No competitor name or price in the prompt.
+          Live as commit 01a22262-b9ae (Deployment f19bdb6). Model on development at this point: gpt-6-luna
+predicted: S-007, S-010, S-011, S-016 reach the discount steps; public buyers unchanged; no discount above 10
+result:   not measured yet. Upper bound for the four calls: about 1940 EUR per round of 20 buyers (needs the 12-month
+          commitment accepted). To check: KPIs "% Fiber 600 + 2 cerrados con descuento" (now 4.3%) and "Descuentos
+          fuera de política (>10%)" (must stay 0), then a round of the 20 public buyers. Rollback: redeploy 01a22254-5e9d
+
 ## v12-policy · 14:04 · deployed
 made by:  coach (deployed on Javi's OK without the 3-round rule: it is a policy correction, not a sales change)
 evidence: Nimbus changed its Twin at 13:45: discount_policy max 15% -> 10% (steps 5,10); FIB_600_2 55 -> 49 EUR
