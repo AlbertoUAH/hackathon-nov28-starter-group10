@@ -124,6 +124,12 @@ class CompareTest(unittest.TestCase):
         verdict = compare(runs("P-001", 0, 3), runs("P-001", 3, 3) + [bad], RULES, ["P-001"])
         self.assertEqual(verdict["decision"], "discard")
 
+    def test_own_buyers_score_but_are_not_expected_by_default(self):
+        self.assertEqual(score_run(run("T04"), RULES)["reason"], "sale")
+        public = [t for t in RULES["buyers"] if t.startswith("P-")]
+        records = [r for t in public for r in runs(t, 0, 3)]
+        self.assertEqual(compare(records, records, RULES)["decision"], "discard")
+
     def test_incomplete_with_fewer_than_three_runs(self):
         verdict = compare(runs("P-001", 1, 3), runs("P-001", 2, 2), RULES, ["P-001"])
         self.assertEqual(verdict["decision"], "incomplete")

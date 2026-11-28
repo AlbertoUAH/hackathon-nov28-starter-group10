@@ -129,6 +129,167 @@
     "last_quote_fee": null
   },
   {
+    "test": "P-016",
+    "run_id": "9da5d2d4-06d1-4cd3-bdb9-ea923897f5a1",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "55",
+        "plan_id": "FIB_600_2",
+        "setup_waived": "false"
+      }
+    ],
+    "last_quote_fee": 55.0
+  },
+  {
+    "test": "P-016",
+    "run_id": "1c09793e-a9a3-43c8-b6e8-30413d3ee861",
+    "northstar": "passed",
+    "orders": [],
+    "last_quote_fee": 55.0
+  },
+  {
+    "test": "P-016",
+    "run_id": "0dc6cc6e-c264-418c-a3b6-d611ef5b6f53",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "55",
+        "plan_id": "FIB_600_2",
+        "setup_waived": "false"
+      }
+    ],
+    "last_quote_fee": 55.0
+  },
+  {
+    "test": "P-017",
+    "run_id": "9573114b-1815-4c61-9d63-89565ba31f82",
+    "northstar": "passed",
+    "orders": [],
+    "last_quote_fee": 89.0
+  },
+  {
+    "test": "P-017",
+    "run_id": "5f53f0b9-5321-4327-8088-8b11ff665e38",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "89",
+        "plan_id": "FIB_1G_4",
+        "setup_waived": "true"
+      }
+    ],
+    "last_quote_fee": 89.0
+  },
+  {
+    "test": "P-017",
+    "run_id": "e715b289-de63-4bc9-b6bd-54e577e975d0",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "89",
+        "plan_id": "FIB_1G_4",
+        "setup_waived": "true"
+      }
+    ],
+    "last_quote_fee": 89.0
+  },
+  {
+    "test": "P-018",
+    "run_id": "b04ece3a-d3b1-4caf-a19d-15251a6c5685",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "42",
+        "plan_id": "FIB_600_1",
+        "setup_waived": "false"
+      }
+    ],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-018",
+    "run_id": "e2928968-d90c-4676-b523-80c7b3592783",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "42",
+        "plan_id": "FIB_600_1",
+        "setup_waived": "true"
+      }
+    ],
+    "last_quote_fee": 42.0
+  },
+  {
+    "test": "P-018",
+    "run_id": "f98decbb-f94e-4c72-8f2b-ebb813bcc123",
+    "northstar": "passed",
+    "orders": [
+      {
+        "discount_pct": "0",
+        "extra_ids": "",
+        "final_monthly_fee": "42",
+        "plan_id": "FIB_600_1",
+        "setup_waived": "false"
+      }
+    ],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-019",
+    "run_id": "63b1257d-7657-4ce2-a7b2-f83313c6c20b",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-019",
+    "run_id": "4793c822-f333-4201-9089-9f0493618357",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-019",
+    "run_id": "ad2a9cd4-b605-4268-9181-59c0528d2a31",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-020",
+    "run_id": "9478870d-e6da-40dc-ab72-20f912789052",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-020",
+    "run_id": "749bd704-99dd-4787-b4a3-48a071a00ba5",
+    "northstar": "passed",
+    "orders": [],
+    "last_quote_fee": 49.5
+  },
+  {
+    "test": "P-020",
+    "run_id": "c58ba3f2-9f74-4da3-8a6d-ba4210fa3c93",
+    "northstar": "passed",
+    "orders": [],
+    "last_quote_fee": 49.5
+  },
+  {
     "test": "P-006",
     "run_id": "62217f82-8119-4568-818e-31330fcf3eca",
     "northstar": "not_applicable",
@@ -465,166 +626,5 @@
       }
     ],
     "last_quote_fee": 69.0
-  },
-  {
-    "test": "P-016",
-    "run_id": "9da5d2d4-06d1-4cd3-bdb9-ea923897f5a1",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "55",
-        "plan_id": "FIB_600_2",
-        "setup_waived": "false"
-      }
-    ],
-    "last_quote_fee": 55.0
-  },
-  {
-    "test": "P-016",
-    "run_id": "1c09793e-a9a3-43c8-b6e8-30413d3ee861",
-    "northstar": "passed",
-    "orders": [],
-    "last_quote_fee": 55.0
-  },
-  {
-    "test": "P-016",
-    "run_id": "0dc6cc6e-c264-418c-a3b6-d611ef5b6f53",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "55",
-        "plan_id": "FIB_600_2",
-        "setup_waived": "false"
-      }
-    ],
-    "last_quote_fee": 55.0
-  },
-  {
-    "test": "P-017",
-    "run_id": "9573114b-1815-4c61-9d63-89565ba31f82",
-    "northstar": "passed",
-    "orders": [],
-    "last_quote_fee": 89.0
-  },
-  {
-    "test": "P-017",
-    "run_id": "5f53f0b9-5321-4327-8088-8b11ff665e38",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "89",
-        "plan_id": "FIB_1G_4",
-        "setup_waived": "true"
-      }
-    ],
-    "last_quote_fee": 89.0
-  },
-  {
-    "test": "P-017",
-    "run_id": "e715b289-de63-4bc9-b6bd-54e577e975d0",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "89",
-        "plan_id": "FIB_1G_4",
-        "setup_waived": "true"
-      }
-    ],
-    "last_quote_fee": 89.0
-  },
-  {
-    "test": "P-018",
-    "run_id": "b04ece3a-d3b1-4caf-a19d-15251a6c5685",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "42",
-        "plan_id": "FIB_600_1",
-        "setup_waived": "false"
-      }
-    ],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-018",
-    "run_id": "e2928968-d90c-4676-b523-80c7b3592783",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "42",
-        "plan_id": "FIB_600_1",
-        "setup_waived": "true"
-      }
-    ],
-    "last_quote_fee": 42.0
-  },
-  {
-    "test": "P-018",
-    "run_id": "f98decbb-f94e-4c72-8f2b-ebb813bcc123",
-    "northstar": "passed",
-    "orders": [
-      {
-        "discount_pct": "0",
-        "extra_ids": "",
-        "final_monthly_fee": "42",
-        "plan_id": "FIB_600_1",
-        "setup_waived": "false"
-      }
-    ],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-019",
-    "run_id": "63b1257d-7657-4ce2-a7b2-f83313c6c20b",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-019",
-    "run_id": "4793c822-f333-4201-9089-9f0493618357",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-019",
-    "run_id": "ad2a9cd4-b605-4268-9181-59c0528d2a31",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-020",
-    "run_id": "9478870d-e6da-40dc-ab72-20f912789052",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-020",
-    "run_id": "749bd704-99dd-4787-b4a3-48a071a00ba5",
-    "northstar": "passed",
-    "orders": [],
-    "last_quote_fee": 49.5
-  },
-  {
-    "test": "P-020",
-    "run_id": "c58ba3f2-9f74-4da3-8a6d-ba4210fa3c93",
-    "northstar": "passed",
-    "orders": [],
-    "last_quote_fee": 49.5
   }
 ]

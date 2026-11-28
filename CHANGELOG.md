@@ -4,6 +4,27 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## v9 · 12:40 · rolled back
+made by:  coach
+evidence: v7 never sold P-002, P-008, P-013: asked for a detail nobody has (football leagues, ping, series
+          channels), Pablo repeated "I can't confirm", sent them to check elsewhere, and once claimed series channels
+change:   `coach/v9-unknowns` on v7: for unknown details, say it once, give a true catalog reason, mention no
+          commitment, ask for the decision; never invent or send them elsewhere. Never merged
+result:   vs v7. Public 20: 8068 -> 5950 (-2118), 57 runs; own 16: 6209 -> 6127 (-81). P-009 3/3 -> 0/3.
+          Cause not yet analysed
+
+## v8 · 12:40 · not deployed
+made by:  coach
+evidence: some buyers only buy if asked about needs first (v6, team analysis)
+change:   `coach/v8-opening` on v7: up to two turns of questions before offering, three-sentence turns, partial
+          needs get the matching plan. Never merged
+result:   vs v7. Public 20: 8068 -> 8225 (+157), 60 runs; own 16: 6209 -> 6181 (-28), holdout 6: 2388 -> 2260.
+          Inside the noise, no evidence of improvement, so v7 stays
+
+## v7 on unseen-style buyers · 12:40 · check of the deployed version
+evidence: 16 own tests (`tests/adversarial/`), never used to write v7, 3 runs each, scored with `coach/score.py`
+result:   E2 4174 EUR and 7.3 sales of 16 -> v7 6209 EUR and 10.8 sales (+2035, +49%)
+
 ## E1c · 12:19 · rolled back
 made by:  coach
 branch:   coach/v5-e1c-objections, commit 01a221c8-bb49-7147-8f28-3aa922ee7d61, on top of development-branch 01a221bc (E2) + 16 own tests. Prompt in state/prompts/e1c_objections.md
@@ -13,6 +34,25 @@ result:   vs deployed E2, own count (not score.py): public set 7011 -> 5437 EUR 
           own tests 4342 -> 6387 EUR per run (+2045, noise 832), holdout 2127 -> 2780 · deflections 7 -> 0 of 24 objection runs
           regressions (public): P-003 3/3 -> 1/3 and P-020 2/3 -> 1/3 (agent now volunteers that the discount needs 12 months and that month 13 returns to list price; buyer budget is a hard limit) · P-012, P-015 (agent says it cannot confirm upload speed / fair use; buyer declines) · P-014 2/3 -> 0/3 ("does not need anything" line misread: buyer only needs a mobile line, agent ends the call)
 decision: discard. The public set falls by more than the noise. The own tests rose, but they were written by the same coach with the same view of the problem, so they reward this fix: the public buyers are the better proxy for the hidden 35%. Next: keep "never send the customer elsewhere", drop the volunteered caveats (state month-13 price and unknowns only when asked), and fix the "does not need anything" line so a partial need gets the matching plan
+
+## v7 · 12:18 · deployed
+made by:  coach
+evidence: transcripts of the runs v4 lost (`coach/traces/`): price refusals once the discount terms were stated,
+          "I can't confirm" answers ending sales, an order priced differently from the last quote. In deployed E2,
+          7 of 8 discounted sales never mentioned the 12-month commitment
+change:   branch `coach/v7-offer`, PR #2, Phase 2 of the prompt: "do whatever it takes" replaced by a plan-per-need
+          table, an order for price objections (cheaper combination, setup fee, discount with its terms stated),
+          and short answers to common questions with a way forward when a detail is unknown. Approved by Javi
+result:   vs E2 (71 runs), 58 runs: strict 6256 -> 8163 (+1907), lenient 6592 -> 8163 (+1571); sales per round
+          9.8 -> 13.0. No always-selling buyer lost, no penalties, both discounted sales stated the commitment.
+          Weaker: P-011, P-013, P-014. P-002 and P-013 had 2 graded runs (both without sale)
+
+## v6 · 12:18 · not merged
+made by:  coach
+evidence: team analysis: some buyers only buy if asked about needs first, and budget is only revealed if asked
+change:   branch `coach/v6-questions`, Phase 1: up to two turns of questions, three-sentence turns, no price from memory
+result:   vs E2, 56 runs: strict 6256 -> 7309 (+1053), lenient 6592 -> 7309 (+717). Below the +1300 threshold and
+          some buyers short of 3 runs. To be measured again on top of v7
 
 ## v5 · 11:47 · rolled back
 made by:  coach

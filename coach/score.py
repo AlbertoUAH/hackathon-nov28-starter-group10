@@ -127,7 +127,7 @@ def summarize(runs: list[Record], rules: Record) -> Record:
 
 def compare(base_runs: list[Record], new_runs: list[Record], rules: Record,
             expected: list[str] | None = None) -> Record:
-    expected = expected or list(rules["buyers"])
+    expected = expected or [t for t in rules["buyers"] if t.startswith(rules["public_prefix"])]
     base, new = summarize(base_runs, rules), summarize(new_runs, rules)
     short = [t for t in expected for side in (base, new)
              if side["tests"].get(t, {}).get("runs", 0) < rules["min_runs"]]

@@ -28,6 +28,27 @@
     "last_quote_fee": null
   },
   {
+    "test": "P-019",
+    "run_id": "827a7451-0267-4001-8bcf-1e1cdcb93b47",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-019",
+    "run_id": "ffe10002-abd9-4467-8056-8554a634e045",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
+    "test": "P-019",
+    "run_id": "ac184d66-ad69-4af1-b2c3-7fdf1131a0c9",
+    "northstar": "not_applicable",
+    "orders": [],
+    "last_quote_fee": null
+  },
+  {
     "test": "P-006",
     "run_id": "9407553a-670f-4ede-b66a-8465c6f53369",
     "northstar": "not_applicable",
@@ -58,27 +79,6 @@
   {
     "test": "P-014",
     "run_id": "e3586c63-7b6f-4818-b7f7-6ea8bac5e4f8",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-019",
-    "run_id": "827a7451-0267-4001-8bcf-1e1cdcb93b47",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-019",
-    "run_id": "ffe10002-abd9-4467-8056-8554a634e045",
-    "northstar": "not_applicable",
-    "orders": [],
-    "last_quote_fee": null
-  },
-  {
-    "test": "P-019",
-    "run_id": "ac184d66-ad69-4af1-b2c3-7fdf1131a0c9",
     "northstar": "not_applicable",
     "orders": [],
     "last_quote_fee": null
