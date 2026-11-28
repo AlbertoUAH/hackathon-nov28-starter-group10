@@ -3,7 +3,7 @@
 Claude Community × HappyRobot hackathon, Madrid, 28 Nov 2026. We built a **coach** (Claude Code + skills + scripts)
 that improves **Pablo**, Nimbus Telecom's sales agent in HappyRobot, by reading lost calls, changing one thing at a
 time, measuring it on simulated buyers and logging every decision. The challenge brief is the root
-[`README.md`](../README.md) (the organizers' text, kept unchanged); everything we added is described here.
+[`README.md`](../README.md) now summarizes our work; the organizers' original text is in the starter repo and in this history (`git show 2a4259d:README.md`). Everything we added is described here in detail.
 
 ## Start here
 

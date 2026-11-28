@@ -17,7 +17,7 @@ flowchart LR
         U4["HappyRobot workflow<br/>3 tools · 253-word prompt · gpt-5.6-luna"]
     end
     subgraph T10["Team 10"]
-        R1["README.md · unchanged"]
+        R1["README.md · rewritten:<br/>our changes, tools, prompts, run"]
         R2["CHANGELOG.md · 15+ entries"]
         R3["CLAUDE.md (root) + coach/ code, tests, skills, agents"]
         R4["HappyRobot workflow v10-tools<br/>5 tools · 1,427-word prompt · claude-haiku-5-5<br/>exported to happyrobot/"]
@@ -48,11 +48,11 @@ How it got there, step by step, with the measured effect of each step: [`PROMPT_
 
 ## 2. The repository
 
-`git diff --shortstat 2a4259d HEAD` before this documentation: 140 files changed, 139 added, 1 modified.
+`git diff --shortstat 2a4259d HEAD` before the documentation commit: 140 files changed, 139 added, 1 modified (CHANGELOG).
 
 | Path | Status | What it is |
 |---|---|---|
-| `README.md` | unchanged | the official brief; kept as is on purpose |
+| `README.md` | **rewritten** | the organizers' brief replaced by ours: the challenge in brief, what changed vs the starter (new tools, prompt changes, charts), the coach, how to run it, repository map. The original is `git show 2a4259d:README.md` |
 | `coach/CLAUDE.md` | unchanged | the organizers' coach template; our adapted version is the root `CLAUDE.md` |
 | `CHANGELOG.md` | **modified** | filled in: every deployed or rolled-back change, with evidence and result (judges read it) |
 | `CLAUDE.md` | added | project instructions for Claude Code: context, scoring, HappyRobot ids, change flow, hard rules, schedule |

@@ -56,7 +56,7 @@ Repo for our **coach**: a Claude-based agent that improves Nimbus Telecom's sale
 - Credits: $100 per person. Haiku to run the loop, Sonnet/Opus for diagnosis.
 
 ## Repo layout
-- `README.md`: official challenge brief (don't edit).
+- `README.md`: our project README (what changed vs the starter, new tools, prompt changes, how to run). The organizers' original brief is upstream: `git show 2a4259d:README.md`.
 - `coach/CLAUDE.md`: starter coach instructions (copy and adapt for our coach).
 - `CHANGELOG.md`: coach-loop log, read by judges.
 - `docs/README.md`: entry point of our documentation (changes vs the starter, prompt evolution, tools, KPIs, charts).
