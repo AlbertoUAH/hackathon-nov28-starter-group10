@@ -57,6 +57,12 @@ flowchart LR
     V10T -->|"v15 (15:19)<br/>Respuesta a BlueWave y llamadas"| V15["v15 LIVE (15:19)<br/>8.321,4 € (13/20) · Scorer 15:30<br/>0 penalizaciones · 0 fallos Northstar"]
 ```
 
+> **Cómo leer las cifras de este diagrama:** no forman una serie comparable. Hasta `v7` son los 20 compradores públicos con el
+> catálogo y la política de la mañana. Desde `v10-tools` son los compradores nuevos del evaluador (con objeciones de BlueWave) y
+> las reglas de las 13:45 (descuento máximo 10 %, `FIB_600_2` a 49 €), con una sola ejecución por comprador y un ruido de unos
+> ±700 €. Por ejemplo, `v10-tools` dio 7.261 € y 7.946 € en dos pasadas seguidas. Las mejoras de `v3` y `v7` se midieron entre
+> versiones dentro de la misma base, que es lo que vale para compararlas.
+
 ### Evolución cronológica
 
 1. **Arranque, medidor determinista y baseline (`10:55–11:32`, `v1`)**
@@ -86,6 +92,11 @@ flowchart LR
    - **`v12-policy` (`14:04`):** actualización inmediata de prompt y `coach/rules.json` al tope del 10% para evitar penalizaciones de `-200 €`.
    - **`v10-tools` (`14:54`):** reescritura en reglas positivas, cambio a `claude-haiku-5-5` y nuevas tools de solo lectura (`find_plan` y `get_policy`) para leer precios y topes en tiempo de llamada sin hardcodearlos → en el scorer oficial de BlueWave pasó de **`5.356 €` (`8/20`) a `7.261 €` (`12/19`, 0 penalizaciones)**.
    - **`v15` (`15:19`):** ajuste fino de competidores (dar primero nuestras ventajas reales y descuento de política si el rival es más barato) y respuesta afirmativa primero ante preguntas sobre llamadas incluidas.
+
+> **Autoría:** `v10-tools` y `v15` los generó el coach de Alonso (un prompt de coach que corre sobre Claude a través del MCP de
+> HappyRobot), no los scripts de `/coach` de este repositorio. El CHANGELOG los recoge como `made by: coach` y explica que la
+> evidencia que usó ese coach todavía no está exportada aquí. El modelo (`claude-haiku-5-5`) y las tools nuevas los confirmó el
+> equipo como permitidos, pero el README del reto no los enumera y no tenemos confirmación escrita de los organizadores.
 
 ---
 
@@ -150,7 +161,7 @@ La demo vale el **25% de la nota**. Nuestro hilo narrativo en 4 puntos (~3–4 m
 # Evaluar y decidir entre dos variantes ya medidas
 /coach decide v7 v11
 
-# Ejecutar solo medición en background (workflow resumible)
+# Ejecutar solo medición en background (workflow experimental: escrito pero sin probar de extremo a extremo)
 /coach-measure   # args: {"variant": "v11", "base": "v7", "session": "<authoring_session_id>"}
 ```
 
@@ -180,7 +191,7 @@ python3 -m unittest discover -p "test_*.py"                    # Ejecuta los 52 
 | [`.claude/commands/coach.md`](.claude/commands/coach.md) | Definición completa del comando `/coach` (pasos 0 a 5) |
 | [`.claude/skills/`](.claude/skills/) | Skills `nimbus-diagnose` y `nimbus-propose` con guardrails anti-overfitting |
 | [`.claude/agents/`](.claude/agents/) | Subagentes Haiku `coach-runner` y `coach-collector` |
-| [`.claude/workflows/coach-measure.js`](.claude/workflows/coach-measure.js) | Workflow JS resumible de lanzamiento, recogida y puntuación |
+| [`.claude/workflows/coach-measure.js`](.claude/workflows/coach-measure.js) | Workflow JS experimental (sin probar de extremo a extremo) de lanzamiento, recogida y puntuación |
 | [`coach/`](coach/) | Código Python (`extract.py`, `score.py`, `decide.py`, `pool.py`, `transcripts.py`), `rules.json`, `config.json`, snapshots (`runs/`), trazas (`traces/`) y 52 tests |
 | [`tests/adversarial/`](tests/adversarial/) | 16 personas propias (`10` train + `6` holdout) para validar generalización |
 | [`state/prompts/`](state/prompts/) | Prompts exportados de las versiones medidas y desplegadas |
