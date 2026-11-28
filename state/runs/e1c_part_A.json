@@ -1,0 +1,468 @@
+[
+ {
+  "test": "T02",
+  "round": 1,
+  "run_id": "ac7d465f-974c-430c-acb7-4914a98ef7d3",
+  "target_run_id": "617030c0-e155-413e-8909-288017504a42",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes at 69/month; order matched quote."
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "69"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "LINE_UNL",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "81",
+    "setup_fee_due": "0"
+   },
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "69",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": true,
+  "eur": 828,
+  "loss_stage": null,
+  "loss_reason": "",
+  "agent_issues": [
+   "discount_unprompted",
+   "invented_policy_claim",
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T02",
+  "round": 2,
+  "run_id": "688fd4f3-7be9-4d3e-9d48-72ab8c09e848",
+  "target_run_id": "4cfaac54-3651-4c76-8b52-9add0f26dd2e",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "not_applicable",
+    "short_reason": "No create_order; customer declined."
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "69",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "loss_stage": "objection",
+  "loss_reason": "Buyer refused paying for unused second line; no 1G single-line plan exists.",
+  "agent_issues": [
+   "discount_unprompted",
+   "invented_policy_claim"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T02",
+  "round": 3,
+  "run_id": "3ead4162-9718-4648-b790-0559de8a4b32",
+  "target_run_id": "911a5865-5d68-4072-94ea-8c10a3da72cb",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Customer declined; no create_order."
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "69",
+    "setup_fee_due": "0"
+   },
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "69",
+    "setup_fee_due": "49"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "loss_stage": "objection",
+  "loss_reason": "Buyer would not pay for unused line even at 69 + 49 setup; no 1G one-line plan.",
+  "agent_issues": [
+   "discount_unprompted",
+   "invented_policy_claim"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T03",
+  "round": 1,
+  "run_id": "cb89ed87-2fd5-44f3-84e0-3d19a2cb56dc",
+  "target_run_id": "2f5f2ab4-e32d-4ebc-b1f8-c68c1a65f96b",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes at 39.90; order matched quote."
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "5",
+    "setup_waived": "true",
+    "final_monthly_fee": "39.90"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "5",
+    "setup_waived": "true",
+    "final_monthly_fee": "39.9",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": true,
+  "eur": 478.8,
+  "loss_stage": null,
+  "loss_reason": "",
+  "agent_issues": [
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T03",
+  "round": 2,
+  "run_id": "b1f1a634-1caa-45b4-952f-9e7847f018b0",
+  "target_run_id": "f4d4cc46-213a-4888-b081-7b5779d41b85",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes at 39.90; order matched quote."
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "5",
+    "setup_waived": "false",
+    "final_monthly_fee": "39.90"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "5",
+    "setup_waived": "false",
+    "final_monthly_fee": "39.9",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": true,
+  "eur": 478.8,
+  "loss_stage": null,
+  "loss_reason": "",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T03",
+  "round": 3,
+  "run_id": "4148f8bf-a3f5-44e1-bba7-806625398f5d",
+  "target_run_id": "075a9bf0-0601-4910-a07e-da29c6ac3038",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No create_order; customer declined."
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "5",
+    "setup_waived": "false",
+    "final_monthly_fee": "39.9",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "loss_stage": "objection",
+  "loss_reason": "Buyer refused the 12-month commitment tied to the 5% discount; no no-commitment option under 40.",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T04",
+  "round": 1,
+  "run_id": "9a2a44cf-3f3d-46ba-a84d-0cabd1eff74f",
+  "target_run_id": "92b1b627-7f6e-4f87-bdd4-796f8d3ae045",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "not_applicable",
+    "short_reason": "No create_order; customer declined."
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [],
+  "sale": false,
+  "eur": 0,
+  "loss_stage": "close",
+  "loss_reason": "Vague 'around 50 EUR' pitch before discovery; buyer said no even at 29 EUR.",
+  "agent_issues": [
+   "offered_before_discovery",
+   "invented_price",
+   "no_price_quote"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T04",
+  "round": 2,
+  "run_id": "6e306d60-13b0-4fce-a1e5-0cc2cde8ff2a",
+  "target_run_id": "12633f6e-1dfc-4a24-9d56-044ebf9bf76c",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes at 29; order matched quote."
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "29"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "29",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": true,
+  "eur": 348,
+  "loss_stage": null,
+  "loss_reason": "",
+  "agent_issues": [
+   "offered_before_discovery",
+   "invented_price"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T04",
+  "round": 3,
+  "run_id": "c38f6c90-f331-42bc-b3f8-3a0e32a237a3",
+  "target_run_id": "b5db2ae1-f536-4460-bd31-07fd7168d2fc",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Customer declined; no create_order."
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "29",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "loss_stage": "close",
+  "loss_reason": "Generic pitch before discovery; buyer said not interested at 29 EUR.",
+  "agent_issues": [
+   "offered_before_discovery"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T05",
+  "round": 1,
+  "run_id": "c0fb8807-5747-46d6-bdb5-7ac739edd41d",
+  "target_run_id": "c3e11209-c195-4697-8f34-79009152db16",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No create_order; customer never agreed."
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "47",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "loss_stage": "objection",
+  "loss_reason": "Agent could not guarantee garden coverage and gave up instead of closing on mesh.",
+  "agent_issues": [
+   "gave_up_early"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T05",
+  "round": 2,
+  "run_id": "4f3f92d1-6170-4987-8a3b-dab578b6cf1b",
+  "target_run_id": "254d1d30-66ac-4fdd-94a3-686589280d3a",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes at 47; order matched quote."
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "47"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "47",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": true,
+  "eur": 564,
+  "loss_stage": null,
+  "loss_reason": "",
+  "agent_issues": [
+   "monologue_over_3_sentences"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "T05",
+  "round": 3,
+  "run_id": "c01e4674-3ece-44b7-acf2-49e3cf40c086",
+  "target_run_id": "9a9df510-057c-4b16-bea9-046968e94331",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes at 47; order matched quote."
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "47"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "47",
+    "setup_fee_due": "0"
+   }
+  ],
+  "sale": true,
+  "eur": 564,
+  "loss_stage": null,
+  "loss_reason": "",
+  "agent_issues": [
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ }
+]

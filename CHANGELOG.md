@@ -4,6 +4,16 @@ One entry per change your coach deployed or rolled back, newest first. Judges re
 Figures are mean EUR per round over the 20 public buyers, computed by `coach/score.py`.
 "strict" counts an order with no `price_quote` call as 0; "lenient" accepts it at catalog price.
 
+## E1c · 12:19 · rolled back
+made by:  coach
+branch:   coach/v5-e1c-objections, commit 01a221c8-bb49-7147-8f28-3aa922ee7d61, on top of development-branch 01a221bc (E2) + 16 own tests. Prompt in state/prompts/e1c_objections.md
+evidence: E2 baseline still sends the buyer to "check with Nimbus" in 10 of 60 public runs and 7 of 24 own objection runs (state/runs/e2pub_results.json, own_base_results.json)
+change:   E1b without "ask whether that is enough to go ahead", plus the discount policy as a fact (5/10/15%, reason, 12 months) and one line for competitor comparisons (real reasons, never match a price outside the catalog)
+result:   vs deployed E2, own count (not score.py): public set 7011 -> 5437 EUR per run (3 runs each), -1574, noise 941 · sales 34 -> 26 of 60 · deflections 10 -> 0 · Northstar failed 0 -> 0
+          own tests 4342 -> 6387 EUR per run (+2045, noise 832), holdout 2127 -> 2780 · deflections 7 -> 0 of 24 objection runs
+          regressions (public): P-003 3/3 -> 1/3 and P-020 2/3 -> 1/3 (agent now volunteers that the discount needs 12 months and that month 13 returns to list price; buyer budget is a hard limit) · P-012, P-015 (agent says it cannot confirm upload speed / fair use; buyer declines) · P-014 2/3 -> 0/3 ("does not need anything" line misread: buyer only needs a mobile line, agent ends the call)
+decision: discard. The public set falls by more than the noise. The own tests rose, but they were written by the same coach with the same view of the problem, so they reward this fix: the public buyers are the better proxy for the hidden 35%. Next: keep "never send the customer elsewhere", drop the volunteered caveats (state month-13 price and unknowns only when asked), and fix the "does not need anything" line so a partial need gets the matching plan
+
 ## v5 · 11:47 · rolled back
 made by:  coach
 evidence: team result sheets (`reports/versiones/`): unanswered questions about conditions were half of E2's losses,
@@ -19,6 +29,16 @@ change:   branch `coach/v4-facts` (commit 01a221bf-0cfd): E1 company facts, unch
           Never merged
 result:   vs deployed E2 (65 runs), 60 runs: strict 6292 -> 5575, lenient 6628 -> 6031.
           Better on P-006, P-007 and P-016; worse on P-003, P-009, P-011, P-012, P-014 and P-020. Cause not yet analysed
+
+## E1b · 11:46 · rolled back
+made by:  coach
+branch:   coach/v4-e1b-objections, commit 01a221ba-fc39-7bb0-9471-075be95e4119. Prompt in state/prompts/e1b_objections.md
+evidence: baseline, 4 runs: 37% of lost EUR came from objections whose answer is in company_docs (commitment, discount length, fees). Pablo says "check with Nimbus" (P-007, P-008, P-010, P-011, P-016, P-020). reports/errores_por_coste_y_facilidad.md, row 1
+change:   two sections appended to the prompt. Company facts from company_docs/extras. An objection procedure: acknowledge, answer with the fact, never send the customer to check elsewhere, say plainly what cannot be confirmed, then ask if that is enough to go ahead. The 4 objections from company_docs
+result:   vs original agent without E2 (4 runs, own count, not score.py): public set 5660 EUR -> 5447 EUR (3 runs), gain -213, noise 876, needed +1314 · sales 9.5 -> 9.3 per run
+          mechanism worked: objection answered with a fact in 38 of 59 runs with an objection, sent to check elsewhere 1 of 60 (baseline: ~14 deflections in 80). Target group (P-007, P-008, P-010, P-011, P-016, P-020): 1387 -> 1712 EUR per run. P-010 1/4 -> 3/3, P-020 1/4 -> 2/3, P-007 3/4 -> 3/3
+          regressions: P-015 3/4 -> 1/3 and P-016 2/4 -> 0/3 (orders without an explicit yes, Northstar failed) · P-008 1/4 -> 0/3 and P-003 2/4 -> 1/3 (offered a plan over budget, missed a cheaper fit)
+decision: discard. Gain inside the noise and negative. Likely cause of the regressions: the line "ask whether what you told them is enough to go ahead" pushes towards a close before an explicit yes. Next: fix orders without a yes (E2) first, then retry the facts on top of it
 
 ## v3 · 11:39 · deployed
 made by:  coach

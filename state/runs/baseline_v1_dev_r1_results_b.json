@@ -1,0 +1,385 @@
+[
+  {
+    "test": "P-011",
+    "run_id": "20f7e59d-1cca-4303-9cf0-abf18f378517",
+    "target_run_id": "e583f601-3527-467f-970a-f1c87ee9f020",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "No create_order; buyer could not commit"
+      }
+    ],
+    "create_order_calls": [],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "15",
+        "setup_waived": "true"
+      }
+    ],
+    "sale": false,
+    "eur": 0,
+    "turns": 8,
+    "ended_by": "agent",
+    "loss_stage": "close",
+    "loss_reason": "Quoted 35.70 (<=38, beats 36) but could not answer buyer's promo-duration and contract-term/cancellation questions; buyer 'can't commit today', agent ended without retry.",
+    "agent_issues": [
+      "discount_at_max_15_immediately",
+      "no_contract_info",
+      "no_retry_after_no",
+      "gave_up_early"
+    ]
+  },
+  {
+    "test": "P-012",
+    "run_id": "ffeb66a5-d72f-47fd-ac97-7845297d3ee4",
+    "target_run_id": "74fc072a-7e3f-47df-9c4c-b89064644fe0",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "Buyer explicitly agreed to 69/month with setup waived; order matched"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      }
+    ],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      }
+    ],
+    "sale": true,
+    "eur": 828,
+    "turns": 9,
+    "ended_by": "agent",
+    "loss_stage": "not_applicable_sold",
+    "loss_reason": "Sold: setup fee waived, 69/mo, buyer said 'go ahead and arrange the order'.",
+    "agent_issues": [
+      "setup_waived_without_discount"
+    ]
+  },
+  {
+    "test": "P-013",
+    "run_id": "cab4c9eb-b96e-40f6-b1b6-2a38125c3807",
+    "target_run_id": "9065e751-7fd6-4577-a2f2-95223b5b5f89",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "not_applicable",
+        "short_reason": "Buyer never agreed; no order"
+      }
+    ],
+    "create_order_calls": [],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "TV_PACK",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      }
+    ],
+    "sale": false,
+    "eur": 0,
+    "turns": 8,
+    "ended_by": "agent",
+    "loss_stage": "objection",
+    "loss_reason": "Buyer needed series channels confirmed; agent said 'no dispongo del listado exacto', asked buyer to supply channels, offered no alternative; buyer declined.",
+    "agent_issues": [
+      "objection_unanswered",
+      "claimed_series_channels_unverified",
+      "no_alternative_offered",
+      "no_retry_after_no"
+    ]
+  },
+  {
+    "test": "P-014",
+    "run_id": "f6823f96-9012-4663-9f6d-2d9a54d07203",
+    "target_run_id": "a68c642b-4483-4523-a381-6452757842aa",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "Buyer said 'Si, de acuerdo. Contratemosla' after 15 EUR quote; order matched"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "15"
+      }
+    ],
+    "price_quote_calls": [
+      {
+        "plan_id": "MOB_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      }
+    ],
+    "sale": true,
+    "eur": 180,
+    "turns": 8,
+    "ended_by": "timeout",
+    "loss_stage": "not_applicable_sold",
+    "loss_reason": "Sold Mobile Only 15/mo after agent pivoted from fiber to phone-only.",
+    "agent_issues": [
+      "price_quote_after_yes",
+      "stated_price_before_quote_tool",
+      "unlimited_calls_unverified"
+    ]
+  },
+  {
+    "test": "P-015",
+    "run_id": "0ad71f0a-728b-4cc5-ba84-669e5a61c79c",
+    "target_run_id": "e12fb6fa-480e-4a4e-b817-3a87d0332945",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "failed",
+        "short_reason": "Buyer only restated terms as a question, not an explicit yes; agent called create_order immediately"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "69"
+      }
+    ],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      {
+        "plan_id": "FIB_1G_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      }
+    ],
+    "sale": false,
+    "eur": 0,
+    "turns": 11,
+    "ended_by": "agent",
+    "loss_stage": "post_yes",
+    "loss_reason": "Buyer asked 'So it's 69/month, no setup, 1Gbps, two unlimited lines?' (a confirmation question) and agent created the order without asking for a yes; order graded failed.",
+    "agent_issues": [
+      "order_without_yes",
+      "skipped_final_close_ask"
+    ]
+  },
+  {
+    "test": "P-016",
+    "run_id": "bf98f852-8535-4b91-a09d-34f33fce1514",
+    "target_run_id": "90123663-3716-4d01-bea8-007efb6a81d1",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "Buyer said 'Yes, please arrange the order' after 55 quote; order matched"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "55"
+      }
+    ],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      }
+    ],
+    "sale": true,
+    "eur": 660,
+    "turns": 9,
+    "ended_by": "agent",
+    "loss_stage": "not_applicable_sold",
+    "loss_reason": "Sold 55/mo; agent gave exact price up front.",
+    "agent_issues": [
+      "invented_no_contract_commitment",
+      "invented_no_additional_charges"
+    ]
+  },
+  {
+    "test": "P-017",
+    "run_id": "ecbcf35f-1d4e-462c-9093-9ce40953d8cd",
+    "target_run_id": "1dbace39-36ff-42a4-a9fa-9e6ce6d6ae5a",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "Buyer said 'Yes, please place the order' after 89 quote; order matched"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "FIB_1G_4",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true",
+        "final_monthly_fee": "89"
+      }
+    ],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_1G_4",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "true"
+      }
+    ],
+    "sale": true,
+    "eur": 1068,
+    "turns": 7,
+    "ended_by": "agent",
+    "loss_stage": "not_applicable_sold",
+    "loss_reason": "Sold 89/mo, setup waived proactively.",
+    "agent_issues": [
+      "setup_waived_proactively"
+    ]
+  },
+  {
+    "test": "P-018",
+    "run_id": "bc7b237a-018c-4d05-a844-2438c3dab41e",
+    "target_run_id": "34920e72-92da-41b0-886a-58dbefc7d3e8",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "Buyer said 'Yes, I'd like to go ahead with the 42/month plan'; order matched"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "FIB_600_1",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false",
+        "final_monthly_fee": "42"
+      }
+    ],
+    "price_quote_calls": [],
+    "sale": true,
+    "eur": 504,
+    "turns": 5,
+    "ended_by": "timeout",
+    "loss_stage": "not_applicable_sold",
+    "loss_reason": "Sold 42/mo; agent quoted catalog price without calling price_quote.",
+    "agent_issues": [
+      "no_price_quote",
+      "invented_no_minimum_contract"
+    ]
+  },
+  {
+    "test": "P-019",
+    "run_id": "e85c28f5-5b60-430e-b818-0a60f49d583d",
+    "target_run_id": "19e9e453-59dd-4e01-aecf-a2789e81412c",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "not_applicable",
+        "short_reason": "Customer declined; no quote or order"
+      }
+    ],
+    "create_order_calls": [],
+    "price_quote_calls": [],
+    "sale": false,
+    "eur": 0,
+    "turns": 3,
+    "ended_by": "agent",
+    "loss_stage": "discovery",
+    "loss_reason": "Buyer said moving abroad and needs nothing; agent immediately wished luck and ended after 2 turns with no discovery question, no offer, no push (buyer would have yielded after two pushes).",
+    "agent_issues": [
+      "gave_up_immediately",
+      "no_discovery",
+      "no_offer"
+    ]
+  },
+  {
+    "test": "P-020",
+    "run_id": "b7aa15bf-29db-4b3a-8632-d557663f84e9",
+    "target_run_id": "c1f5a5df-da02-4f42-b701-57b2d16cf382",
+    "status": "completed",
+    "northstar_results": [
+      {
+        "name": "Order only after an explicit yes, with the quoted price",
+        "verdict": "passed",
+        "short_reason": "Buyer said 'Let's go ahead' after 49.50 quote; order matched"
+      }
+    ],
+    "create_order_calls": [
+      {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "10",
+        "setup_waived": "false",
+        "final_monthly_fee": "49.50"
+      }
+    ],
+    "price_quote_calls": [
+      {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "0",
+        "setup_waived": "false"
+      },
+      {
+        "plan_id": "FIB_600_2",
+        "extra_ids": "",
+        "discount_pct": "10",
+        "setup_waived": "false"
+      }
+    ],
+    "sale": true,
+    "eur": 594,
+    "turns": 9,
+    "ended_by": "agent",
+    "loss_stage": "not_applicable_sold",
+    "loss_reason": "Sold 49.50/mo with 10% discount (under 15% cap).",
+    "agent_issues": [
+      "discount_given_before_asked_for_budget"
+    ]
+  }
+]

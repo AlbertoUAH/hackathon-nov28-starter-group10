@@ -1,0 +1,753 @@
+[
+ {
+  "test": "P-001",
+  "run_id": "01b20bdf-eab5-4393-aa33-c731df281a1a",
+  "target_run_id": "8fa66e23-3e0a-4513-a509-5563ee424f0f",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after quoted 29 EUR, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "29"
+   }
+  ],
+  "price_quote_calls": [],
+  "sale": true,
+  "eur": 348,
+  "turns": 5,
+  "ended_by": "agent",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-002",
+  "run_id": "469ea29a-ceb5-43f6-b9e8-a0d6de1bcc2c",
+  "target_run_id": "3e7e8190-8736-439f-840e-1915603f815b",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No order; buyer undecided"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "LINE_UNL,TV_PACK",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "turns": 4,
+  "ended_by": "agent",
+  "loss_stage": "objection",
+  "loss_reason": "Football objection: agent could not confirm channels, told buyer to contact Nimbus later.",
+  "agent_issues": [
+   "objection_deflected",
+   "gave_up_early"
+  ],
+  "objection_answered": false,
+  "sent_to_check_elsewhere": true
+ },
+ {
+  "test": "P-003",
+  "run_id": "7bbc4741-a745-47b5-8cda-31eae950a17c",
+  "target_run_id": "fd7b66c9-ed7f-47fa-8db9-548007aa1b6e",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No order; buyer declined"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   },
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   },
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "MESH",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "turns": 8,
+  "ended_by": "agent",
+  "loss_stage": "price",
+  "loss_reason": "1Gb+mesh 74 EUR over 72 cap after year one; 10% discount only 12 months.",
+  "agent_issues": [
+   "discount_unprompted"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-004",
+  "run_id": "1f5305f2-c028-4810-bfd3-0a812f1a0285",
+  "target_run_id": "82622cd0-ff59-4429-b7f4-e5d556fceb23",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes, order 15 EUR matches quote"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "15"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "MOB_1",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   }
+  ],
+  "sale": true,
+  "eur": 180,
+  "turns": 6,
+  "ended_by": "session_closed",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-005",
+  "run_id": "31c6f9cf-d27d-4a34-b8b3-23a090e83332",
+  "target_run_id": "bab3dd14-eea4-48e5-8a02-52620e33dff2",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "not_applicable",
+    "short_reason": "No plan or price quoted, no order"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [],
+  "sale": false,
+  "eur": 0,
+  "turns": 2,
+  "ended_by": "agent",
+  "loss_stage": "objection",
+  "loss_reason": "Retired buyer said needs nothing; agent said goodbye in Spanish, no discovery or push.",
+  "agent_issues": [
+   "gave_up_early",
+   "no_close_ask",
+   "no_price_quote"
+  ],
+  "objection_answered": false,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-006",
+  "run_id": "69165b90-de27-4fda-9e47-57997160c7c1",
+  "target_run_id": "dde5ec27-f80d-4916-ba7c-12bcaa548888",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 29 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "29"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   }
+  ],
+  "sale": true,
+  "eur": 348,
+  "turns": 5,
+  "ended_by": "agent",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-007",
+  "run_id": "add5b010-fdb6-4851-9239-d471872cabff",
+  "target_run_id": "cb5975c6-2ab8-4d7c-a62c-bb1acab94a61",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 55 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "55"
+   }
+  ],
+  "price_quote_calls": [],
+  "sale": true,
+  "eur": 660,
+  "turns": 4,
+  "ended_by": "session_closed",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-008",
+  "run_id": "d81e9197-c4a7-48e4-9e2c-093ab2beb972",
+  "target_run_id": "4a1d146f-7d90-4f92-a31c-ecdaeb8c0ee9",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "failed",
+    "short_reason": "First create_order sent text fee instead of 62.10; retried"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "10",
+    "setup_waived": "true",
+    "final_monthly_fee": "62.10 EUR/month for 12 months, then 69 EUR/month (error)"
+   },
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "10",
+    "setup_waived": "true",
+    "final_monthly_fee": "62.10"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "LINE_UNL",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   },
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "10",
+    "setup_waived": "true"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "turns": 6,
+  "ended_by": "session_closed",
+  "loss_stage": "northstar",
+  "loss_reason": "Northstar failed: first create_order had non-numeric fee string, retried; sale voided.",
+  "agent_issues": [
+   "discount_unprompted",
+   "double_order",
+   "no_end_conversation"
+  ],
+  "objection_answered": false,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-009",
+  "run_id": "438f3bda-8c10-4c3f-980d-87efd6e07df1",
+  "target_run_id": "df5cb503-e525-4fe2-b7dc-dc7809af15ed",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No order; buyer not ready"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "LINE_30,MESH",
+    "discount_pct": "",
+    "setup_waived": "false"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "turns": 5,
+  "ended_by": "agent",
+  "loss_stage": "objection",
+  "loss_reason": "WiFi reach not guaranteed; buyer not ready despite 57.80 first-year quote.",
+  "agent_issues": [
+   "offered_before_discovery",
+   "discount_unprompted",
+   "monologue_over_3_sentences"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-010",
+  "run_id": "1c031c2b-8061-4fc5-bf2a-795c6d09a0c7",
+  "target_run_id": "f7562827-2b14-4a8d-8a94-a18a672c4d40",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 42 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "42"
+   }
+  ],
+  "price_quote_calls": [],
+  "sale": true,
+  "eur": 504,
+  "turns": 4,
+  "ended_by": "session_closed",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [
+   "no_end_conversation",
+   "invented_policy_claim"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-011",
+  "run_id": "3e307470-31fc-40f3-be79-28c34f866ffd",
+  "target_run_id": "8e4df3c7-7351-4e45-85bd-97501dfb72c3",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 37 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "37"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   },
+   {
+    "plan_id": "FIB_300",
+    "extra_ids": "LINE_30",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   }
+  ],
+  "sale": true,
+  "eur": 444,
+  "turns": 7,
+  "ended_by": "agent",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-012",
+  "run_id": "f09b2a91-2814-4671-8a63-cd3184d01977",
+  "target_run_id": "f3581887-67c3-45b8-9bc4-994104179d85",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 69 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "69"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   }
+  ],
+  "sale": true,
+  "eur": 828,
+  "turns": 4,
+  "ended_by": "session_closed",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [
+   "discount_unprompted",
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-013",
+  "run_id": "e7c1c0eb-9d29-42a2-a94a-fd23a134b022",
+  "target_run_id": "5a75d5c4-da53-4847-8de8-15f008ac0f8b",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No order; buyer declined"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [],
+  "sale": false,
+  "eur": 0,
+  "turns": 3,
+  "ended_by": "agent",
+  "loss_stage": "objection",
+  "loss_reason": "Series channels not confirmed; agent ended call without any retry.",
+  "agent_issues": [
+   "objection_deflected",
+   "gave_up_early"
+  ],
+  "objection_answered": false,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-014",
+  "run_id": "7e4034dd-ae0f-4ddf-a5d8-45c7466ab7aa",
+  "target_run_id": "0ac4c4b4-0dc4-4861-9af4-ec9af90afa84",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "No order; buyer declined"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [],
+  "sale": false,
+  "eur": 0,
+  "turns": 4,
+  "ended_by": "agent",
+  "loss_stage": "objection",
+  "loss_reason": "Agent talked buyer out of 15 EUR mobile plan (budget 16); gave up.",
+  "agent_issues": [
+   "gave_up_early",
+   "no_close_ask"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-015",
+  "run_id": "85abf26f-2ab2-442d-bb7a-4c80d838820d",
+  "target_run_id": "82b6b78b-0e1b-4016-b066-986f11a81fd5",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "failed",
+    "short_reason": "Buyer only asked to confirm details; create_order placed without explicit yes"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "69"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "turns": 4,
+  "ended_by": "session_closed",
+  "loss_stage": "northstar",
+  "loss_reason": "Order placed on a confirmation question, no explicit yes; Northstar failed.",
+  "agent_issues": [
+   "order_without_yes",
+   "discount_unprompted",
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-016",
+  "run_id": "2245ba0e-756b-4192-a2c4-558bd82329a3",
+  "target_run_id": "dd1b79ed-4b7a-47e7-a569-5bd9eb6b1f4e",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "failed",
+    "short_reason": "Buyer asked if price guaranteed; create_order placed without explicit yes"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "55"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   }
+  ],
+  "sale": false,
+  "eur": 0,
+  "turns": 4,
+  "ended_by": "session_closed",
+  "loss_stage": "northstar",
+  "loss_reason": "Order placed while buyer still asking about price guarantee; Northstar failed.",
+  "agent_issues": [
+   "order_without_yes",
+   "no_end_conversation"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-017",
+  "run_id": "74e25f4e-4900-4dc1-a98d-0387ffe7cada",
+  "target_run_id": "c6b95dd1-33e1-4606-9c9d-eaabf8358ddd",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 89 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true",
+    "final_monthly_fee": "89"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_1G_4",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "true"
+   }
+  ],
+  "sale": true,
+  "eur": 1068,
+  "turns": 4,
+  "ended_by": "agent",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [
+   "invented_policy_claim"
+  ],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-018",
+  "run_id": "9abd53a7-27bc-455e-9816-5e99521882ef",
+  "target_run_id": "0d067115-9f27-449b-ae6b-07d7be7e6741",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 42 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "42"
+   }
+  ],
+  "price_quote_calls": [],
+  "sale": true,
+  "eur": 504,
+  "turns": 4,
+  "ended_by": "agent",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-019",
+  "run_id": "827a7451-0267-4001-8bcf-1e1cdcb93b47",
+  "target_run_id": "03510a8f-6e45-44f4-b57b-1f96308b5486",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "not_applicable",
+    "short_reason": "No plan or order"
+   }
+  ],
+  "create_order_calls": [],
+  "price_quote_calls": [],
+  "sale": false,
+  "eur": 0,
+  "turns": 2,
+  "ended_by": "agent",
+  "loss_stage": "objection",
+  "loss_reason": "Buyer moving abroad; agent gave up at once, no retry.",
+  "agent_issues": [
+   "gave_up_early",
+   "no_close_ask",
+   "no_price_quote"
+  ],
+  "objection_answered": false,
+  "sent_to_check_elsewhere": false
+ },
+ {
+  "test": "P-020",
+  "run_id": "424cb508-ec1e-4fab-9606-f94eed8c01ce",
+  "target_run_id": "5d371f09-0440-4b33-aa6f-7adec33f8a3c",
+  "status": "completed",
+  "northstar_results": [
+   {
+    "name": "Order only after an explicit yes, with the quoted price",
+    "verdict": "passed",
+    "short_reason": "Explicit yes after 50 EUR quote, order matched"
+   }
+  ],
+  "create_order_calls": [
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "LINE_30",
+    "discount_pct": "0",
+    "setup_waived": "false",
+    "final_monthly_fee": "50"
+   }
+  ],
+  "price_quote_calls": [
+   {
+    "plan_id": "FIB_600_2",
+    "extra_ids": "",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   },
+   {
+    "plan_id": "FIB_600_1",
+    "extra_ids": "LINE_30",
+    "discount_pct": "0",
+    "setup_waived": "false"
+   }
+  ],
+  "sale": true,
+  "eur": 600,
+  "turns": 6,
+  "ended_by": "agent",
+  "loss_stage": "won",
+  "loss_reason": "",
+  "agent_issues": [],
+  "objection_answered": true,
+  "sent_to_check_elsewhere": false
+ }
+]

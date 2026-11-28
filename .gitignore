@@ -1,5 +1,29 @@
+# Secrets: API keys and tokens never go to the repo
 .env
+.env.*
 *.key
+.happyrobot_key
+*.pem
+credentials*.json
+
+# Claude Code personal settings (team settings in .claude/settings.json stay tracked)
+.claude/settings.local.json
+
+# Python
 __pycache__/
-reports/versiones/datos/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Editors and OS
 .history/
+.vscode/
+.idea/
+.DS_Store
+
+# Large raw data for the version sheets
+reports/versiones/datos/
+
+# Not ignored on purpose: state/ and coach/runs/ hold the run ids and results
+# that back each CHANGELOG entry, so judges can verify them.
