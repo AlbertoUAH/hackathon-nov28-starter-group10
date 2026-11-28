@@ -15,15 +15,18 @@ Principio: **lanzar e iterar todo el rato**. Cada bloque termina con algo desple
 - [x] `coach/score.py` (11:04, 17 tests en verde): entra JSON de ejecuciones → € por test, ventas, penalizaciones, veredicto merge/descartar. Reglas y compradores en `coach/rules.json`
 - [x] Tandas de línea base: 3 rondas medidas por Alberto (`reports/informe_baseline_v1.md`): media 5.592,9 €, 9,3/20 ventas, desviación 1.320 €
 - [x] `coach/extract.py` (11:09, tests en verde): baja ejecuciones y mensajes por la API sin usar el LLM
-- [ ] API key de la org en `~/.happyrobot_key` y primera ejecución real del extractor → `coach/runs/base.json`
+- [ ] Recoger por el **MCP** (sin API key) base, E1 y E2 → `coach/runs/*.json`
 - [ ] Cotejar la cifra de Alberto con `score.py`
-- [ ] Fijar la regla de merge teniendo en cuenta el ruido medido (antes del primer cambio)
+- [x] Regla de merge fijada (11:18): +1.300 €/ronda, sin tests 3/3 que caigan a ≤1/3 ni penalizaciones nuevas
 - [ ] CHANGELOG `v1 · starting agent` con la cifra base (€ y ventas sobre 3 tandas)
 
 ## Hito 2 · Primer cambio desplegado (11:40–12:15) ← objetivo: algo live antes de las 12:15
-- [ ] Subagentes Haiku resumen cada llamada perdida en 1 línea: dónde y por qué
+- [x] Subagentes Haiku resumen cada llamada perdida en 1 línea: dónde y por qué
 - [ ] Agrupar causas por € perdidos
-- [ ] v2: la causa que más cuesta → rama → 3 tandas → decidir → merge+deploy o descartar → CHANGELOG
+- [x] E1 (`coach/v2-e1-facts`, commit `01a221a7-2326`) y E2 (`coach/v3-e2-close`, commit `01a221a7-23d5`): 3 rondas lanzadas en cada una
+- [x] E1 descartada (11:33). **E2 desplegada (11:39)**: +1.409 €/ronda (estricta), commit `01a221bc-8724`
+- Ojo: `development` **auto-despliega** con cada commit y cada merge en `development-branch`
+- [ ] v4: exigir `price_quote` antes de dar un precio o crear un pedido (base: las ejecuciones de E2, mismo prompt)
 
 ## Hito 3 · Loop continuo (12:15–14:45)
 Un ciclo cada 30-40 min, siempre con la siguiente hipótesis preparada mientras se mide la actual.

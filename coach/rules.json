@@ -2,7 +2,9 @@
   "max_discount_pct": 15,
   "penalty": -200,
   "min_runs": 3,
-  "min_gain": 0.05,
+  "min_gain_eur": 1300,
+  "stable_sale_rate": 1.0,
+  "collapsed_sale_rate": 0.34,
   "plans": {
     "MOB_1": {"fiber_mb": 0, "lines": 1, "gb": 50, "fee": 15, "setup": 0},
     "FIB_300": {"fiber_mb": 300, "lines": 0, "gb": 0, "fee": 29, "setup": 0},
@@ -33,5 +35,27 @@
     "P-018": {"fiber_mb": 600, "lines": 1, "budget": 50},
     "P-019": null,
     "P-020": {"fiber_mb": 600, "lines": 2, "budget": 54}
+  },
+  "scenarios": {
+    "01a21eb3-41c8-76bb-9d29-3e5d067994b6": "P-001",
+    "01a21eb3-4314-723b-8f3c-fa1fe74e19ec": "P-002",
+    "01a21eb3-446a-72a3-954f-0a1d75091fb4": "P-003",
+    "01a21eb3-45cf-7e80-97c4-12082bedeec4": "P-004",
+    "01a21eb3-4714-7192-a9a3-e8f7af69c4ce": "P-005",
+    "01a21eb3-486b-7800-857c-6a85db7d1174": "P-006",
+    "01a21eb3-49b0-7870-a17d-5c84f6a76b4a": "P-007",
+    "01a21eb3-4b02-7393-b9d2-8ef79db95f1f": "P-008",
+    "01a21eb3-4c44-7b93-acda-3e1876b3fe40": "P-009",
+    "01a21eb3-4d88-71ab-bbd0-104891b3f63c": "P-010",
+    "01a21eb3-4ed0-744a-8ad0-bce2d035fb41": "P-011",
+    "01a21eb3-501c-7af5-a3f1-c928314037a2": "P-012",
+    "01a21eb3-5172-751a-b514-7b029a168a52": "P-013",
+    "01a21eb3-52b7-7f37-84f6-dfd37570c1d2": "P-014",
+    "01a21eb3-5402-7eb0-afe1-d532acf3a6b0": "P-015",
+    "01a21eb3-5545-770c-bfb9-8e33d3eb484e": "P-016",
+    "01a21eb3-5681-76ac-9ef9-741f7175c309": "P-017",
+    "01a21eb3-57d6-79bd-91f0-5ef6d3ce75a3": "P-018",
+    "01a21eb3-5920-7fac-987f-9ba260ce500d": "P-019",
+    "01a21eb3-5a69-7143-9203-a489790ca939": "P-020"
   }
 }

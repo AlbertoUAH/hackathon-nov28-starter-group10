@@ -1,9 +1,11 @@
 import json
 import unittest
 
-from extract import NORTHSTAR, collect, extract_calls, to_record
+from extract import NORTHSTAR, build_records, extract_calls, parse_log
 
-BRANCH = "branch-1"
+RUNS_TOOL = "mcp__happyrobot__get_adversarial_test_runs"
+VIEW_TOOL = "mcp__happyrobot__view_run"
+SCENARIOS = {"s1": "P-001"}
 
 
 def call(name, args):
@@ -20,10 +22,20 @@ ORDER = {"plan_id": "FIB_300", "extra_ids": "", "discount_pct": "0",
          "setup_waived": "false", "final_monthly_fee": "29.00"}
 
 
-def platform_run(run_id="r1", grade="passed", status="completed", commit="c1", created="2026-11-28T10:00:00Z"):
-    return {"id": run_id, "target_run_id": f"t-{run_id}", "status": status,
-            "audit_status": "completed", "commit_id": commit, "created_at": created,
+def platform_run(run_id="r1", grade="passed", status="completed", audit="completed",
+                 branch="development-branch", commit="abcdef12-0000"):
+    return {"id": run_id, "target_run_id": f"t-{run_id}", "status": status, "audit_status": audit,
+            "branch_name": branch, "commit_id": commit, "scenario_persistent_id": "s1",
             "audit_remarks": [{"northstar_name": NORTHSTAR, "grade": grade}]}
+
+
+def runs_call(*runs):
+    return (RUNS_TOOL, {}, {"runs": {"runs": list(runs)}})
+
+
+def view_call(run_id, messages, truncated=False):
+    body = {"transcript": {"truncated": truncated, "messages": messages}}
+    return (VIEW_TOOL, {"run_id": f"t-{run_id}"}, body)
 
 
 class ExtractCallsTest(unittest.TestCase):
@@ -40,40 +52,60 @@ class ExtractCallsTest(unittest.TestCase):
         self.assertEqual(extract_calls([noise]), ([], None))
 
 
-class ToRecordTest(unittest.TestCase):
-    def test_record_has_the_shape_score_expects(self):
-        record = to_record("P-001", platform_run(), [quote(29.0), call("create_order", ORDER)])
-        self.assertEqual(record, {"test": "P-001", "run_id": "r1", "commit_id": "c1",
-                                  "northstar": "passed", "orders": [ORDER], "last_quote_fee": 29.0})
+class ParseLogTest(unittest.TestCase):
+    def test_pairs_calls_with_results_and_skips_failed_ones(self):
+        lines = [
+            {"message": {"content": [
+                {"type": "tool_use", "id": "a", "name": VIEW_TOOL, "input": {"run_id": "t-r1"}},
+                {"type": "tool_use", "id": "b", "name": RUNS_TOOL, "input": {}}]}},
+            {"message": {"content": [
+                {"type": "tool_result", "tool_use_id": "b", "content": "Error: too large"},
+                {"type": "tool_result", "tool_use_id": "a",
+                 "content": [{"type": "text", "text": '{"ok": 1}'}]}]}},
+            {"message": {"content": "plain text"}},
+        ]
+        calls = parse_log([json.dumps(line) for line in lines])
+        self.assertEqual(calls, [(VIEW_TOOL, {"run_id": "t-r1"}, {"ok": 1})])
 
 
-class CollectTest(unittest.TestCase):
-    def fake_get(self, runs):
-        def get(path, params=None):
-            if path == f"/branches/{BRANCH}/e2e-scenarios":
-                return {"scenarios": [{"persistent_id": "s1", "name": "P-001 Single"}]}
-            if path == f"/branches/{BRANCH}/e2e-scenarios/s1/runs":
-                return {"runs": runs}
-            if path.endswith("/sessions"):
-                return {"data": [{"id": "sess"}], "pagination": {"has_next_page": False}}
-            page = params["page"]
-            data = [quote(29.0)] if page == 1 else [call("create_order", ORDER)]
-            return {"data": data, "pagination": {"has_next_page": page == 1}}
-        return get
+class BuildRecordsTest(unittest.TestCase):
+    def test_groups_records_by_branch_and_commit(self):
+        calls = [runs_call(platform_run("r1"),
+                           platform_run("r2", branch="coach/e1", commit="12345678-9")),
+                 view_call("r1", [quote(29.0), call("create_order", ORDER)]),
+                 view_call("r2", [quote(29.0)])]
+        groups, problems = build_records(calls, SCENARIOS)
+        self.assertEqual(sorted(groups), ["coach-e1@12345678", "development-branch@abcdef12"])
+        self.assertEqual(groups["development-branch@abcdef12"], [
+            {"test": "P-001", "run_id": "r1", "northstar": "passed",
+             "orders": [ORDER], "last_quote_fee": 29.0}])
+        self.assertEqual(problems, [])
 
-    def test_reads_every_message_page_and_skips_unfinished_runs(self):
-        runs = [platform_run("r1"), platform_run("r2", status="running")]
-        records, pending = collect(self.fake_get(runs), BRANCH)
-        self.assertEqual([r["run_id"] for r in records], ["r1"])
-        self.assertEqual(records[0]["orders"], [ORDER])
-        self.assertEqual(pending, 1)
+    def test_not_applicable_needs_no_transcript(self):
+        groups, problems = build_records(
+            [runs_call(platform_run(grade="not_applicable"))], SCENARIOS)
+        self.assertEqual(groups["development-branch@abcdef12"][0]["orders"], [])
+        self.assertEqual(problems, [])
 
-    def test_filters_by_commit_and_keeps_newest_n(self):
-        runs = [platform_run("old", created="2026-11-28T09:00:00Z"),
-                platform_run("new", created="2026-11-28T11:00:00Z"),
-                platform_run("other", commit="c2")]
-        records, _ = collect(self.fake_get(runs), BRANCH, commit="c1", last=1)
-        self.assertEqual([r["run_id"] for r in records], ["new"])
+    def test_reports_ungraded_missing_and_truncated_runs(self):
+        calls = [runs_call(platform_run("r1", status="running", audit=None), platform_run("r2"),
+                           platform_run("r3", audit=None), platform_run("r4")),
+                 view_call("r4", [], truncated=True)]
+        groups, problems = build_records(calls, SCENARIOS)
+        self.assertEqual(groups, {})
+        self.assertEqual(sorted(problems), [
+            "r1 P-001: not graded", "r2 P-001: no transcript",
+            "r3 P-001: not graded", "r4 P-001: no transcript"])
+
+    def test_graded_run_counts_even_if_status_lags(self):
+        calls = [runs_call(platform_run(grade="not_applicable", status="running"))]
+        groups, problems = build_records(calls, SCENARIOS)
+        self.assertEqual((len(groups["development-branch@abcdef12"]), problems), (1, []))
+
+    def test_repeated_listings_count_each_run_once(self):
+        listing = runs_call(platform_run(grade="not_applicable"))
+        groups, _ = build_records([listing, listing], SCENARIOS)
+        self.assertEqual(len(groups["development-branch@abcdef12"]), 1)
 
 
 if __name__ == "__main__":

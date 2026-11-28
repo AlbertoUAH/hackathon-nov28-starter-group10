@@ -25,9 +25,10 @@ Maximizar los **euros en ventas válidas** del agente de Nimbus con **clientes q
 1. **Evidencia, no intuición.** Cada cambio cita ejecuciones concretas ("5 de 8 perdidas cortan en el precio").
 2. **Un cambio por iteración**, en su propia rama `coach/vN-<hipotesis>`.
 3. **Medir 3 veces** cada test antes de decidir. Mismo número de ejecuciones en base y en rama.
-4. **Decisión automática** (la toma `coach/score.py`, no la opinión):
-   - **Merge + deploy** si: € totales suben ≥ 5%, ningún comprador baja de forma consistente (vende en base 2/3 o más y en rama 0/3), y cero penalizaciones nuevas.
-   - **Descartar** en cualquier otro caso. Dudoso → preguntar a un humano.
+4. **Decisión automática** (la toma `coach/score.py`, no la opinión). El ruido medido es alto (desviación 1.320 € entre rondas):
+   - **Merge + deploy** si: la media por ronda sube **≥ 1.300 €**, ningún test estable (3/3 en base) cae a 1/3 o menos, y cero penalizaciones nuevas.
+   - **Preguntar a un humano** (o medir más rondas) si mejora menos de 1.300 € sin regresiones.
+   - **Descartar** en cualquier otro caso.
 5. **Merge y deploy en el mismo paso.** `development-branch` nunca queda por delante de lo desplegado.
 6. **Registrar todo** en `CHANGELOG.md`, también lo descartado: evidencia, cambio, resultado.
 7. **Lanzar e iterar.** Mejor una mejora pequeña desplegada cada 30-40 min que una perfecta a las 15:50. Mientras una rama se mide, ya se diagnostica la siguiente.

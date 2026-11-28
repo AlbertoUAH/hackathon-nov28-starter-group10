@@ -1,56 +1,24 @@
-"""Download a branch's test runs and write the records score.py reads. No LLM.
+"""Turn the raw MCP responses in agent logs into the records score.py reads.
 
-Usage: python3 extract.py BRANCH_ID out.json [--commit ID] [--last N]
+Usage: python3 extract.py OUT_DIR LOG.jsonl [LOG.jsonl ...]
 
-The API key comes from HAPPYROBOT_API_KEY or from ~/.happyrobot_key.
+The agent only calls the tools; no model transcribes any value. One file is
+written per branch and commit, so different agent versions are never mixed.
 """
 
-import argparse
 import json
-import os
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Iterable
+
+from score import load_rules
 
 Json = dict[str, Any]
-Get = Callable[..., Json]
-BASE_URL = "https://platform.eu.happyrobot.ai/api/v2"
-KEY_FILE = Path.home() / ".happyrobot_key"
+Call = tuple[str, Json, Json]
 NORTHSTAR = "Order only after an explicit yes, with the quoted price"
-PAGE_SIZE = 100
-TIMEOUT_SECONDS = 30
-
-
-class ApiError(RuntimeError):
-    """The platform could not be reached or refused the request."""
-
-
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    """Never forward the API key to wherever a redirect points."""
-
-    def redirect_request(self, *args: Any) -> None:
-        return None
-
-
-def api_getter(key: str) -> Get:
-    opener = urllib.request.build_opener(_NoRedirect)
-
-    def get(path: str, params: Json | None = None) -> Json:
-        query = f"?{urllib.parse.urlencode(params)}" if params else ""
-        request = urllib.request.Request(
-            BASE_URL + path + query, headers={"Authorization": f"Bearer {key}"})
-        try:
-            with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
-                return json.load(response)
-        except urllib.error.HTTPError as error:
-            raise ApiError(f"HTTP {error.code} on {path}") from error
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
-            raise ApiError(f"Request to {path} failed: {error}") from error
-
-    return get
+RUNS_TOOL = "mcp__happyrobot__get_adversarial_test_runs"
+VIEW_TOOL = "mcp__happyrobot__view_run"
+NO_ORDER_GRADE = "not_applicable"
 
 
 def _quoted_fee(content: str) -> float | None:
@@ -81,77 +49,90 @@ def extract_calls(messages: list[Json]) -> tuple[list[Json], float | None]:
     return orders, quote
 
 
-def to_record(test: str, run: Json, messages: list[Json]) -> Json:
+def _result_json(content: Any) -> Json | None:
+    if isinstance(content, list):
+        content = "".join(block.get("text", "") for block in content)
+    try:
+        data = json.loads(content)
+    except (json.JSONDecodeError, TypeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def parse_log(lines: Iterable[str]) -> list[Call]:
+    """Return (tool, input, response) for every call that answered with JSON."""
+    uses: dict[str, tuple[str, Json]] = {}
+    answers: dict[str, Json] = {}
+    for line in lines:
+        content = (json.loads(line).get("message") or {}).get("content")
+        for block in content if isinstance(content, list) else []:
+            if block.get("type") == "tool_use":
+                uses[block["id"]] = (block["name"], block["input"])
+            elif block.get("type") == "tool_result":
+                data = _result_json(block.get("content"))
+                if data is not None:
+                    answers[block["tool_use_id"]] = data
+    return [(*use, answers[key]) for key, use in uses.items() if key in answers]
+
+
+def _transcripts(calls: list[Call]) -> dict[str, list[Json]]:
+    found = {}
+    for name, args, data in calls:
+        transcript = data.get("transcript")
+        if name == VIEW_TOOL and transcript and not transcript.get("truncated"):
+            found[args["run_id"]] = transcript["messages"]
+    return found
+
+
+def _grade(run: Json) -> str | None:
     grades = [r["grade"] for r in run["audit_remarks"] if r["northstar_name"] == NORTHSTAR]
-    orders, quote = extract_calls(messages)
-    return {"test": test, "run_id": run["id"], "commit_id": run["commit_id"],
-            "northstar": grades[0] if grades else None,
-            "orders": orders, "last_quote_fee": quote}
+    return grades[0] if grades else None
 
 
-def _all_pages(get: Get, path: str) -> list[Json]:
-    items: list[Json] = []
-    page = 1
-    while True:
-        body = get(path, {"page": page, "page_size": PAGE_SIZE, "sort": "asc"})
-        items = items + body["data"]
-        if not body["pagination"]["has_next_page"]:
-            return items
-        page += 1
-
-
-def _messages(get: Get, run_id: str) -> list[Json]:
-    sessions = _all_pages(get, f"/runs/{run_id}/sessions")
-    return [m for s in sessions for m in _all_pages(get, f"/sessions/{s['id']}/messages")]
-
-
-def _is_graded(run: Json) -> bool:
-    return (run["status"] == "completed" and run["audit_status"] == "completed"
-            and bool(run["target_run_id"]))
-
-
-def collect(get: Get, branch: str, commit: str | None = None,
-            last: int | None = None) -> tuple[list[Json], int]:
-    """Return one record per graded run, plus how many runs are still pending."""
-    records: list[Json] = []
-    pending = 0
-    root = f"/branches/{branch}/e2e-scenarios"
-    for scenario in get(root)["scenarios"]:
-        test = scenario["name"].split()[0]
-        runs = get(f"{root}/{scenario['persistent_id']}/runs", {"limit": PAGE_SIZE})["runs"]
-        mine = [r for r in runs if commit is None or r["commit_id"] == commit]
-        graded = sorted(filter(_is_graded, mine), key=lambda r: r["created_at"], reverse=True)
-        pending += len(mine) - len(graded)
-        records = records + [to_record(test, r, _messages(get, r["target_run_id"]))
-                             for r in graded[:last]]
-    return records, pending
-
-
-def _load_key() -> str:
-    key = os.environ.get("HAPPYROBOT_API_KEY", "").strip()
-    if not key and KEY_FILE.exists():
-        key = KEY_FILE.read_text().strip()
-    if not key:
-        raise ApiError(f"No API key: set HAPPYROBOT_API_KEY or write it to {KEY_FILE}")
-    return key
+def build_records(calls: list[Call],
+                  scenarios: dict[str, str]) -> tuple[dict[str, list[Json]], list[str]]:
+    """Group scored-ready records by branch@commit and list the runs left out."""
+    runs = {run["id"]: run for name, _, data in calls if name == RUNS_TOOL
+            for run in data.get("runs", {}).get("runs", [])}
+    transcripts = _transcripts(calls)
+    groups: dict[str, list[Json]] = {}
+    problems: list[str] = []
+    for run_id, run in runs.items():
+        test = scenarios.get(run["scenario_persistent_id"], "unknown")
+        # The grade is written after the conversation ends; "status" can lag behind it.
+        if run["audit_status"] != "completed":
+            problems = problems + [f"{run_id} {test}: not graded"]
+            continue
+        grade = _grade(run)
+        messages = [] if grade == NO_ORDER_GRADE else transcripts.get(run["target_run_id"])
+        if messages is None:
+            problems = problems + [f"{run_id} {test}: no transcript"]
+            continue
+        orders, quote = extract_calls(messages)
+        branch = (run["branch_name"] or "unknown").replace("/", "-")
+        key = f"{branch}@{run['commit_id'][:8]}"
+        record = {"test": test, "run_id": run_id, "northstar": grade,
+                  "orders": orders, "last_quote_fee": quote}
+        groups = {**groups, key: groups.get(key, []) + [record]}
+    return groups, problems
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Extract test runs for score.py")
-    parser.add_argument("branch_id")
-    parser.add_argument("out", type=Path)
-    parser.add_argument("--commit")
-    parser.add_argument("--last", type=int, help="newest N graded runs per test")
-    args = parser.parse_args(argv)
+    if len(argv) < 2:
+        sys.stderr.write("usage: extract.py OUT_DIR LOG.jsonl [LOG.jsonl ...]\n")
+        return 2
+    out_dir, logs = Path(argv[0]), argv[1:]
     try:
-        records, pending = collect(api_getter(_load_key()), args.branch_id,
-                                   args.commit, args.last)
-    except ApiError as error:
-        sys.stderr.write(f"{error}\n")
+        calls = [c for log in logs for c in parse_log(Path(log).read_text().splitlines())]
+    except (OSError, json.JSONDecodeError) as error:
+        sys.stderr.write(f"Cannot read logs: {error}\n")
         return 1
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(records, indent=2) + "\n")
-    sys.stdout.write(f"{len(records)} runs written to {args.out}, {pending} not graded yet\n")
+    groups, problems = build_records(calls, load_rules()["scenarios"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for key, records in sorted(groups.items()):
+        (out_dir / f"{key}.json").write_text(json.dumps(records, indent=2) + "\n")
+        sys.stdout.write(f"{key}: {len(records)} runs\n")
+    sys.stdout.write("".join(f"left out: {p}\n" for p in problems))
     return 0
 
 

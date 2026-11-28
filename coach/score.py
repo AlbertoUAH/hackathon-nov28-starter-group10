@@ -1,7 +1,7 @@
 """Value adversarial test runs in EUR and decide whether a branch beats the base.
 
 Usage: python3 score.py base.json            -> summary of one set of runs
-       python3 score.py base.json new.json   -> merge / discard / incomplete
+       python3 score.py base.json new.json   -> merge / ask_human / discard / incomplete
 
 Each file is a list of runs:
   {"test": "P-001", "run_id": "...", "northstar": "passed",
@@ -16,7 +16,6 @@ from typing import Any
 Record = dict[str, Any]
 RULES_PATH = Path(__file__).with_name("rules.json")
 CENT = 0.005
-CONSISTENT_SALE_RATE = 2 / 3
 
 
 def load_rules(path: Path = RULES_PATH) -> Record:
@@ -128,14 +127,18 @@ def compare(base_runs: list[Record], new_runs: list[Record], rules: Record,
     if short:
         return {"decision": "incomplete", "missing_runs": sorted(set(short)), **totals}
     lost = [t for t in expected
-            if base["tests"][t]["sale_rate"] >= CONSISTENT_SALE_RATE
-            and new["tests"][t]["sale_rate"] == 0]
-    gained = (new["total"] > base["total"]
-              and new["total"] >= base["total"] * (1 + rules["min_gain"]))
+            if base["tests"][t]["sale_rate"] >= rules["stable_sale_rate"]
+            and new["tests"][t]["sale_rate"] <= rules["collapsed_sale_rate"]]
     more_penalties = new["penalty_rate"] > base["penalty_rate"]
-    decision = "merge" if gained and not lost and not more_penalties else "discard"
+    decision = _decide(new["total"] - base["total"], bool(lost) or more_penalties, rules)
     return {"decision": decision, "lost_tests": lost,
             "new_penalties": more_penalties, **totals}
+
+
+def _decide(gain: float, regressed: bool, rules: Record) -> str:
+    if regressed or gain <= 0:
+        return "discard"
+    return "merge" if gain >= rules["min_gain_eur"] else "ask_human"
 
 
 def main(paths: list[str]) -> int:

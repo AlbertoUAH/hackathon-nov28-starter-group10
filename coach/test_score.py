@@ -75,15 +75,37 @@ def runs(test, sales, total):
     return [run(test, None if i < sales else [], run_id=f"{test}-{i}") for i in range(total)]
 
 
+def family(sales):
+    big = {"P-012": ("FIB_1G_2", 69.0), "P-017": ("FIB_1G_4", 89.0)}
+    return [run(test, [order(plan, fee=fee)] if i < sales else [], fee, run_id=f"{test}-{i}")
+            for test, (plan, fee) in big.items() for i in range(3)]
+
+
 class CompareTest(unittest.TestCase):
     def test_summary_averages_runs_per_test(self):
         summary = summarize(runs("P-001", 1, 2), RULES)
         self.assertEqual(summary["total"], 174.0)
         self.assertEqual(summary["tests"]["P-001"]["sale_rate"], 0.5)
 
-    def test_merge_when_revenue_up_without_regressions(self):
-        verdict = compare(runs("P-001", 1, 3), runs("P-001", 3, 3), RULES, ["P-001"])
+    def test_merge_when_gain_reaches_threshold(self):
+        tests = ["P-012", "P-017"]
+        base = family(0)
+        verdict = compare(base, family(3), RULES, tests)
         self.assertEqual(verdict["decision"], "merge")
+
+    def test_small_gain_asks_a_human(self):
+        verdict = compare(runs("P-001", 1, 3), runs("P-001", 3, 3), RULES, ["P-001"])
+        self.assertEqual(verdict["decision"], "ask_human")
+
+    def test_discard_without_gain(self):
+        verdict = compare(runs("P-001", 2, 3), runs("P-001", 2, 3), RULES, ["P-001"])
+        self.assertEqual(verdict["decision"], "discard")
+
+    def test_discard_when_stable_test_falls_to_one_in_three(self):
+        base = family(0) + runs("P-001", 3, 3)
+        new = family(3) + runs("P-001", 1, 3)
+        verdict = compare(base, new, RULES, ["P-001", "P-012", "P-017"])
+        self.assertEqual((verdict["decision"], verdict["lost_tests"]), ("discard", ["P-001"]))
 
     def test_discard_on_consistent_loss(self):
         base = runs("P-001", 3, 3) + runs("P-006", 0, 3)
