@@ -17,6 +17,10 @@ https://mcp.platform.eu.happyrobot.ai/prisma/mcp`, then `/mcp` to sign in) and P
 
 The coach asks a human before any merge. Merging into `development-branch` deploys automatically.
 
+Measuring can also run as a dynamic workflow, in the background and resumable:
+`/coach-measure` with args `{"variant": "v11", "base": "v7", "session": "<authoring_session_id>"}`
+(script in `.claude/workflows/coach-measure.js`). It only launches, collects and scores; it never merges or deploys.
+
 ## How it works
 
 | Step | Who | What |
