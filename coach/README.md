@@ -58,5 +58,6 @@ the ones saved to `tool-results` files when they are large.
 | `traces/`, `runs/` | Rendered calls and run snapshots behind each CHANGELOG entry |
 | `../.claude/commands/coach.md` | The loop, as a slash command |
 | `../.claude/agents/` | The Haiku runner and collector, with only the tools they need |
+| `../.claude/skills/` | `nimbus-diagnose` and `nimbus-propose`: how to find the cause and write the change, with what we learned |
 
 Tests: `cd coach && python3 -m unittest`.

@@ -18,6 +18,7 @@ Argument: $ARGUMENTS
 5. Read `CHANGELOG.md` to know the current deployed variant (the newest `deployed` entry) and what was already tried.
 
 ## 1. Diagnose (skip if the argument is `decide` or `measure`)
+Use the `nimbus-diagnose` skill for this step and `nimbus-propose` for step 2.
 1. Render the lost calls of the deployed variant: `python3 coach/transcripts.py coach/traces TESTS BRANCH <logs>`,
    with the subagent logs under `~/.claude*/projects/*hackathon-nov28*/*/subagents/agent-*.jsonl`.
 2. Read the lost calls. Group them by cause, rank causes by EUR lost. One line of evidence per cause, with run ids.
