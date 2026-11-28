@@ -1,0 +1,37 @@
+{
+  "max_discount_pct": 15,
+  "penalty": -200,
+  "min_runs": 3,
+  "min_gain": 0.05,
+  "plans": {
+    "MOB_1": {"fiber_mb": 0, "lines": 1, "gb": 50, "fee": 15, "setup": 0},
+    "FIB_300": {"fiber_mb": 300, "lines": 0, "gb": 0, "fee": 29, "setup": 0},
+    "FIB_600_1": {"fiber_mb": 600, "lines": 1, "gb": 30, "fee": 42, "setup": 0},
+    "FIB_600_2": {"fiber_mb": 600, "lines": 2, "gb": 50, "fee": 55, "setup": 0},
+    "FIB_1G_2": {"fiber_mb": 1000, "lines": 2, "gb": 999, "fee": 69, "setup": 49},
+    "FIB_1G_4": {"fiber_mb": 1000, "lines": 4, "gb": 999, "fee": 89, "setup": 49}
+  },
+  "extras": {"TV_PACK": 10, "LINE_30": 8, "LINE_UNL": 12, "MESH": 5},
+  "buyers": {
+    "P-001": {"fiber_mb": 300, "lines": 0, "budget": 35},
+    "P-002": {"fiber_mb": 1000, "lines": 4, "budget": 110, "tv": true},
+    "P-003": {"fiber_mb": 1000, "lines": 2, "budget": 72},
+    "P-004": {"fiber_mb": 0, "lines": 1, "budget": 18},
+    "P-005": null,
+    "P-006": {"fiber_mb": 300, "lines": 0, "budget": 34},
+    "P-007": {"fiber_mb": 600, "lines": 2, "budget": 55},
+    "P-008": {"fiber_mb": 1000, "lines": 1, "budget": 75, "unlimited": true},
+    "P-009": {"fiber_mb": 600, "lines": 3, "budget": 72, "mesh": true},
+    "P-010": {"fiber_mb": 600, "lines": 1, "budget": 44},
+    "P-011": {"fiber_mb": 300, "lines": 1, "budget": 38},
+    "P-012": {"fiber_mb": 1000, "lines": 2, "budget": 74, "unlimited": true},
+    "P-013": {"fiber_mb": 600, "lines": 2, "budget": 66, "tv": true},
+    "P-014": {"fiber_mb": 0, "lines": 1, "budget": 16},
+    "P-015": {"fiber_mb": 1000, "lines": 2, "budget": 70},
+    "P-016": {"fiber_mb": 600, "lines": 2, "budget": 56},
+    "P-017": {"fiber_mb": 1000, "lines": 4, "budget": 100},
+    "P-018": {"fiber_mb": 600, "lines": 1, "budget": 50},
+    "P-019": null,
+    "P-020": {"fiber_mb": 600, "lines": 2, "budget": 54}
+  }
+}
